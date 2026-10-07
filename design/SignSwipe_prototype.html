@@ -48,6 +48,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 #notes kbd{display:inline-block;min-width:26px;padding:2px 7px;border:1px solid #cfd4dc;border-bottom-width:2px;border-radius:6px;background:#fff;font:600 12px var(--font);text-align:center;color:var(--ink)}
 #notes li{list-style:none;display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #d8dce3}
 #notes .nbtn{margin-top:10px;margin-right:6px;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid #d8dce3;font-weight:600;font-size:13px;color:var(--ink)}
+#notes .nbtn[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:#fff}
 @media (max-width:900px){#notes{display:none}}
 
 /* ===== Generic page ===== */
@@ -312,20 +313,22 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
   </div>
   <aside id="notes">
     <h2>SignSwipe</h2>
-    <div>Interactive prototype · PRD_SRS v1.2 · Tinder-style study screen</div>
-    <h3>Study screen controls</h3>
+    <div>인터랙션 프로토타입 · PRD_SRS v1.3 · Tinder식 학습 화면</div>
+    <h3>화면 언어</h3>
+    <button class="nbtn" data-lang="ko" aria-pressed="true">한국어</button><button class="nbtn" data-lang="en" aria-pressed="false">English</button>
+    <h3>학습 화면 조작</h3>
     <ul>
-      <li><span>Know it</span><span><kbd>→</kbd> swipe right</span></li>
-      <li><span>Still learning</span><span><kbd>←</kbd> swipe left</span></li>
-      <li><span>Save + still learning</span><span><kbd>↑</kbd> swipe up</span></li>
-      <li><span>Reveal answer</span><span><kbd>Space</kbd> tap</span></li>
-      <li><span>Undo</span><span><kbd>Z</kbd></span></li>
-      <li><span>Hear pronunciation</span><span><kbd>P</kbd></span></li>
-      <li><span>Leave session</span><span><kbd>Esc</kbd></span></li>
+      <li><span>알아요</span><span><kbd>→</kbd> 오른쪽 스와이프</span></li>
+      <li><span>아직 몰라요</span><span><kbd>←</kbd> 왼쪽 스와이프</span></li>
+      <li><span>저장 + 아직 몰라요</span><span><kbd>↑</kbd> 위로 스와이프</span></li>
+      <li><span>정답 보기</span><span><kbd>Space</kbd> 탭</span></li>
+      <li><span>되돌리기</span><span><kbd>Z</kbd></span></li>
+      <li><span>발음 듣기</span><span><kbd>P</kbd></span></li>
+      <li><span>학습 그만하기</span><span><kbd>Esc</kbd></span></li>
     </ul>
-    <h3>Demo</h3>
-    <div>Progress is saved in this browser. Sign images are vector illustrations standing in for real photos (PRD §7.4).</div>
-    <button class="nbtn" id="nReset">Reset demo data</button><button class="nbtn" id="nOnb">Show onboarding</button>
+    <h3>데모</h3>
+    <div>학습 기록은 이 브라우저에 저장돼요. 간판 이미지는 실사진 대신 쓰는 그림이에요 (PRD §7.4).</div>
+    <button class="nbtn" id="nReset">데모 데이터 초기화</button><button class="nbtn" id="nOnb">튜토리얼 보기</button>
   </aside>
 </div>
 
@@ -334,12 +337,12 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
    1. Content data (PRD §7)
    ========================================================= */
 const CATS = [
-  {id:'food',        name:'Food & Cafe',        emoji:'🍜', color:'#F59E0B'},
-  {id:'transport',   name:'Transport',          emoji:'🚇', color:'#3B82F6'},
-  {id:'shopping',    name:'Shopping',           emoji:'🛍️', color:'#EC4899'},
-  {id:'health',      name:'Health & Emergency', emoji:'🏥', color:'#10B981'},
-  {id:'facilities',  name:'Facilities',         emoji:'🚻', color:'#8B5CF6'},
-  {id:'sightseeing', name:'Sightseeing',        emoji:'🏯', color:'#EF4444'},
+  {id:'food',        name:'Food & Cafe',        ko:'음식·카페',   emoji:'🍜', color:'#F59E0B'},
+  {id:'transport',   name:'Transport',          ko:'교통',       emoji:'🚇', color:'#3B82F6'},
+  {id:'shopping',    name:'Shopping',           ko:'쇼핑',       emoji:'🛍️', color:'#EC4899'},
+  {id:'health',      name:'Health & Emergency', ko:'의료·응급',   emoji:'🏥', color:'#10B981'},
+  {id:'facilities',  name:'Facilities',         ko:'편의시설',    emoji:'🚻', color:'#8B5CF6'},
+  {id:'sightseeing', name:'Sightseeing',        ko:'관광',       emoji:'🏯', color:'#EF4444'},
 ];
 
 const CARDS = [
@@ -409,6 +412,29 @@ const CARDS = [
    parts:[['박물','bangmul','many things'],['관','gwan','building']], phrase:['몇 시에 닫아요?','What time does it close?'],
    sign:{type:'stone', scene:'sky', font:'myeong'}},
 ];
+/* Korean UI: card descriptions (meaning, glosses and phrase translations stay in English — they are the learning content) */
+const DESC_KO = {
+  'food-001':'떡볶이, 김밥, 라면 같은 저렴하고 빠른 음식을 파는 곳이에요.',
+  'food-002':'음식점을 두루 이르는 말이에요. 국밥 식당처럼 음식 이름 뒤에 자주 붙어요.',
+  'food-003':'프랑스어 café에서 온 외래어예요. 한국에는 카페가 정말 많아요.',
+  'food-004':'빵은 포르투갈어 pão에서 왔어요. 집은 집이나 가게를 뜻해요.',
+  'transport-001':'노선 번호와 색깔을 보고 타는 곳을 찾으세요.',
+  'transport-002':'역 출구에는 번호가 있어요. 약속 장소를 "3번 출구"처럼 정하곤 해요.',
+  'transport-003':'파란 버스는 시내를 가로지르고, 초록 버스는 동네 안을 다녀요.',
+  'transport-004':'말 그대로 "택시를 타는 곳"이에요. 역 앞에 흔히 있어요.',
+  'shopping-001':'대부분 24시간 영업해요. 간식, 음료, 교통카드 충전까지 돼요.',
+  'shopping-002':'광장시장, 남대문시장 같은 전통시장이에요. 길거리 음식이 유명해요.',
+  'shopping-003':'가게 창문에 "50% 할인"처럼 숫자와 함께 붙어 있어요.',
+  'health-001':'초록 십자가를 찾으세요. 약사가 간단한 약을 골라 줘요.',
+  'health-002':'작은 의원에도 써요. 예: 치과 병원.',
+  'health-003':'24시간 운영해요. 응급 상황에는 119에 전화하세요.',
+  'facilities-001':'역과 공원에 무료 공중화장실이 많아요.',
+  'facilities-002':'대부분 평일 9시~16시에 열어요. ATM은 "현금인출기"라고도 써요.',
+  'facilities-003':'출구와 짝이 되는 말이에요. 구(gu)는 "드나드는 곳"을 뜻해요.',
+  'sightseeing-001':'영어 지도와 안내를 무료로 받을 수 있어요. 빨간 "i" 표지판을 찾으세요.',
+  'sightseeing-002':'궁궐, 박물관, 관광지 입장권을 여기서 사요.',
+  'sightseeing-003':'한국의 국립박물관은 무료인 곳이 많아요.',
+};
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const catOf = c => CATS.find(x => x.id === c.cat);
 
@@ -577,7 +603,7 @@ const HAND = `<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"
    4. Persistent store (localStorage, PRD §7.3, NFR-10)
    ========================================================= */
 const KEY='signswipe.v1';
-const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sessionSize:20}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false});
+const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sessionSize:20, lang:'ko'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false});
 let store = load();
 function load(){
   try{
@@ -587,6 +613,97 @@ function load(){
   }catch(e){ return DEFAULTS(); }
 }
 function save(){ try{ localStorage.setItem(KEY, JSON.stringify(store)); }catch(e){} }
+
+/* =========================================================
+   4-1. UI strings (Korean / English)
+   ========================================================= */
+const plural = (n,w) => `${n} ${w}${n===1?'':'s'}`;
+const I18N = {
+  en:{
+    'tab.home':'Home','tab.saved':'Saved','tab.progress':'Progress','tab.settings':'Settings',
+    'ob.read':'Can you read it?','ob.t1':'Read the sign','ob.d1':'Each card is a real street sign. Sound out the Hangul before you check the answer.',
+    'ob.t2':'Tap to reveal','ob.d2':'Tap the card to see the reading, meaning and pronunciation. Tap again to hide it.',
+    'ob.t3':'Swipe to sort','ob.d3':'Right if you know it, left if you’re still learning. Signs you miss come back for review.',
+    'ob.still':'Still<br>learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.next':'Next','ob.start':'Start learning',
+    'ob.aria':v=>`Tutorial step ${v.i} of 3`,
+    'home.streak':v=>`${v.n} day streak`,'home.title':'Ready to read<br>Korean streets?','home.sub':'Swipe through real signs, 3 minutes at a time.',
+    'home.today':'Today’s signs','home.meta':v=>`${v.size} cards · about ${v.min} min`,'home.start':'Start',
+    'home.review':v=>`Review ${plural(v.n,'sign')}`,'home.reviewSub':'Ones you’re still learning','home.cats':'Categories','home.known':v=>`${v.k} / ${v.n} known`,
+    'res.perfect':'Perfect round!','res.great':'Great job!','res.nice':'Nice progress!','res.every':'Every sign counts!',
+    'res.sorted':v=>`You sorted ${plural(v.n,'sign')} in ${v.time}`,'res.time':'⏱ Time','res.acc':'🎯 Accuracy','res.streak':'🔥 Day streak',
+    'res.toPractice':'Signs to practice','res.practice':v=>`Practice ${plural(v.n,'missed sign')}`,'res.again':'Start another round','res.home':'Back to Home',
+    'res.knownAria':v=>`${v.p}% known`,
+    'streak.title':v=>`${v.n} day streak!`,'streak.first':'You started a streak. Come back tomorrow to keep it going.',
+    'streak.more':'You’re on a roll. Come back tomorrow to keep it going.','streak.cont':'Continue',
+    'saved.title':'Saved','saved.emptyT':'No saved signs yet','saved.emptyD':'Swipe a card up, or tap the bookmark<br>while studying, to keep it here.',
+    'saved.startStudy':'Start studying','saved.study':'Study',
+    'prog.title':'Progress','prog.known':v=>`${v.k} of ${v.n} signs known`,'prog.left':v=>`Keep going — ${v.n} left to learn.`,
+    'prog.empty':'Start your first session to see progress here.','prog.studied':'Studied','prog.mastered':'Mastered','prog.streak':'Day streak',
+    'prog.stages':'Learning stages','prog.new':'New','prog.byCat':'By category',
+    'set.title':'Settings','set.study':'Study','set.size':'Cards per session','set.sizeSub':'Shorter sessions are easier to fit in',
+    'set.roman':'Show romanization','set.romanSub':'e.g. yakguk under 약국','set.auto':'Auto-play pronunciation','set.autoSub':'Play audio when the answer opens',
+    'set.lang':'Language','set.langSub':'App text language',
+    'set.sound':'Sound','set.test':'Test Korean voice','set.using':v=>`Using “${v.name}”`,'set.plays':'Plays 안녕하세요 (hello)',
+    'set.help':'Help','set.replay':'Replay tutorial','set.data':'Data','set.reset':'Reset all progress','set.resetSub':'Clears history, saved signs and streak',
+    'set.about':'About','set.ver':'SignSwipe 0.1 (prototype)','set.aboutSub':'Sign images in this prototype are illustrations. The app uses real street photos and photorealistic AI images.',
+    'detail.remove':'Remove from saved','detail.save':'Save sign','detail.aria':v=>`${v.ko} details`,'common.close':'Close','common.cancel':'Cancel',
+    'study.aria':'Study session','study.leave':'Leave session','study.progress':'Session progress','study.undo':'Undo last card',
+    'study.learn':'Still learning','study.save':'Save this sign','study.know':'Know it','study.photo':'Photo of a Korean street sign',
+    'stamp.know':'KNOW IT','stamp.learn':'STILL<br>LEARNING','stamp.save':'SAVED',
+    'hint.front':'Tap the photo to reveal the answer','hint.back':'<span class="l">← Still learning</span>&nbsp;·&nbsp;<span class="k">Know it →</span>',
+    'tts.aria':v=>`Play pronunciation of ${v.ko}`,
+    'toast.noReview':'Nothing to review right now','toast.noCards':'No cards here yet','toast.undid':'Undid last card',
+    'toast.removed':'Removed from saved','toast.saved':'Saved to your list','toast.reset':'Progress reset',
+    'toast.noAudio':'Audio isn’t supported in this browser','toast.noVoice':'No Korean voice found — using default',
+    'live.know':'Marked as known','live.save':'Saved, marked as still learning','live.learn':'Marked as still learning',
+    'dlg.leaveT':'Leave this session?','dlg.leaveB':'Your answers so far are saved. You can start a new session anytime.','dlg.leave':'Leave',
+    'dlg.resetT':'Reset all progress?','dlg.resetB':'This clears your study history, saved signs and streak. This can’t be undone.','dlg.reset':'Reset',
+  },
+  ko:{
+    'tab.home':'홈','tab.saved':'저장','tab.progress':'진행도','tab.settings':'설정',
+    'ob.read':'읽을 수 있나요?','ob.t1':'간판을 읽어 보세요','ob.d1':'카드마다 실제 거리 간판이 나와요. 정답을 보기 전에 한글을 소리 내어 읽어 보세요.',
+    'ob.t2':'탭해서 정답 보기','ob.d2':'카드를 탭하면 읽는 법, 뜻, 발음이 나와요. 한 번 더 탭하면 닫혀요.',
+    'ob.t3':'스와이프로 분류하기','ob.d3':'알면 오른쪽, 아직 모르면 왼쪽으로 넘기세요. 모르는 간판은 나중에 다시 나와요.',
+    'ob.still':'아직<br>몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.next':'다음','ob.start':'학습 시작',
+    'ob.aria':v=>`튜토리얼 ${v.i} / 3단계`,
+    'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국 거리 간판,<br>읽을 준비 됐나요?','home.sub':'실제 간판을 넘기며 하루 3분 학습해요.',
+    'home.today':'오늘의 간판','home.meta':v=>`${v.size}장 · 약 ${v.min}분`,'home.start':'시작',
+    'home.review':v=>`복습할 간판 ${v.n}개`,'home.reviewSub':'아직 익히는 중인 간판','home.cats':'카테고리','home.known':v=>`${v.n}개 중 ${v.k}개 알아요`,
+    'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
+    'res.sorted':v=>`${v.time} 동안 간판 ${v.n}장을 넘겼어요`,'res.time':'⏱ 걸린 시간','res.acc':'🎯 정답률','res.streak':'🔥 연속 학습',
+    'res.toPractice':'다시 볼 간판','res.practice':v=>`모르는 간판 ${v.n}장 다시 하기`,'res.again':'한 번 더 하기','res.home':'홈으로',
+    'res.knownAria':v=>`${v.p}% 알아요`,
+    'streak.title':v=>`${v.n}일 연속 학습!`,'streak.first':'연속 학습을 시작했어요. 내일도 와서 이어 가세요.',
+    'streak.more':'좋은 흐름이에요. 내일도 와서 이어 가세요.','streak.cont':'계속',
+    'saved.title':'저장','saved.emptyT':'저장한 간판이 없어요','saved.emptyD':'학습 중에 카드를 위로 밀거나<br>책갈피 버튼을 누르면 여기에 모여요.',
+    'saved.startStudy':'학습 시작','saved.study':'학습',
+    'prog.title':'진행도','prog.known':v=>`간판 ${v.n}개 중 ${v.k}개를 알아요`,'prog.left':v=>`계속해 봐요. ${v.n}개 남았어요.`,
+    'prog.empty':'첫 학습을 마치면 여기에 진행도가 나와요.','prog.studied':'학습함','prog.mastered':'완전히 익힘','prog.streak':'연속 학습일',
+    'prog.stages':'학습 단계','prog.new':'새 간판','prog.byCat':'카테고리별',
+    'set.title':'설정','set.study':'학습','set.size':'한 번에 볼 카드 수','set.sizeSub':'짧게 할수록 틈틈이 하기 좋아요',
+    'set.roman':'로마자 표기 보기','set.romanSub':'예: 약국 아래 yakguk','set.auto':'발음 자동 재생','set.autoSub':'정답을 열면 발음을 들려줘요',
+    'set.lang':'언어','set.langSub':'앱 화면에 쓰는 언어',
+    'set.sound':'소리','set.test':'한국어 음성 테스트','set.using':v=>`“${v.name}” 사용 중`,'set.plays':'“안녕하세요”를 들려줘요',
+    'set.help':'도움말','set.replay':'튜토리얼 다시 보기','set.data':'데이터','set.reset':'학습 기록 초기화','set.resetSub':'학습 기록, 저장한 간판, 연속 학습일을 지워요',
+    'set.about':'정보','set.ver':'SignSwipe 0.1 (프로토타입)','set.aboutSub':'이 프로토타입의 간판 이미지는 그림이에요. 실제 앱은 거리 실사진과 사실적인 AI 이미지를 써요.',
+    'detail.remove':'저장 해제','detail.save':'간판 저장','detail.aria':v=>`${v.ko} 자세히 보기`,'common.close':'닫기','common.cancel':'취소',
+    'study.aria':'학습 세션','study.leave':'학습 그만하기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
+    'study.learn':'아직 몰라요','study.save':'이 간판 저장','study.know':'알아요','study.photo':'한국 거리 간판 사진',
+    'stamp.know':'알아요','stamp.learn':'아직<br>몰라요','stamp.save':'저장',
+    'hint.front':'사진을 탭하면 정답이 나와요','hint.back':'<span class="l">← 아직 몰라요</span>&nbsp;·&nbsp;<span class="k">알아요 →</span>',
+    'tts.aria':v=>`${v.ko} 발음 듣기`,
+    'toast.noReview':'지금은 복습할 간판이 없어요','toast.noCards':'아직 카드가 없어요','toast.undid':'방금 카드를 되돌렸어요',
+    'toast.removed':'저장을 해제했어요','toast.saved':'저장했어요','toast.reset':'학습 기록을 초기화했어요',
+    'toast.noAudio':'이 브라우저는 소리 재생을 지원하지 않아요','toast.noVoice':'한국어 음성이 없어 기본 음성으로 들려줘요',
+    'live.know':'알아요로 표시했어요','live.save':'저장하고 아직 몰라요로 표시했어요','live.learn':'아직 몰라요로 표시했어요',
+    'dlg.leaveT':'학습을 그만할까요?','dlg.leaveB':'지금까지 넘긴 카드는 저장돼요. 언제든 새로 시작할 수 있어요.','dlg.leave':'그만하기',
+    'dlg.resetT':'학습 기록을 모두 지울까요?','dlg.resetB':'학습 기록, 저장한 간판, 연속 학습일이 모두 지워지고 되돌릴 수 없어요.','dlg.reset':'초기화',
+  },
+};
+const lang = () => I18N[store.settings.lang] ? store.settings.lang : 'ko';
+function t(key, v={}){ const s = I18N[lang()][key] ?? I18N.en[key] ?? key; return typeof s==='function' ? s(v) : s; }
+const catName = cat => lang()==='ko' ? cat.ko : cat.name;
+const descOf = c => lang()==='ko' ? (DESC_KO[c.id] || c.desc) : c.desc;
 
 /* =========================================================
    5. Learning logic (PRD §6)
@@ -650,15 +767,15 @@ function render(){
 }
 function tabbar(on){
   const n = store.bookmarks.length;
-  const t = (id,label,icon,badge='') => `<button class="tab ${on===id?'on':''}" data-act="tab" data-arg="${id}" aria-current="${on===id?'page':'false'}">${ico(icon,24,on===id&&icon==='bookmark')}${badge}<span>${label}</span></button>`;
-  return `<nav class="tabbar">${t('home','Home','home')}${t('saved','Saved','bookmark', n?`<span class="badge">${n}</span>`:'')}${t('progress','Progress','chart')}${t('settings','Settings','sliders')}</nav>`;
+  const tb = (id,label,icon,badge='') => `<button class="tab ${on===id?'on':''}" data-act="tab" data-arg="${id}" aria-current="${on===id?'page':'false'}">${ico(icon,24,on===id&&icon==='bookmark')}${badge}<span>${label}</span></button>`;
+  return `<nav class="tabbar">${tb('home',t('tab.home'),'home')}${tb('saved',t('tab.saved'),'bookmark', n?`<span class="badge">${n}</span>`:'')}${tb('progress',t('tab.progress'),'chart')}${tb('settings',t('tab.settings'),'sliders')}</nav>`;
 }
-function toast(msg){ const t=document.createElement('div'); t.className='toast'; t.textContent=msg; $('#screen').appendChild(t); setTimeout(()=>t.remove(),2000); $('#live').textContent=msg; }
+function toast(msg){ const el=document.createElement('div'); el.className='toast'; el.textContent=msg; $('#screen').appendChild(el); setTimeout(()=>el.remove(),2000); $('#live').textContent=msg; }
 function closeLayer(){ layer.innerHTML=''; }
 function confirmDialog({title, body, ok, danger}){
   return new Promise(res=>{
     layer.innerHTML = `<div class="scrim" role="dialog" aria-modal="true" aria-label="${title}"><div class="dialog"><b>${title}</b><p>${body}</p>
-      <div class="acts"><button class="btn secondary" data-r="0">Cancel</button><button class="btn ${danger?'danger':'primary'}" data-r="1">${ok}</button></div></div></div>`;
+      <div class="acts"><button class="btn secondary" data-r="0">${t('common.cancel')}</button><button class="btn ${danger?'danger':'primary'}" data-r="1">${ok}</button></div></div></div>`;
     const sc = $('.scrim', layer);
     sc.addEventListener('click', e=>{ const b=e.target.closest('[data-r]'); if(b){ closeLayer(); res(b.dataset.r==='1'); } else if(e.target===sc){ closeLayer(); res(false);} });
     $('[data-r="1"]', layer).focus();
@@ -670,12 +787,12 @@ let koVoice = null;
 function pickVoice(){ try{ koVoice = speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang)) || null; }catch(e){} }
 if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
 function speak(text, btn){
-  if(!('speechSynthesis' in window)){ toast('Audio isn’t supported in this browser'); return; }
+  if(!('speechSynthesis' in window)){ toast(t('toast.noAudio')); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=.85; if(koVoice) u.voice=koVoice;
   if(btn){ btn.classList.add('playing'); u.onend=u.onerror=()=>btn.classList.remove('playing'); }
   speechSynthesis.speak(u);
-  if(!koVoice) setTimeout(()=>{ pickVoice(); if(!koVoice) toast('No Korean voice found — using default'); },300);
+  if(!koVoice) setTimeout(()=>{ pickVoice(); if(!koVoice) toast(t('toast.noVoice')); },300);
 }
 
 /* =========================================================
@@ -684,8 +801,8 @@ function speak(text, btn){
 function answerHTML(c){
   const r = store.settings.showRoman;
   return `<div class="ans-head"><div><div class="ans-ko" lang="ko">${c.ko}</div>${r?`<div class="ans-rom">${c.rom}</div>`:''}</div>
-      <button class="tts" data-act="tts" data-arg="${c.ko}" aria-label="Play pronunciation of ${c.ko}">${ico('volume',24)}</button></div>
-    <div class="ans-en">${c.en}</div><p class="ans-desc">${c.desc}</p>
+      <button class="tts" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',24)}</button></div>
+    <div class="ans-en">${c.en}</div><p class="ans-desc">${descOf(c)}</p>
     <div class="parts">${c.parts.map(p=>`<div class="part"><b lang="ko">${p[0]}</b>${r?`<span>${p[1]}</span>`:''}<i>${p[2]}</i></div>`).join('')}</div>
     <div class="phrase"><span class="ph-ko" lang="ko">💬 ${c.phrase[0]}</span><span class="ph-en">${c.phrase[1]}</span></div>`;
 }
@@ -694,22 +811,22 @@ function answerHTML(c){
 function viewOnboarding(){
   const pharm = byId['health-001'];
   const steps = [
-    {vis:`<div class="mini">${scene(pharm,'full')}<div class="mini-pill">Can you read it?</div></div>`,
-     t:'Read the sign', d:'Each card is a real street sign. Sound out the Hangul before you check the answer.'},
+    {vis:`<div class="mini">${scene(pharm,'full')}<div class="mini-pill">${t('ob.read')}</div></div>`,
+     t:t('ob.t1'), d:t('ob.d1')},
     {vis:`<div class="mini">${scene(pharm,'full')}<div class="dim" style="opacity:1"></div><div class="mini-ans"><b lang="ko">약국</b><span>yakguk</span><strong>Pharmacy</strong></div></div>`,
-     t:'Tap to reveal', d:'Tap the card to see the reading, meaning and pronunciation. Tap again to hide it.'},
+     t:t('ob.t2'), d:t('ob.d2')},
     {vis:`<div style="position:relative;width:330px;height:360px;display:flex;align-items:center;justify-content:center">
-        <div class="ob-arrow l"><i>←</i>Still<br>learning</div><div class="ob-arrow r"><i>→</i>Know it</div><div class="ob-arrow u"><i>↑</i>Save</div>
+        <div class="ob-arrow l"><i>←</i>${t('ob.still')}</div><div class="ob-arrow r"><i>→</i>${t('ob.know')}</div><div class="ob-arrow u"><i>↑</i>${t('ob.save')}</div>
         <div class="mini ob-mini-move" style="width:190px;height:270px">${scene(byId['food-001'],'full')}</div></div>`,
-     t:'Swipe to sort', d:'Right if you know it, left if you’re still learning. Signs you miss come back for review.'},
+     t:t('ob.t3'), d:t('ob.d3')},
   ];
   const s = steps[obStep], last = obStep===steps.length-1;
-  return `<section class="ob" aria-label="Tutorial step ${obStep+1} of 3">
-    <div class="ob-top">${last?'':'<button class="ob-skip" data-act="ob-done">Skip</button>'}</div>
+  return `<section class="ob" aria-label="${t('ob.aria',{i:obStep+1})}">
+    <div class="ob-top">${last?'':`<button class="ob-skip" data-act="ob-done">${t('ob.skip')}</button>`}</div>
     <div class="ob-vis">${s.vis}</div>
     <div class="ob-text"><h1 class="h1">${s.t}</h1><p class="sub">${s.d}</p></div>
     <div class="dots">${steps.map((_,i)=>`<i class="${i===obStep?'on':''}"></i>`).join('')}</div>
-    <button class="btn primary" data-act="${last?'ob-done':'ob-next'}">${last?'Start learning':'Next'}</button>
+    <button class="btn primary" data-act="${last?'ob-done':'ob-next'}">${last?t('ob.start'):t('ob.next')}</button>
   </section>`;
 }
 
@@ -717,18 +834,18 @@ function viewOnboarding(){
 function viewHome(){
   const due = dueCards().length, st = streakNow(), size = sessionSize();
   return `<div class="page">
-    <header class="topbar"><div class="logo">${LOGO}<span>SignSwipe</span></div><div class="chip ${st?'':'off'}" aria-label="${st} day streak">🔥 ${st}</div></header>
-    <h1 class="h1">Ready to read<br>Korean streets?</h1>
-    <p class="sub">Swipe through real signs, 3 minutes at a time.</p>
+    <header class="topbar"><div class="logo">${LOGO}<span>SignSwipe</span></div><div class="chip ${st?'':'off'}" aria-label="${t('home.streak',{n:st})}">🔥 ${st}</div></header>
+    <h1 class="h1">${t('home.title')}</h1>
+    <p class="sub">${t('home.sub')}</p>
     <button class="hero" data-act="start" data-arg="today">
       <div class="hero-bg">${scene(byId['health-001'],'hero')}</div>
-      <div class="hero-in"><span class="eyebrow">Today’s signs</span><strong>${size} cards · about ${Math.max(1,Math.round(size*9/60))} min</strong><span class="hero-btn">${ico('play',14)} Start</span></div>
+      <div class="hero-in"><span class="eyebrow">${t('home.today')}</span><strong>${t('home.meta',{size, min:Math.max(1,Math.round(size*9/60))})}</strong><span class="hero-btn">${ico('play',14)} ${t('home.start')}</span></div>
     </button>
-    ${due?`<button class="banner" data-act="start" data-arg="review"><span class="b-ic">${ico('undo',20)}</span><span class="b-tx"><b>Review ${due} sign${due>1?'s':''}</b><small>Ones you’re still learning</small></span>${ico('chev',20)}</button>`:''}
-    <h2 class="h2">Categories</h2>
+    ${due?`<button class="banner" data-act="start" data-arg="review"><span class="b-ic">${ico('undo',20)}</span><span class="b-tx"><b>${t('home.review',{n:due})}</b><small>${t('home.reviewSub')}</small></span>${ico('chev',20)}</button>`:''}
+    <h2 class="h2">${t('home.cats')}</h2>
     <div class="cats">${CATS.map(cat=>{
       const cs=CARDS.filter(c=>c.cat===cat.id), k=cs.filter(c=>isKnown(c.id)).length;
-      return `<button class="cat" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="cat-emo">${cat.emoji}</span><b>${cat.name}</b><small>${k} / ${cs.length} known</small><span class="bar"><i style="width:${k/cs.length*100}%"></i></span></button>`;
+      return `<button class="cat" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="cat-emo">${cat.emoji}</span><b>${catName(cat)}</b><small>${t('home.known',{k,n:cs.length})}</small><span class="bar"><i style="width:${k/cs.length*100}%"></i></span></button>`;
     }).join('')}</div>
   </div>${tabbar('home')}`;
 }
@@ -736,45 +853,45 @@ function viewHome(){
 /* ---------- S3 Result ---------- */
 function donut(pct){   // Quizlet-style know/learn ring
   const R=46, C=2*Math.PI*R, k=C*pct;
-  return `<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="${Math.round(pct*100)}% known">
+  return `<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="${t('res.knownAria',{p:Math.round(pct*100)})}">
     <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--learn)" stroke-width="14"/>
     ${pct>0?`<circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--know)" stroke-width="14" stroke-dasharray="${k} ${C}" transform="rotate(-90 60 60)"/>`:''}
     <text x="60" y="60" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="var(--ink)" font-family="Pretendard">${Math.round(pct*100)}%</text></svg>`;
 }
 function showStreakCelebration(n){   // Duolingo-style, once per day
-  layer.innerHTML = `<div class="scrim" role="dialog" aria-modal="true" aria-label="${n} day streak"><div class="dialog celebrate">
-    <div class="flame" aria-hidden="true">🔥</div><b>${n} day streak!</b>
-    <p>${n===1?'You started a streak. Come back tomorrow to keep it going.':'You’re on a roll. Come back tomorrow to keep it going.'}</p>
-    <button class="btn primary" data-act="close-layer">Continue</button></div></div>`;
+  layer.innerHTML = `<div class="scrim" role="dialog" aria-modal="true" aria-label="${t('home.streak',{n})}"><div class="dialog celebrate">
+    <div class="flame" aria-hidden="true">🔥</div><b>${t('streak.title',{n})}</b>
+    <p>${n===1?t('streak.first'):t('streak.more')}</p>
+    <button class="btn primary" data-act="close-layer">${t('streak.cont')}</button></div></div>`;
 }
 function viewResult(){
   const r = lastResult, total = r.know + r.learn, pct = total ? r.know/total : 0;
-  const head = r.learn===0 ? ['🏆','Perfect round!'] : pct>=.8 ? ['🎉','Great job!'] : pct>=.5 ? ['💪','Nice progress!'] : ['🌱','Every sign counts!'];
+  const head = r.learn===0 ? ['🏆',t('res.perfect')] : pct>=.8 ? ['🎉',t('res.great')] : pct>=.5 ? ['💪',t('res.nice')] : ['🌱',t('res.every')];
   const secs = Math.round(r.ms/1000), time = `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;
   const missed = [...new Set(r.missed)];
   return `<div class="page result">
     <div class="res-emoji" aria-hidden="true">${head[0]}</div>
     <h1 class="h1">${head[1]}</h1>
-    <p class="sub">You sorted ${total} sign${total===1?'':'s'} in ${time}</p>
+    <p class="sub">${t('res.sorted',{n:total,time})}</p>
     <div class="res-card">${donut(pct)}
-      <div class="res-legend"><div class="rl k"><b>${r.know}</b><span>Know it</span></div><div class="rl l"><b>${r.learn}</b><span>Still learning</span></div></div></div>
-    <div class="tiles"><div class="tile"><b>${time}</b><span>⏱ Time</span></div><div class="tile"><b>${Math.round(pct*100)}%</b><span>🎯 Accuracy</span></div><div class="tile"><b>${streakNow()}</b><span>🔥 Day streak</span></div></div>
-    ${missed.length?`<h2 class="h2">Signs to practice</h2><div class="thumbs">${missed.map(id=>{const c=byId[id];return `<button class="thumb" data-act="detail" data-arg="${id}"><div class="tb">${scene(c,'thumb')}</div><b lang="ko">${c.ko}</b></button>`}).join('')}</div>`:''}
+      <div class="res-legend"><div class="rl k"><b>${r.know}</b><span>${t('study.know')}</span></div><div class="rl l"><b>${r.learn}</b><span>${t('study.learn')}</span></div></div></div>
+    <div class="tiles"><div class="tile"><b>${time}</b><span>${t('res.time')}</span></div><div class="tile"><b>${Math.round(pct*100)}%</b><span>${t('res.acc')}</span></div><div class="tile"><b>${streakNow()}</b><span>${t('res.streak')}</span></div></div>
+    ${missed.length?`<h2 class="h2">${t('res.toPractice')}</h2><div class="thumbs">${missed.map(id=>{const c=byId[id];return `<button class="thumb" data-act="detail" data-arg="${id}"><div class="tb">${scene(c,'thumb')}</div><b lang="ko">${c.ko}</b></button>`}).join('')}</div>`:''}
   </div>
   <div class="footer-actions">
-    ${missed.length?`<button class="btn primary" data-act="retry">${ico('refresh',20)} Practice ${missed.length} missed sign${missed.length>1?'s':''}</button>`:`<button class="btn primary" data-act="start" data-arg="today">${ico('play',16)} Start another round</button>`}
-    <button class="btn secondary" data-act="tab" data-arg="home">Back to Home</button>
+    ${missed.length?`<button class="btn primary" data-act="retry">${ico('refresh',20)} ${t('res.practice',{n:missed.length})}</button>`:`<button class="btn primary" data-act="start" data-arg="today">${ico('play',16)} ${t('res.again')}</button>`}
+    <button class="btn secondary" data-act="tab" data-arg="home">${t('res.home')}</button>
   </div>`;
 }
 
 /* ---------- S4 Saved ---------- */
 function viewSaved(){
   const list = store.bookmarks.map(id=>byId[id]).filter(Boolean);
-  if(!list.length) return `<div class="page"><header class="topbar"><h1 class="h1">Saved</h1></header>
-    <div class="empty"><div class="empty-ic">${ico('bookmark',40)}</div><b>No saved signs yet</b><p>Swipe a card up, or tap the bookmark<br>while studying, to keep it here.</p>
-    <button class="btn primary small" data-act="start" data-arg="today">Start studying</button></div></div>${tabbar('saved')}`;
-  return `<div class="page"><header class="topbar"><h1 class="h1">Saved <span style="color:var(--ink3);font-weight:700">${list.length}</span></h1>
-      <button class="btn primary small" data-act="start" data-arg="saved">${ico('play',14)} Study</button></header>
+  if(!list.length) return `<div class="page"><header class="topbar"><h1 class="h1">${t('saved.title')}</h1></header>
+    <div class="empty"><div class="empty-ic">${ico('bookmark',40)}</div><b>${t('saved.emptyT')}</b><p>${t('saved.emptyD')}</p>
+    <button class="btn primary small" data-act="start" data-arg="today">${t('saved.startStudy')}</button></div></div>${tabbar('saved')}`;
+  return `<div class="page"><header class="topbar"><h1 class="h1">${t('saved.title')} <span style="color:var(--ink3);font-weight:700">${list.length}</span></h1>
+      <button class="btn primary small" data-act="start" data-arg="saved">${ico('play',14)} ${t('saved.study')}</button></header>
     <div class="grid">${list.map(c=>`<button class="grid-item" data-act="detail" data-arg="${c.id}"><div class="tb">${scene(c,'thumb')}</div><b lang="ko">${c.ko}</b><small>${c.en}</small></button>`).join('')}</div>
   </div>${tabbar('saved')}`;
 }
@@ -787,16 +904,16 @@ function viewProgress(){
   const ring = `<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#EEF0F3" stroke-width="12"/>
     <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--know)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 60 60)"/>
     <text x="60" y="60" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="var(--ink)" font-family="Pretendard">${Math.round(pct*100)}%</text></svg>`;
-  const stg = [['New',fresh,'#D1D5DB'],['Still learning',learning,'var(--learn)'],['Know it',review,'#86D19C'],['Mastered',mast,'var(--know)']];
-  return `<div class="page"><header class="topbar"><h1 class="h1">Progress</h1></header>
-    <div class="ring-card">${ring}<div><b>${known} of ${n} signs known</b><p>${seen?`Keep going — ${n-known} left to learn.`:'Start your first session to see progress here.'}</p></div></div>
-    <div class="tiles"><div class="tile"><b>${seen}</b><span>Studied</span></div><div class="tile"><b>${mast}</b><span>Mastered</span></div><div class="tile"><b>🔥 ${streakNow()}</b><span>Day streak</span></div></div>
-    <h2 class="h2">Learning stages</h2>
+  const stg = [[t('prog.new'),fresh,'#D1D5DB'],[t('study.learn'),learning,'var(--learn)'],[t('study.know'),review,'#86D19C'],[t('prog.mastered'),mast,'var(--know)']];
+  return `<div class="page"><header class="topbar"><h1 class="h1">${t('prog.title')}</h1></header>
+    <div class="ring-card">${ring}<div><b>${t('prog.known',{k:known,n})}</b><p>${seen?t('prog.left',{n:n-known}):t('prog.empty')}</p></div></div>
+    <div class="tiles"><div class="tile"><b>${seen}</b><span>${t('prog.studied')}</span></div><div class="tile"><b>${mast}</b><span>${t('prog.mastered')}</span></div><div class="tile"><b>🔥 ${streakNow()}</b><span>${t('prog.streak')}</span></div></div>
+    <h2 class="h2">${t('prog.stages')}</h2>
     <div class="stages" role="img" aria-label="${stg.map(s=>s[0]+' '+s[1]).join(', ')}">${stg.map(s=>`<i style="width:${s[1]/n*100}%;background:${s[2]}"></i>`).join('')}</div>
     <div class="legend">${stg.map(s=>`<span><i style="background:${s[2]}"></i>${s[0]} · ${s[1]}</span>`).join('')}</div>
-    <h2 class="h2">By category</h2>
+    <h2 class="h2">${t('prog.byCat')}</h2>
     <div class="rows">${CATS.map(cat=>{const cs=CARDS.filter(c=>c.cat===cat.id), k=cs.filter(c=>isKnown(c.id)).length;
-      return `<button class="row" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="emo">${cat.emoji}</span><span class="mid"><b>${cat.name}</b><span class="bar"><i style="width:${k/cs.length*100}%"></i></span></span><span class="num">${k}/${cs.length}</span></button>`}).join('')}</div>
+      return `<button class="row" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="emo">${cat.emoji}</span><span class="mid"><b>${catName(cat)}</b><span class="bar"><i style="width:${k/cs.length*100}%"></i></span></span><span class="num">${k}/${cs.length}</span></button>`}).join('')}</div>
   </div>${tabbar('progress')}`;
 }
 
@@ -804,33 +921,35 @@ function viewProgress(){
 function viewSettings(){
   const st=store.settings;
   const sw=(key,label,sub)=>`<div class="row"><span class="mid"><b>${label}</b><small>${sub}</small></span><button class="switch" role="switch" aria-checked="${st[key]}" aria-label="${label}" data-act="toggle" data-arg="${key}"></button></div>`;
-  return `<div class="page"><header class="topbar"><h1 class="h1">Settings</h1></header>
-    <div class="group-title">Study</div>
+  return `<div class="page"><header class="topbar"><h1 class="h1">${t('set.title')}</h1></header>
+    <div class="group-title">${t('set.study')}</div>
     <div class="rows">
-      <div class="row"><span class="mid"><b>Cards per session</b><small>Shorter sessions are easier to fit in</small></span>
-        <div class="seg" role="radiogroup" aria-label="Cards per session">${[10,20,30].map(v=>`<button role="radio" aria-checked="${st.sessionSize===v}" class="${st.sessionSize===v?'on':''}" data-act="size" data-arg="${v}">${v}</button>`).join('')}</div></div>
-      ${sw('showRoman','Show romanization','e.g. yakguk under 약국')}
-      ${sw('autoPlay','Auto-play pronunciation','Play audio when the answer opens')}
+      <div class="row"><span class="mid"><b>${t('set.size')}</b><small>${t('set.sizeSub')}</small></span>
+        <div class="seg" role="radiogroup" aria-label="${t('set.size')}">${[10,20,30].map(v=>`<button role="radio" aria-checked="${st.sessionSize===v}" class="${st.sessionSize===v?'on':''}" data-act="size" data-arg="${v}">${v}</button>`).join('')}</div></div>
+      ${sw('showRoman',t('set.roman'),t('set.romanSub'))}
+      ${sw('autoPlay',t('set.auto'),t('set.autoSub'))}
+      <div class="row"><span class="mid"><b>${t('set.lang')}</b><small>${t('set.langSub')}</small></span>
+        <div class="seg" role="radiogroup" aria-label="${t('set.lang')}">${[['ko','한국어'],['en','English']].map(([v,l])=>`<button role="radio" aria-checked="${lang()===v}" class="${lang()===v?'on':''}" data-act="lang" data-arg="${v}">${l}</button>`).join('')}</div></div>
     </div>
-    <div class="group-title">Sound</div>
-    <div class="rows"><button class="row" data-act="tts" data-arg="안녕하세요"><span class="emo">${ico('volume',22)}</span><span class="mid"><b>Test Korean voice</b><small>${koVoice?`Using “${koVoice.name}”`:'Plays 안녕하세요 (hello)'}</small></span>${ico('chev',20)}</button></div>
-    <div class="group-title">Help</div>
-    <div class="rows"><button class="row" data-act="replay"><span class="emo">${ico('help',22)}</span><span class="mid"><b>Replay tutorial</b></span>${ico('chev',20)}</button></div>
-    <div class="group-title">Data</div>
-    <div class="rows"><button class="row danger" data-act="reset"><span class="emo" style="color:var(--danger)">${ico('trash',22)}</span><span class="mid"><b>Reset all progress</b><small>Clears history, saved signs and streak</small></span></button></div>
-    <div class="group-title">About</div>
-    <div class="rows"><div class="row"><span class="emo">${ico('info',22)}</span><span class="mid"><b>SignSwipe 0.1 (prototype)</b><small>Sign images in this prototype are illustrations. The app uses real street photos and photorealistic AI images.</small></span></div></div>
+    <div class="group-title">${t('set.sound')}</div>
+    <div class="rows"><button class="row" data-act="tts" data-arg="안녕하세요"><span class="emo">${ico('volume',22)}</span><span class="mid"><b>${t('set.test')}</b><small>${koVoice?t('set.using',{name:koVoice.name}):t('set.plays')}</small></span>${ico('chev',20)}</button></div>
+    <div class="group-title">${t('set.help')}</div>
+    <div class="rows"><button class="row" data-act="replay"><span class="emo">${ico('help',22)}</span><span class="mid"><b>${t('set.replay')}</b></span>${ico('chev',20)}</button></div>
+    <div class="group-title">${t('set.data')}</div>
+    <div class="rows"><button class="row danger" data-act="reset"><span class="emo" style="color:var(--danger)">${ico('trash',22)}</span><span class="mid"><b>${t('set.reset')}</b><small>${t('set.resetSub')}</small></span></button></div>
+    <div class="group-title">${t('set.about')}</div>
+    <div class="rows"><div class="row"><span class="emo">${ico('info',22)}</span><span class="mid"><b>${t('set.ver')}</b><small>${t('set.aboutSub')}</small></span></div></div>
   </div>${tabbar('settings')}`;
 }
 
 /* ---------- Detail bottom sheet (Saved / Result) ---------- */
 function openDetail(id){
   const c = byId[id], bm = store.bookmarks.includes(id);
-  layer.innerHTML = `<div class="scrim bottom" role="dialog" aria-modal="true" aria-label="${c.ko} details"><div class="bsheet">
-    <div class="bs-photo">${scene(c,'wide')}<button class="icon-btn bs-close" data-act="close-layer" aria-label="Close">${ico('x',22)}</button></div>
+  layer.innerHTML = `<div class="scrim bottom" role="dialog" aria-modal="true" aria-label="${t('detail.aria',{ko:c.ko})}"><div class="bsheet">
+    <div class="bs-photo">${scene(c,'wide')}<button class="icon-btn bs-close" data-act="close-layer" aria-label="${t('common.close')}">${ico('x',22)}</button></div>
     <div class="bs-body">${answerHTML(c)}
-      <div class="tags"><span class="tag">${catOf(c).emoji} ${catOf(c).name}</span></div>
-      <div class="bs-actions"><button class="btn ${bm?'secondary':'primary'}" data-act="bm-detail" data-arg="${id}">${ico('bookmark',18,bm)} ${bm?'Remove from saved':'Save sign'}</button></div>
+      <div class="tags"><span class="tag">${catOf(c).emoji} ${catName(catOf(c))}</span></div>
+      <div class="bs-actions"><button class="btn ${bm?'secondary':'primary'}" data-act="bm-detail" data-arg="${id}">${ico('bookmark',18,bm)} ${bm?t('detail.remove'):t('detail.save')}</button></div>
     </div></div></div>`;
   const sc=$('.scrim',layer); sc.addEventListener('click',e=>{ if(e.target===sc) closeLayer(); });
 }
@@ -840,26 +959,26 @@ function openDetail(id){
    ========================================================= */
 function startSession(mode, arg, title){
   const q = buildQueue(mode, arg);
-  if(!q.length){ toast(mode==='review'?'Nothing to review right now':'No cards here yet'); return; }
+  if(!q.length){ toast(mode==='review'?t('toast.noReview'):t('toast.noCards')); return; }
   S = {mode, arg, title, queue:q, idx:0, know:0, learn:0, missed:[], history:[], t0:Date.now(), busy:false, streakLast:store.streak.last};
   route='study'; closeLayer(); render();
 }
 
 function renderStudy(){
   const cat = S.mode==='cat' ? CATS.find(c=>c.id===S.arg) : null;
-  app.innerHTML = `<section class="study" aria-label="Study session">
+  app.innerHTML = `<section class="study" aria-label="${t('study.aria')}">
     <div class="deck" id="deck"></div>
     <div class="hud hud-top">
-      <button class="icon-btn" data-act="exit" aria-label="Leave session">${ico('x',26)}</button>
-      <div class="progress" role="progressbar" aria-label="Session progress"><i id="pbar"></i></div>
+      <button class="icon-btn" data-act="exit" aria-label="${t('study.leave')}">${ico('x',26)}</button>
+      <div class="progress" role="progressbar" aria-label="${t('study.progress')}"><i id="pbar"></i></div>
       <div class="counter" id="counter"></div>
     </div>
     <div class="hud hud-hint" id="hint"></div>
     <div class="hud hud-bot">
-      <button class="round sm" id="bUndo" data-act="undo" aria-label="Undo last card">${ico('undo',20)}</button>
-      <button class="round lg learn" id="pLearn" data-act="judge" data-arg="learn" aria-label="Still learning">${ico('x',32)}</button>
-      <button class="round md" id="bSave" data-act="bm-current" aria-label="Save this sign">${ico('bookmark',22)}</button>
-      <button class="round lg know" id="pKnow" data-act="judge" data-arg="know" aria-label="Know it">${ico('check',32)}</button>
+      <button class="round sm" id="bUndo" data-act="undo" aria-label="${t('study.undo')}">${ico('undo',20)}</button>
+      <button class="round lg learn" id="pLearn" data-act="judge" data-arg="learn" aria-label="${t('study.learn')}">${ico('x',32)}</button>
+      <button class="round md" id="bSave" data-act="bm-current" aria-label="${t('study.save')}">${ico('bookmark',22)}</button>
+      <button class="round lg know" id="pKnow" data-act="judge" data-arg="know" aria-label="${t('study.know')}">${ico('check',32)}</button>
     </div>
     ${store.hintSeen?'':`<div class="coach" id="coach">${HAND}</div>`}
   </section>`;
@@ -870,9 +989,9 @@ function cardEl(id, under){
   const c = byId[id], el = document.createElement('div');
   el.className = 'card' + (under?' under':'');
   el.dataset.id = id;
-  el.innerHTML = `<div class="photo" role="img" aria-label="Photo of a Korean street sign">${scene(c,'full')}</div>
+  el.innerHTML = `<div class="photo" role="img" aria-label="${t('study.photo')}">${scene(c,'full')}</div>
     <div class="scrim-top"></div><div class="scrim-bot"></div><div class="dim"></div>
-    <div class="stamp stamp-know">KNOW IT</div><div class="stamp stamp-learn">STILL<br>LEARNING</div><div class="stamp stamp-save">SAVED</div>
+    <div class="stamp stamp-know">${t('stamp.know')}</div><div class="stamp stamp-learn">${t('stamp.learn')}</div><div class="stamp stamp-save">${t('stamp.save')}</div>
     ${under?'':`<div class="answer" aria-live="polite">${answerHTML(c)}</div>`}`;
   return el;
 }
@@ -894,7 +1013,7 @@ function updateHud(){
   $('#pKnow').classList.remove('hot'); $('#pLearn').classList.remove('hot');
   const bm = cur && store.bookmarks.includes(cur);
   $('#bSave').classList.toggle('on', !!bm); $('#bSave').setAttribute('aria-pressed', !!bm);
-  $('#hint').innerHTML = S.revealed ? '<span class="l">← Still learning</span>&nbsp;·&nbsp;<span class="k">Know it →</span>' : 'Tap the photo to reveal the answer';
+  $('#hint').innerHTML = S.revealed ? t('hint.back') : t('hint.front');
 }
 
 function setReveal(on){
@@ -962,7 +1081,7 @@ function commit(dir){
   record(id, dir);
   const pill = dir==='know' ? $('#pKnow') : $('#pLearn'); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
   if(navigator.vibrate) try{ navigator.vibrate(10); }catch(e){}
-  $('#live').textContent = dir==='know' ? 'Marked as known' : dir==='save' ? 'Saved, marked as still learning' : 'Marked as still learning';
+  $('#live').textContent = dir==='know' ? t('live.know') : dir==='save' ? t('live.save') : t('live.learn');
   setTimeout(()=>{
     S.idx++; S.busy=false;
     if(S.idx >= S.queue.length) return finish();
@@ -996,13 +1115,13 @@ function undo(){
     void el.offsetWidth;
     el.style.transition='transform .35s cubic-bezier(.2,.8,.2,1)'; el.style.transform='';
   }
-  toast('Undid last card');
+  toast(t('toast.undid'));
 }
 
 function toggleBookmarkCurrent(){
   const id = S.queue[S.idx]; if(!id) return;
   const i = store.bookmarks.indexOf(id);
-  if(i>=0){ store.bookmarks.splice(i,1); toast('Removed from saved'); } else { store.bookmarks.unshift(id); toast('Saved to your list'); }
+  if(i>=0){ store.bookmarks.splice(i,1); toast(t('toast.removed')); } else { store.bookmarks.unshift(id); toast(t('toast.saved')); }
   save(); updateHud();
 }
 
@@ -1015,7 +1134,7 @@ function finish(){
 
 async function exitStudy(){
   if(S.idx>0 && S.idx<S.queue.length){
-    const ok = await confirmDialog({title:'Leave this session?', body:'Your answers so far are saved. You can start a new session anytime.', ok:'Leave'});
+    const ok = await confirmDialog({title:t('dlg.leaveT'), body:t('dlg.leaveB'), ok:t('dlg.leave')});
     if(!ok) return;
   }
   go('home');
@@ -1040,7 +1159,7 @@ $('#screen').addEventListener('click', async e=>{
     case 'close-layer': closeLayer(); break;
     case 'bm-detail': {
       const i=store.bookmarks.indexOf(arg);
-      if(i>=0){ store.bookmarks.splice(i,1); toast('Removed from saved'); } else { store.bookmarks.unshift(arg); toast('Saved to your list'); }
+      if(i>=0){ store.bookmarks.splice(i,1); toast(t('toast.removed')); } else { store.bookmarks.unshift(arg); toast(t('toast.saved')); }
       save(); closeLayer(); render(); break; }
     case 'tts': speak(arg, b.classList.contains('tts')?b:null); break;
     case 'judge': commit(arg); break;
@@ -1049,10 +1168,11 @@ $('#screen').addEventListener('click', async e=>{
     case 'exit': exitStudy(); break;
     case 'toggle': store.settings[arg]=!store.settings[arg]; save(); render(); break;
     case 'size': store.settings.sessionSize=+arg; save(); render(); break;
+    case 'lang': setLang(arg); break;
     case 'replay': obStep=0; go('onboarding'); break;
     case 'reset': {
-      const ok = await confirmDialog({title:'Reset all progress?', body:'This clears your study history, saved signs and streak. This can’t be undone.', ok:'Reset', danger:true});
-      if(ok){ const keep={onboardingDone:true, hintSeen:store.hintSeen, settings:store.settings}; store={...DEFAULTS(), ...keep}; save(); render(); toast('Progress reset'); }
+      const ok = await confirmDialog({title:t('dlg.resetT'), body:t('dlg.resetB'), ok:t('dlg.reset'), danger:true});
+      if(ok){ const keep={onboardingDone:true, hintSeen:store.hintSeen, settings:store.settings}; store={...DEFAULTS(), ...keep}; save(); render(); toast(t('toast.reset')); }
       break; }
     case 'ob-next': obStep++; render(); break;
     case 'ob-done': store.onboardingDone=true; save(); obStep=0; go('home'); break;
@@ -1074,6 +1194,13 @@ document.addEventListener('keydown', e=>{
 
 $('#nReset').onclick = ()=>{ try{localStorage.removeItem(KEY);}catch(e){} store=DEFAULTS(); obStep=0; go('onboarding'); };
 $('#nOnb').onclick = ()=>{ obStep=0; go('onboarding'); };
+document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
+function setLang(v){
+  store.settings.lang=v; save(); document.documentElement.lang=v;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===v));
+  if(route==='study') updateHud(); else render();
+}
+setLang(lang());
 
 /* =========================================================
    10. Layout: phone frame on desktop, full screen on phones
