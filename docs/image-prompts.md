@@ -7,142 +7,20 @@
 2. **한글이 정확한지 꼭 확인해요.** 글자가 틀리면 다시 생성하거나, 글자 없이 만든 뒤 편집 도구로 한글을 넣어요.
 3. 만든 이미지를 **저장할 파일명** 그대로 `design/photos/` 폴더에 저장해요. 앱이 자동으로 그 사진을 써요.
    - 파일명은 **앞으로 저장할 이름**이에요. 이미지를 넣기 전에는 파일이 없어서 열리지 않는 게 정상이에요.
-4. **생활 표현** 카드는 글자가 없는 상황 사진만 만들면 돼요. 한국어는 앱이 말풍선으로 얹어요.
-5. 나중에 직접 찍은 실사진으로 바꿀 때도 같은 파일명으로 덮어쓰면 끝이에요. 자세한 기준은 [photo-guide.md](photo-guide.md)를 보세요.
-6. 이미지를 넣은 뒤 이 문서를 다시 만들면 ⬜가 ✅로 바뀌어요.
+4. 나중에 직접 찍은 실사진으로 바꿀 때도 같은 파일명으로 덮어쓰면 끝이에요. 자세한 기준은 [photo-guide.md](photo-guide.md)를 보세요.
+5. 이미지를 넣은 뒤 이 문서를 다시 만들면 ⬜가 ✅로 바뀌어요.
 
 ## 진행 현황 (문서를 만든 시점 기준)
 | 카테고리 | 이미지 있음 / 전체 |
 |---|---|
-| 💬 기본 표현 | 0 / 17 |
 | 🍜 음식·카페 | 0 / 18 |
 | 🚇 교통 | 0 / 17 |
 | 🛍️ 쇼핑 | 0 / 17 |
 | 🏥 의료·응급 | 0 / 17 |
 | 🚻 편의시설 | 0 / 17 |
 | 🏯 관광 | 0 / 17 |
+| 🏨 숙소 | 0 / 17 |
 | **합계** | **0 / 120** |
-
-## 💬 기본 표현 (Basic phrases)
-
-### ⬜ basics-001 · 안녕하세요 — Hello
-- 종류: 생활 표현 · 저장할 파일명: basics-001.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a small café counter with a smiling barista. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-002 · 감사합니다 — Thank you
-- 종류: 생활 표현 · 저장할 파일명: basics-002.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a restaurant exit with staff waving goodbye. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-003 · 이거 주세요 — This one, please
-- 종류: 생활 표현 · 저장할 파일명: basics-003.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a hand pointing at items in a bakery display case. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-004 · 네 — Yes
-- 종류: 생활 표현 · 저장할 파일명: basics-004.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a friendly shop clerk nodding at a counter in a small Seoul store. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-005 · 아니요 — No
-- 종류: 생활 표현 · 저장할 파일명: basics-005.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a traveler politely waving a hand at a street food stall in Seoul. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-006 · 죄송합니다 — I'm sorry
-- 종류: 생활 표현 · 저장할 파일명: basics-006.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a busy Seoul subway platform crowd seen from behind. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-007 · 실례합니다 — Excuse me
-- 종류: 생활 표현 · 저장할 파일명: basics-007.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a crowded shopping street in Myeongdong, people walking, seen at eye level. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-008 · 얼마예요? — How much is it?
-- 종류: 생활 표현 · 저장할 파일명: basics-008.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a hand pointing at colorful snacks at a traditional market stall in Seoul. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-009 · 어디예요? — Where is it?
-- 종류: 생활 표현 · 저장할 파일명: basics-009.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a tourist holding a phone map at a busy Seoul intersection. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-010 · 괜찮아요 — It's okay / No thanks
-- 종류: 생활 표현 · 저장할 파일명: basics-010.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a convenience store checkout counter with a plastic bag, cashier's hands. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-011 · 잠깐만요 — Just a moment
-- 종류: 생활 표현 · 저장할 파일명: basics-011.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: inside a crowded Seoul subway car near the doors. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-012 · 천천히 말해 주세요 — Please speak slowly
-- 종류: 생활 표현 · 저장할 파일명: basics-012.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a hotel front desk in Seoul with a smiling receptionist. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-013 · 영어 할 수 있어요? — Can you speak English?
-- 종류: 생활 표현 · 저장할 파일명: basics-013.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a tourist information desk inside a Seoul station. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-014 · 도와주세요 — Please help me
-- 종류: 생활 표현 · 저장할 파일명: basics-014.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a quiet residential alley in Seoul at dusk, lost-traveler mood. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-015 · 맛있어요 — It's delicious
-- 종류: 생활 표현 · 저장할 파일명: basics-015.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a table of Korean side dishes and a steaming stew, top-down at a restaurant. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-016 · 계산해 주세요 — The bill, please
-- 종류: 생활 표현 · 저장할 파일명: basics-016.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a restaurant cashier counter with a card terminal in Seoul. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
-
-### ⬜ basics-017 · 안녕히 계세요 — Goodbye (to someone staying)
-- 종류: 생활 표현 · 저장할 파일명: basics-017.jpg (design/photos 폴더) · 아직 없음
-
-```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: the glass entrance door of a small Seoul café seen from inside. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
-```
 
 ## 🍜 음식·카페 (Food & Cafe)
 
@@ -614,18 +492,18 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a green illuminated emergency exit sign above a door. The Korean text "비상구" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ health-015 · 아파요 — It hurts / I'm sick
-- 종류: 생활 표현 · 저장할 파일명: health-015.jpg (design/photos 폴더) · 아직 없음
+### ⬜ health-015 · 해열제 — Fever reducer
+- 종류: 상품 라벨 · 저장할 파일명: health-015.jpg (design/photos 폴더) · 아직 없음
 
 ```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a pharmacy counter seen from the customer side. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a small medicine box on a pharmacy counter. The Korean text "해열제" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
 ### ⬜ health-016 · 알레르기 — Allergy
-- 종류: 생활 표현 · 저장할 파일명: health-016.jpg (design/photos 폴더) · 아직 없음
+- 종류: 상품 라벨 · 저장할 파일명: health-016.jpg (design/photos 폴더) · 아직 없음
 
 ```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a restaurant table with a menu, a guest talking to a server. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: an allergen information label on the back of a snack package. The Korean text "알레르기" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
 ### ⬜ health-017 · 소화기 — Fire extinguisher
@@ -870,9 +748,130 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a souvenir shop sign in Insadong. The Korean text "기념품" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ sightseeing-017 · 사진 찍어 주세요 — Please take a photo
-- 종류: 생활 표현 · 저장할 파일명: sightseeing-017.jpg (design/photos 폴더) · 아직 없음
+### ⬜ sightseeing-017 · 포토존 — Photo zone
+- 종류: 간판 · 저장할 파일명: sightseeing-017.jpg (design/photos 폴더) · 아직 없음
 
 ```text
-Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: tourists in hanbok in front of a palace hall. Keep the upper-middle of the frame visually calm and free of text, because the app places a speech bubble there. No readable text anywhere. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a decorated photo zone sign at an outdoor festival. The Korean text "포토존" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+## 🏨 숙소 (Accommodation)
+
+### ⬜ stay-001 · 호텔 — Hotel
+- 종류: 간판 · 저장할 파일명: stay-001.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a vertical hotel sign on a building at night. The Korean text "호텔" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-002 · 게스트하우스 — Guesthouse
+- 종류: 간판 · 저장할 파일명: stay-002.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a small guesthouse sign by a door in a Seoul alley. The Korean text "게스트하우스" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-003 · 프런트 — Front desk
+- 종류: 간판 · 저장할 파일명: stay-003.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a hotel lobby with a sign above the reception desk. The Korean text "프런트" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-004 · 체크인 — Check-in
+- 종류: 안내문 · 저장할 파일명: stay-004.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a small stand sign on a hotel reception counter. The Korean text "체크인" is written large, sharp and correctly spelled in Hangul on the notice, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-005 · 체크아웃 — Check-out
+- 종류: 안내문 · 저장할 파일명: stay-005.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a printed notice on the back of a hotel room door. The Korean text "체크아웃" is written large, sharp and correctly spelled in Hangul on the notice, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-006 · 객실 — Guest rooms
+- 종류: 간판 · 저장할 파일명: stay-006.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a direction sign on a hotel corridor wall. The Korean text "객실" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-007 · 조식 — Breakfast
+- 종류: 안내문 · 저장할 파일명: stay-007.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a breakfast-hours stand sign at a hotel restaurant entrance. The Korean text "조식" is written large, sharp and correctly spelled in Hangul on the notice, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-008 · 비밀번호 — Password / Door code
+- 종류: 상품 라벨 · 저장할 파일명: stay-008.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a digital keypad door lock on a guesthouse door. The Korean text "비밀번호" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-009 · 세탁실 — Laundry room
+- 종류: 간판 · 저장할 파일명: stay-009.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a laundry room door sign with washing machines inside. The Korean text "세탁실" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-010 · 수건 — Towel
+- 종류: 상품 라벨 · 저장할 파일명: stay-010.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a stack of white towels with a small label on a shelf. The Korean text "수건" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-011 · 온수 — Hot water
+- 종류: 상품 라벨 · 저장할 파일명: stay-011.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a wall-mounted boiler control panel in a Korean apartment. The Korean text "온수" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-012 · 냉방 — Cooling (A/C)
+- 종류: 상품 라벨 · 저장할 파일명: stay-012.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: an air conditioner remote control held in a hand. The Korean text "냉방" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-013 · 난방 — Heating
+- 종류: 상품 라벨 · 저장할 파일명: stay-013.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a floor-heating thermostat panel on a wall. The Korean text "난방" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-014 · 전원 — Power (on/off)
+- 종류: 상품 라벨 · 저장할 파일명: stay-014.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: the power button area on a kettle or appliance. The Korean text "전원" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-015 · 분리수거 — Recycling
+- 종류: 간판 · 저장할 파일명: stay-015.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a row of recycling bins with a sign behind a building. The Korean text "분리수거" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-016 · 일반쓰레기 — General waste
+- 종류: 상품 라벨 · 저장할 파일명: stay-016.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a trash bin lid with a label in a guesthouse kitchen. The Korean text "일반쓰레기" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
+```
+
+### ⬜ stay-017 · 짐 보관 — Luggage storage
+- 종류: 간판 · 저장할 파일명: stay-017.jpg (design/photos 폴더) · 아직 없음
+
+```text
+Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: coin lockers with a sign in a Seoul station. The Korean text "짐 보관" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```

@@ -317,7 +317,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
   </div>
   <aside id="notes">
     <h2>SignSwipe</h2>
-    <div>인터랙션 프로토타입 · PRD_SRS v1.5 · Tinder식 학습 화면</div>
+    <div>인터랙션 프로토타입 · PRD_SRS v1.6 · Tinder식 학습 화면</div>
     <h3>화면 언어</h3>
     <button class="nbtn" data-lang="ko" aria-pressed="true">한국어</button><button class="nbtn" data-lang="en" aria-pressed="false">English</button>
     <h3>학습 화면 조작</h3>
@@ -341,13 +341,13 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
    1. Content data (PRD §7)
    ========================================================= */
 const CATS = [
-  {id:'basics',      name:'Basic phrases',      ko:'기본 표현',   emoji:'💬', color:'#14B8A6'},
   {id:'food',       name:'Food & Cafe',        ko:'음식·카페',   emoji:'🍜', color:'#F59E0B'},
   {id:'transport',   name:'Transport',          ko:'교통',       emoji:'🚇', color:'#3B82F6'},
   {id:'shopping',    name:'Shopping',           ko:'쇼핑',       emoji:'🛍️', color:'#EC4899'},
   {id:'health',      name:'Health & Emergency', ko:'의료·응급',   emoji:'🏥', color:'#10B981'},
   {id:'facilities',  name:'Facilities',         ko:'편의시설',    emoji:'🚻', color:'#8B5CF6'},
   {id:'sightseeing', name:'Sightseeing',        ko:'관광',       emoji:'🏯', color:'#EF4444'},
+  {id:'stay',        name:'Accommodation',      ko:'숙소',       emoji:'🏨', color:'#14B8A6'},
 ];
 
 const CARDS = [
@@ -417,16 +417,7 @@ const CARDS = [
    parts:[['박물','bangmul','many things'],['관','gwan','building']], phrase:['몇 시에 닫아요?','What time does it close?'],
    sign:{type:'stone', scene:'sky', font:'myeong'}},
 
-  /* Beyond signs: menus, product labels, notices and everyday phrases (kind defaults to 'sign') */
-  {id:'basics-001', cat:'basics', kind:'phrase', ko:'안녕하세요', rom:'annyeonghaseyo', en:'Hello', desc:'The most common greeting. Works any time of day.',
-   parts:[['안녕','annyeong','peace, well-being'],['하세요','haseyo','(polite) be / do']], phrase:['안녕하세요, 두 명이에요.','Hello, a table for two.'],
-   sign:{type:'bubble', scene:'indoor', font:'jua'}},
-  {id:'basics-002', cat:'basics', kind:'phrase', ko:'감사합니다', rom:'gamsahamnida', en:'Thank you', desc:'A polite thank-you. Say it when leaving a shop or restaurant.',
-   parts:[['감사','gamsa','gratitude'],['합니다','hamnida','(formal) do']], phrase:['맛있게 먹었습니다. 감사합니다!','That was delicious. Thank you!'],
-   sign:{type:'bubble', scene:'street', font:'jua'}},
-  {id:'basics-003', cat:'basics', kind:'phrase', ko:'이거 주세요', rom:'igeo juseyo', en:'This one, please', desc:'Point and say it — works for ordering almost anything.',
-   parts:[['이거','igeo','this'],['주세요','juseyo','please give']], phrase:['이거 두 개 주세요.','Two of these, please.'],
-   sign:{type:'bubble', scene:'night', font:'jua'}},
+  /* Beyond signs: menus, product labels and notices (kind defaults to 'sign') */
   {id:'food-005', cat:'food', kind:'menu', ko:'김치찌개', rom:'gimchijjigae', en:'Kimchi stew', desc:'A spicy stew with kimchi and pork or tuna. A classic lunch menu item.',
    parts:[['김치','gimchi','kimchi'],['찌개','jjigae','stew']], phrase:['김치찌개 하나 주세요.','One kimchi stew, please.'],
    sign:{type:'menu', scene:'indoor', font:'jua', items:[['된장찌개','8,000'],['비빔밥','9,000']], price:'8,000'}},
@@ -438,7 +429,7 @@ const CARDS = [
    sign:{type:'door', scene:'street', fg:'#15803D', font:'dh'}},
 ];
 /* Card kinds shown at the top of the answer panel */
-const KIND = {sign:['간판','Sign'], menu:['메뉴판','Menu'], label:['상품 라벨','Label'], notice:['안내문','Notice'], phrase:['생활 표현','Phrase']};
+const KIND = {sign:['간판','Sign'], menu:['메뉴판','Menu'], label:['상품 라벨','Label'], notice:['안내문','Notice']};
 
 /* Photos: add a real (or AI-generated) photo to any card with  photo:'photos/<card id>.webp'
    Cards without a photo fall back to the drawn illustration below. See docs/photo-guide.md */
@@ -464,9 +455,6 @@ const DESC_KO = {
   'sightseeing-001':'영어 지도와 안내를 무료로 받을 수 있어요. 빨간 "i" 표지판을 찾으세요.',
   'sightseeing-002':'궁궐, 박물관, 관광지 입장권을 여기서 사요.',
   'sightseeing-003':'한국의 국립박물관은 무료인 곳이 많아요.',
-  'basics-001':'가장 많이 쓰는 인사말이에요. 아침·점심·저녁 언제든 써요.',
-  'basics-002':'정중한 감사 인사예요. 가게나 식당을 나설 때 자주 써요.',
-  'basics-003':'손으로 가리키며 말하면 거의 무엇이든 주문할 수 있어요.',
   'food-005':'김치와 돼지고기나 참치를 넣은 매콤한 찌개예요. 대표적인 점심 메뉴예요.',
   'shopping-004':'과자와 라면 포장에 쓰여 있어요. 덜 매운 맛은 "순한맛"이에요.',
   'shopping-005':'가게 문에 걸려 있어요. 반대말은 "영업 종료"예요.',
@@ -474,22 +462,6 @@ const DESC_KO = {
 /* ---- Expanded deck (v1.5): 94 more cards, 120 in total ----
    row: [id, cat, kind, ko, rom, en, desc, descKo, parts "ko:rom:gloss|…", phraseKo, phraseEn, photo context for the AI image prompt] */
 const MORE = [
-  // 기본 표현 (everyday phrases — the photo shows the situation, the app overlays the phrase in a speech bubble)
-  [`basics-004`,`basics`,`phrase`,`네`,`ne`,`Yes`,`Polite "yes". Also used like "I see" or "okay".`,`정중한 "예"예요. "알겠어요"라는 뜻으로도 써요.`,`네:ne:yes`,`네, 맞아요.`,`Yes, that's right.`,`a friendly shop clerk nodding at a counter in a small Seoul store`],
-  [`basics-005`,`basics`,`phrase`,`아니요`,`aniyo`,`No`,`Polite "no".`,`정중하게 "아니"라고 할 때 써요.`,`아니요:aniyo:no (polite)`,`아니요, 괜찮아요.`,`No, I'm fine.`,`a traveler politely waving a hand at a street food stall in Seoul`],
-  [`basics-006`,`basics`,`phrase`,`죄송합니다`,`joesonghamnida`,`I'm sorry`,`A formal apology. 죄송해요 is a softer version.`,`정중한 사과예요. 조금 부드럽게는 "죄송해요"라고 해요.`,`죄송:joesong:apology|합니다:hamnida:(formal) do`,`늦어서 죄송합니다.`,`Sorry I'm late.`,`a busy Seoul subway platform crowd seen from behind`],
-  [`basics-007`,`basics`,`phrase`,`실례합니다`,`sillyehamnida`,`Excuse me`,`Use it to get past someone or before asking a stranger.`,`사람 사이를 지나가거나 낯선 사람에게 말을 걸 때 써요.`,`실례:sillye:rudeness|합니다:hamnida:(formal) do`,`실례합니다, 길 좀 물어볼게요.`,`Excuse me, can I ask for directions?`,`a crowded shopping street in Myeongdong, people walking, seen at eye level`],
-  [`basics-008`,`basics`,`phrase`,`얼마예요?`,`eolmayeyo`,`How much is it?`,`The key shopping question. Point at the item and ask.`,`물건을 가리키며 물어보면 돼요. 쇼핑할 때 가장 많이 써요.`,`얼마:eolma:how much|예요:yeyo:is it`,`이거 얼마예요?`,`How much is this?`,`a hand pointing at colorful snacks at a traditional market stall in Seoul`],
-  [`basics-009`,`basics`,`phrase`,`어디예요?`,`eodiyeyo`,`Where is it?`,`Put a place before it: 화장실 어디예요?`,`앞에 장소 이름을 붙여요. 예: 화장실 어디예요?`,`어디:eodi:where|예요:yeyo:is it`,`역이 어디예요?`,`Where is the station?`,`a tourist holding a phone map at a busy Seoul intersection`],
-  [`basics-010`,`basics`,`phrase`,`괜찮아요`,`gwaenchanayo`,`It's okay / No thanks`,`Means both "it's fine" and "no thanks".`,`"괜찮다", "사양할게요" 두 가지 뜻으로 다 써요.`,`괜찮아요:gwaenchanayo:it's okay`,`봉투는 괜찮아요.`,`I don't need a bag.`,`a convenience store checkout counter with a plastic bag, cashier's hands`],
-  [`basics-011`,`basics`,`phrase`,`잠깐만요`,`jamkkanmanyo`,`Just a moment`,`Ask someone to wait, or to let you through a crowd.`,`잠시 기다려 달라고 하거나 사람 많은 곳을 지나갈 때 써요.`,`잠깐:jamkkan:a moment|만요:manyo:just`,`잠깐만요, 내릴게요!`,`Excuse me, I'm getting off!`,`inside a crowded Seoul subway car near the doors`],
-  [`basics-012`,`basics`,`phrase`,`천천히 말해 주세요`,`cheoncheonhi malhae juseyo`,`Please speak slowly`,`Ask this when someone talks too fast.`,`말이 빠를 때 부탁하는 표현이에요.`,`천천히:cheoncheonhi:slowly|말해:malhae:speak|주세요:juseyo:please`,`죄송해요, 천천히 말해 주세요.`,`Sorry, please speak slowly.`,`a hotel front desk in Seoul with a smiling receptionist`],
-  [`basics-013`,`basics`,`phrase`,`영어 할 수 있어요?`,`yeongeo hal su isseoyo`,`Can you speak English?`,`Ask when you need help in English.`,`영어로 도움이 필요할 때 물어봐요.`,`영어:yeongeo:English|할 수 있어요:hal su isseoyo:can (do)`,`혹시 영어 할 수 있어요?`,`Do you happen to speak English?`,`a tourist information desk inside a Seoul station`],
-  [`basics-014`,`basics`,`phrase`,`도와주세요`,`dowajuseyo`,`Please help me`,`Use it in an emergency or when you are lost.`,`위급하거나 길을 잃었을 때 써요.`,`도와:dowa:help|주세요:juseyo:please`,`길을 잃었어요. 도와주세요.`,`I'm lost. Please help me.`,`a quiet residential alley in Seoul at dusk, lost-traveler mood`],
-  [`basics-015`,`basics`,`phrase`,`맛있어요`,`masisseoyo`,`It's delicious`,`Compliment the food — cooks love to hear it.`,`음식을 칭찬하는 말이에요. 사장님이 좋아해요.`,`맛:mat:taste|있어요:isseoyo:have`,`정말 맛있어요!`,`This is really delicious!`,`a table of Korean side dishes and a steaming stew, top-down at a restaurant`],
-  [`basics-016`,`basics`,`phrase`,`계산해 주세요`,`gyesanhae juseyo`,`The bill, please`,`In many restaurants you pay at the counter by the door.`,`많은 식당에서는 입구 계산대에서 계산해요.`,`계산:gyesan:bill|해 주세요:hae juseyo:please do`,`여기 계산해 주세요.`,`The bill here, please.`,`a restaurant cashier counter with a card terminal in Seoul`],
-  [`basics-017`,`basics`,`phrase`,`안녕히 계세요`,`annyeonghi gyeseyo`,`Goodbye (to someone staying)`,`Say it when you leave and the other person stays.`,`내가 떠나고 상대가 남을 때 하는 인사예요.`,`안녕히:annyeonghi:in peace|계세요:gyeseyo:stay`,`감사합니다. 안녕히 계세요!`,`Thank you. Goodbye!`,`the glass entrance door of a small Seoul café seen from inside`],
-
   // 음식·카페
   [`food-006`,`food`,`menu`,`비빔밥`,`bibimbap`,`Mixed rice bowl`,`Rice topped with vegetables, egg and chili paste. Mix before eating.`,`밥 위에 나물, 달걀, 고추장을 얹은 음식이에요. 비벼서 먹어요.`,`비빔:bibim:mixing|밥:bap:rice`,`비빔밥 하나요.`,`One bibimbap, please.`,`a wall menu board in a small Korean restaurant`],
   [`food-007`,`food`,`menu`,`냉면`,`naengmyeon`,`Cold noodles`,`Chilled buckwheat noodles. Popular in summer.`,`차가운 메밀국수예요. 여름에 인기가 많아요.`,`냉:naeng:cold|면:myeon:noodles`,`물냉면 두 개요.`,`Two cold noodle soups, please.`,`a paper menu on a stainless table in a noodle restaurant`],
@@ -546,8 +518,8 @@ const MORE = [
   [`health-012`,`health`,`sign`,`구급차`,`gugeupcha`,`Ambulance`,`Call 119 for an ambulance or fire.`,`구급차나 소방차는 119로 전화해요.`,`구급:gugeup:emergency aid|차:cha:vehicle`,`구급차 불러 주세요!`,`Please call an ambulance!`,`the side of a Korean ambulance parked at a hospital`],
   [`health-013`,`health`,`sign`,`경찰서`,`gyeongchalseo`,`Police station`,`Call 112 for the police.`,`경찰은 112로 전화해요.`,`경찰:gyeongchal:police|서:seo:office`,`지갑을 잃어버렸어요.`,`I lost my wallet.`,`a police station building sign in Seoul`],
   [`health-014`,`health`,`sign`,`비상구`,`bisanggu`,`Emergency exit`,`Green running-figure signs above doors.`,`문 위에 초록색 사람 모양 표지판이 있어요.`,`비상:bisang:emergency|구:gu:opening`,`비상구가 어디예요?`,`Where is the emergency exit?`,`a green illuminated emergency exit sign above a door`],
-  [`health-015`,`health`,`phrase`,`아파요`,`apayo`,`It hurts / I'm sick`,`Point to the spot: 여기가 아파요.`,`아픈 곳을 가리키며 "여기가 아파요"라고 해요.`,`아파요:apayo:hurts`,`머리가 아파요.`,`I have a headache.`,`a pharmacy counter seen from the customer side`],
-  [`health-016`,`health`,`phrase`,`알레르기`,`allereugi`,`Allergy`,`Useful at restaurants: 땅콩 알레르기 = peanut allergy.`,`식당에서 유용해요. 예: 땅콩 알레르기.`,`알레르기:allereugi:allergy`,`저 땅콩 알레르기 있어요.`,`I have a peanut allergy.`,`a restaurant table with a menu, a guest talking to a server`],
+  [`health-015`,`health`,`label`,`해열제`,`haeyeolje`,`Fever reducer`,`Medicine that brings a fever down. Ask at a pharmacy.`,`열을 내려 주는 약이에요. 약국에서 물어보세요.`,`해열:haeyeol:bringing down fever|제:je:medicine`,`해열제 있어요?`,`Do you have fever medicine?`,`a small medicine box on a pharmacy counter`],
+  [`health-016`,`health`,`label`,`알레르기`,`allereugi`,`Allergy`,`On food labels: 알레르기 유발 성분 = allergens.`,`식품 포장에 "알레르기 유발 성분"으로 쓰여 있어요.`,`알레르기:allereugi:allergy`,`저 땅콩 알레르기 있어요.`,`I have a peanut allergy.`,`an allergen information label on the back of a snack package`],
   [`health-017`,`health`,`sign`,`소화기`,`sohwagi`,`Fire extinguisher`,`Same sound as 소화 (digestion) but a different meaning.`,`빨간 소화기 표지판이에요. 소화제의 "소화"와 소리는 같지만 뜻이 달라요.`,`소화:sohwa:extinguishing|기:gi:device`,`불이야!`,`Fire!`,`a red fire extinguisher sign on a building wall`],
 
   // 편의시설
@@ -580,7 +552,26 @@ const MORE = [
   [`sightseeing-014`,`sightseeing`,`notice`,`관람 시간`,`gwallam sigan`,`Visiting hours`,`Also check the closed day (휴관일).`,`쉬는 날("휴관일")도 확인하세요.`,`관람:gwallam:viewing|시간:sigan:time`,`마지막 입장이 몇 시예요?`,`What time is last entry?`,`an information board at a palace entrance`],
   [`sightseeing-015`,`sightseeing`,`notice`,`휴관일`,`hyugwanil`,`Closed day`,`Many museums close on Mondays.`,`많은 박물관이 월요일에 쉬어요.`,`휴관:hyugwan:closed|일:il:day`,`오늘 휴관이에요?`,`Is it closed today?`,`a notice board at a museum entrance`],
   [`sightseeing-016`,`sightseeing`,`sign`,`기념품`,`ginyeompum`,`Souvenirs`,`Souvenir shops cluster near palaces and in Insadong.`,`궁궐 근처와 인사동에 기념품 가게가 많아요.`,`기념:ginyeom:commemoration|품:pum:goods`,`이거 선물 포장 돼요?`,`Can you gift-wrap this?`,`a souvenir shop sign in Insadong`],
-  [`sightseeing-017`,`sightseeing`,`phrase`,`사진 찍어 주세요`,`sajin jjigeo juseyo`,`Please take a photo`,`Ask a passer-by to take your picture.`,`지나가는 사람에게 사진을 부탁할 때 써요.`,`사진:sajin:photo|찍어:jjigeo:take|주세요:juseyo:please`,`저희 사진 좀 찍어 주세요.`,`Could you take a photo of us?`,`tourists in hanbok in front of a palace hall`],
+  [`sightseeing-017`,`sightseeing`,`sign`,`포토존`,`potojon`,`Photo zone`,`A spot decorated for taking photos.`,`사진 찍기 좋게 꾸며 놓은 곳이에요.`,`포토:poto:photo|존:jon:zone`,`포토존 어디예요?`,`Where is the photo zone?`,`a decorated photo zone sign at an outdoor festival`],
+
+  // 숙소 (Accommodation)
+  [`stay-001`,`stay`,`sign`,`호텔`,`hotel`,`Hotel`,`A hotel. Smaller places are often called 모텔 (motel).`,`호텔이에요. 작은 숙소는 "모텔"이라고도 해요.`,`호텔:hotel:hotel`,`호텔까지 가 주세요.`,`To the hotel, please.`,`a vertical hotel sign on a building at night`],
+  [`stay-002`,`stay`,`sign`,`게스트하우스`,`geseuteuhauseu`,`Guesthouse`,`Budget guesthouse, popular with backpackers.`,`배낭여행자가 많이 묵는 저렴한 숙소예요.`,`게스트하우스:geseuteuhauseu:guesthouse`,`오늘 방 있어요?`,`Do you have a room tonight?`,`a small guesthouse sign by a door in a Seoul alley`],
+  [`stay-003`,`stay`,`sign`,`프런트`,`peureonteu`,`Front desk`,`The reception desk. Also written 프론트.`,`안내 데스크예요. "프론트"라고도 써요.`,`프런트:peureonteu:front (desk)`,`프런트에 짐 맡겨도 돼요?`,`Can I leave my bags at the front desk?`,`a hotel lobby with a sign above the reception desk`],
+  [`stay-004`,`stay`,`notice`,`체크인`,`chekeuin`,`Check-in`,`Check-in is often from 3 p.m.`,`체크인은 보통 오후 3시부터예요.`,`체크인:chekeuin:check-in`,`체크인할게요.`,`I'd like to check in.`,`a small stand sign on a hotel reception counter`],
+  [`stay-005`,`stay`,`notice`,`체크아웃`,`chekeuaut`,`Check-out`,`Check-out is usually 11 a.m. or noon.`,`체크아웃은 보통 오전 11시나 정오예요.`,`체크아웃:chekeuaut:check-out`,`체크아웃은 몇 시예요?`,`What time is check-out?`,`a printed notice on the back of a hotel room door`],
+  [`stay-006`,`stay`,`sign`,`객실`,`gaeksil`,`Guest rooms`,`Hallway signs show room numbers, e.g. 객실 301–320.`,`손님 방이에요. 표지판에 "객실 301~320"처럼 써요.`,`객:gaek:guest|실:sil:room`,`제 객실이 몇 층이에요?`,`Which floor is my room on?`,`a direction sign on a hotel corridor wall`],
+  [`stay-007`,`stay`,`notice`,`조식`,`josik`,`Breakfast`,`Check whether it says 조식 포함 (breakfast included).`,`아침 식사예요. "조식 포함"인지 확인하세요.`,`조:jo:morning|식:sik:meal`,`조식 포함이에요?`,`Is breakfast included?`,`a breakfast-hours stand sign at a hotel restaurant entrance`],
+  [`stay-008`,`stay`,`label`,`비밀번호`,`bimilbeonho`,`Password / Door code`,`Guesthouses often use keypad door locks.`,`비밀번호예요. 게스트하우스는 번호키 문이 많아요.`,`비밀:bimil:secret|번호:beonho:number`,`비밀번호가 뭐예요?`,`What's the password?`,`a digital keypad door lock on a guesthouse door`],
+  [`stay-009`,`stay`,`sign`,`세탁실`,`setaksil`,`Laundry room`,`Coin washers are common in guesthouses.`,`빨래하는 방이에요. 게스트하우스에 동전 세탁기가 많아요.`,`세탁:setak:laundry|실:sil:room`,`세탁실 어디예요?`,`Where is the laundry room?`,`a laundry room door sign with washing machines inside`],
+  [`stay-010`,`stay`,`label`,`수건`,`sugeon`,`Towel`,`Some budget stays charge extra for towels.`,`수건이에요. 저렴한 숙소는 따로 돈을 받기도 해요.`,`수건:sugeon:towel`,`수건 더 주세요.`,`More towels, please.`,`a stack of white towels with a small label on a shelf`],
+  [`stay-011`,`stay`,`label`,`온수`,`onsu`,`Hot water`,`Look for it on boilers and faucets.`,`뜨거운 물이에요. 보일러나 수도꼭지에 쓰여 있어요.`,`온:on:warm|수:su:water`,`온수가 안 나와요.`,`There's no hot water.`,`a wall-mounted boiler control panel in a Korean apartment`],
+  [`stay-012`,`stay`,`label`,`냉방`,`naengbang`,`Cooling (A/C)`,`The cooling mode on air-conditioner remotes.`,`에어컨 리모컨의 시원한 바람 모드예요.`,`냉:naeng:cold|방:bang:room`,`에어컨이 안 돼요.`,`The air conditioner isn't working.`,`an air conditioner remote control held in a hand`],
+  [`stay-013`,`stay`,`label`,`난방`,`nanbang`,`Heating`,`Korean rooms are heated through the floor (ondol).`,`따뜻하게 하는 모드예요. 한국은 바닥 난방(온돌)이에요.`,`난:nan:warm|방:bang:room`,`난방 좀 켜 주세요.`,`Please turn on the heating.`,`a floor-heating thermostat panel on a wall`],
+  [`stay-014`,`stay`,`label`,`전원`,`jeonwon`,`Power (on/off)`,`The power button label on appliances.`,`가전제품의 켜고 끄는 버튼이에요.`,`전:jeon:electric|원:won:source`,`전원이 안 켜져요.`,`It won't turn on.`,`the power button area on a kettle or appliance`],
+  [`stay-015`,`stay`,`sign`,`분리수거`,`bullisugeo`,`Recycling`,`Sort plastic, cans, paper and glass separately.`,`재활용 분리배출이에요. 플라스틱, 캔, 종이, 유리를 나눠요.`,`분리:bulli:separate|수거:sugeo:collection`,`분리수거 어디서 해요?`,`Where do I sort the recycling?`,`a row of recycling bins with a sign behind a building`],
+  [`stay-016`,`stay`,`label`,`일반쓰레기`,`ilbansseuregi`,`General waste`,`Trash that cannot be recycled.`,`재활용이 안 되는 일반 쓰레기예요.`,`일반:ilban:general|쓰레기:sseuregi:trash`,`이거 일반쓰레기예요?`,`Is this general waste?`,`a trash bin lid with a label in a guesthouse kitchen`],
+  [`stay-017`,`stay`,`sign`,`짐 보관`,`jim bogwan`,`Luggage storage`,`Found at stations and hotels.`,`역이나 호텔에서 짐을 맡기는 곳이에요.`,`짐:jim:luggage|보관:bogwan:storage`,`짐 보관 돼요?`,`Can I store my luggage?`,`coin lockers with a sign in a Seoul station`],
 ];
 /* English scene notes for the first 26 cards (used for the AI image prompts) */
 const PROMPT_CTX = {
@@ -594,8 +585,7 @@ const PROMPT_CTX = {
   'facilities-001':'a restroom wayfinding sign in a subway corridor','facilities-002':'a bank branch sign on a Seoul street',
   'facilities-003':'an entrance wayfinding sign in a shopping mall','sightseeing-001':'a red tourist information sign near a palace',
   'sightseeing-002':'a wooden ticket office plaque at a palace','sightseeing-003':'large letters carved on a stone wall at a national museum',
-  'basics-001':'a small café counter with a smiling barista','basics-002':'a restaurant exit with staff waving goodbye',
-  'basics-003':'a hand pointing at items in a bakery display case','food-005':'a chalkboard menu in a small Korean restaurant',
+ 'food-005':'a chalkboard menu in a small Korean restaurant',
   'shopping-004':'a red ramen package on a convenience store shelf','shopping-005':'a hanging sign on a glass shop door',
 };
 MORE.forEach(([id,cat,kind,ko,rom,en,desc,dko,parts,pk,pe,ctx])=>{
@@ -723,9 +713,6 @@ const SIGN = {
   stone:(u,s,c)=>`<g filter="url(#${u}sh)"><rect x="22" y="330" width="346" height="196" rx="6" fill="#bab4a9"/>
       ${Array.from({length:6},(_,i)=>`<rect x="22" y="${342+i*32}" width="346" height="1.5" fill="#a59e92" opacity=".6"/>`).join('')}
       ${txt(c.ko,195,430,286,112,s.font,'#f4f0e8')}${txt(c.ko,195,427,286,112,s.font,'#58534a')}</g>`,
-  /* everyday phrase: speech bubble over a blurred scene */
-  bubble:(u,s,c)=>`<g filter="url(#${u}sh)"><rect x="34" y="196" width="322" height="204" rx="46" fill="#fff"/><polygon points="118,392 170,392 104,456" fill="#fff"/>
-      ${txt(c.ko,195,298,266,78,s.font,'#111827')}</g>`,
   /* menu board: the target item is circled */
   menu:(u,s,c)=>{
     const rows=[[c.ko,s.price],...s.items];
@@ -752,7 +739,7 @@ const SIGN = {
 };
 
 /* A card's picture: the photo file photos/<card id>.jpg (or card.photo) when it exists,
-   otherwise a stand-in illustration. Phrase cards show a situation photo with the phrase in a speech bubble. */
+   otherwise a stand-in illustration. */
 const PHOTO_DIR = 'photos/';
 const PHOTO_POS = {full:'center 40%', thumb:'center 35%', wide:'center 35%', hero:'center 30%'};
 const photoMissing = new Set();     // ids whose photo failed once — don't request them again
@@ -761,29 +748,21 @@ function scene(c, mode='full'){
   const src = c.photo || `${PHOTO_DIR}${c.id}.jpg`;
   const img = `<img src="${src}" alt="" draggable="false" decoding="async" ${mode==='full'?'':'loading="lazy"'}
     data-id="${c.id}" data-mode="${mode}" style="object-position:${PHOTO_POS[mode]||'center'}" onerror="photoFallback(this)">`;
-  return c.kind==='phrase' ? img + bubbleOverlay(c, mode) : img;
-}
-function bubbleOverlay(c, mode){
-  const u='o'+(uid++);
-  return `<svg class="bubble-ov" viewBox="${VIEW[mode]}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs>
-    <filter id="${u}sh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="14" stdDeviation="12" flood-color="#000" flood-opacity=".45"/></filter></defs>
-    ${SIGN.bubble(u,{font:'jua'},c)}</svg>`;
+  return img;
 }
 function photoFallback(img){   // missing/broken photo file -> show the stand-in illustration instead
   photoMissing.add(img.dataset.id);
-  const ov = img.nextElementSibling; if(ov && ov.classList.contains('bubble-ov')) ov.remove();
   const tmp=document.createElement('div'); tmp.innerHTML=drawScene(byId[img.dataset.id], img.dataset.mode);
   img.replaceWith(tmp.firstElementChild);
 }
 /* Stand-in look for cards that have neither a photo nor a hand-made illustration */
-const CAT_SCENE = {basics:'indoor', food:'night', transport:'subway', shopping:'indoor', health:'street', facilities:'indoor', sightseeing:'sky'};
+const CAT_SCENE = {stay:'indoor', food:'night', transport:'subway', shopping:'indoor', health:'street', facilities:'indoor', sightseeing:'sky'};
 function autoSign(c){
   const col = (CATS.find(x=>x.id===c.cat)||{color:'#475569'}).color, scn = CAT_SCENE[c.cat]||'street';
   switch(c.kind){
     case 'menu':   return {type:'menu', scene:'indoor', font:'jua', items:[['라면','4,000'],['만두','5,000']], price:'9,000'};
     case 'label':  return {type:'label', scene:'indoor', bg:col, fg:'#FFFFFF', font:'bhs'};
     case 'notice': return {type:'door', scene:'street', fg:shade(col,-50), font:'dh'};
-    case 'phrase': return {type:'bubble', scene:scn, font:'jua'};
     default:       return {type:'fascia', scene:scn, bg:shade(col,-30), fg:'#FFFFFF', trim:shade(col,-80), font:'bhs'};
   }
 }
@@ -850,12 +829,12 @@ const plural = (n,w) => `${n} ${w}${n===1?'':'s'}`;
 const I18N = {
   en:{
     'tab.home':'Home','tab.saved':'Saved','tab.progress':'Progress','tab.settings':'Settings',
-    'ob.read':'Can you read it?','ob.t1':'Read the Korean','ob.d1':'Each card shows Korean you\u2019ll meet in Korea \u2014 signs, menus, labels and everyday phrases. Sound it out before you check the answer.',
+    'ob.read':'Can you read it?','ob.t1':'Read the Korean','ob.d1':'Each card shows a Korean word you\u2019ll see in Korea \u2014 on signs, menus, labels and notices. Sound it out before you check the answer.',
     'ob.t2':'Tap to reveal','ob.d2':'Tap the card to see the reading, meaning and pronunciation. Tap again to hide it.',
     'ob.t3':'Swipe to sort','ob.d3':'Right if you know it, left if you’re still learning. Cards you miss come back for review.',
     'ob.still':'Still<br>learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.next':'Next','ob.start':'Start learning',
     'ob.aria':v=>`Tutorial step ${v.i} of 3`,
-    'home.streak':v=>`${v.n} day streak`,'home.title':'Ready for<br>real-life Korean?','home.sub':'Signs, menus and everyday phrases \u2014 3 minutes at a time.',
+    'home.streak':v=>`${v.n} day streak`,'home.title':'Ready to read<br>Korean words in Korea?','home.sub':'Signs, menus, labels and notices \u2014 3 minutes at a time.',
     'home.today':'Today’s cards','home.meta':v=>`${v.size} cards · about ${v.min} min`,'home.start':'Start',
     'home.review':v=>`Review ${plural(v.n,'card')}`,'home.reviewSub':'Ones you’re still learning','home.cats':'Categories','home.known':v=>`${v.k} / ${v.n} known`,
     'res.perfect':'Perfect round!','res.great':'Great job!','res.nice':'Nice progress!','res.every':'Every card counts!',
@@ -890,12 +869,12 @@ const I18N = {
   },
   ko:{
     'tab.home':'홈','tab.saved':'저장','tab.progress':'진행도','tab.settings':'설정',
-    'ob.read':'읽을 수 있나요?','ob.t1':'한국어를 읽어 보세요','ob.d1':'카드마다 한국에서 실제로 만나는 한국어가 나와요. 간판, 메뉴판, 상품 라벨, 생활 표현까지요. 정답을 보기 전에 소리 내어 읽어 보세요.',
+    'ob.read':'읽을 수 있나요?','ob.t1':'한국어를 읽어 보세요','ob.d1':'카드마다 한국에서 실제로 보게 되는 한국어 단어가 나와요. 간판, 메뉴판, 상품 라벨, 안내문까지요. 정답을 보기 전에 소리 내어 읽어 보세요.',
     'ob.t2':'탭해서 정답 보기','ob.d2':'카드를 탭하면 읽는 법, 뜻, 발음이 나와요. 한 번 더 탭하면 닫혀요.',
     'ob.t3':'스와이프로 분류하기','ob.d3':'알면 오른쪽, 아직 모르면 왼쪽으로 넘기세요. 모르는 카드는 나중에 다시 나와요.',
     'ob.still':'아직<br>몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.next':'다음','ob.start':'학습 시작',
     'ob.aria':v=>`튜토리얼 ${v.i} / 3단계`,
-    'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국에서 바로 쓰는<br>한국어, 시작해요!','home.sub':'간판, 메뉴판, 생활 표현까지 하루 3분이면 돼요.',
+    'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국 곳곳의 한국어 단어,<br>읽어 볼까요?','home.sub':'간판, 메뉴판, 라벨, 안내문까지 하루 3분이면 돼요.',
     'home.today':'오늘의 카드','home.meta':v=>`${v.size}장 · 약 ${v.min}분`,'home.start':'시작',
     'home.review':v=>`복습할 카드 ${v.n}개`,'home.reviewSub':'아직 익히는 중인 카드','home.cats':'카테고리','home.known':v=>`${v.n}개 중 ${v.k}개 알아요`,
     'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
