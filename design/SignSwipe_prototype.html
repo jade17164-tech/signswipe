@@ -133,6 +133,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 
 .hud{position:absolute;left:0;right:0;z-index:10;pointer-events:none;color:#fff}
 .hud *{pointer-events:auto}
+.hud-hint, .hud-hint *{pointer-events:none!important}
 .hud-top{top:calc(var(--st) + 4px);height:44px;display:flex;align-items:center;gap:12px;padding:0 12px}
 .icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:22px;flex:none}
 .hud-top .icon-btn{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
@@ -283,7 +284,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 .bs-close{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff}
 .bs-body{padding:20px}
 .bs-actions{display:flex;gap:10px;margin-top:16px}
-.toast{position:absolute;left:50%;bottom:calc(var(--sb) + 92px);transform:translateX(-50%);z-index:50;background:rgba(17,24,39,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;animation:toast 2s forwards;pointer-events:none}
+.toast{position:absolute;left:50%;bottom:calc(var(--sb) + 150px);transform:translateX(-50%);z-index:50;background:rgba(17,24,39,.92);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;font-weight:600;white-space:nowrap;animation:toast 2s forwards;pointer-events:none}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,8px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
@@ -320,7 +321,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
     <ul>
       <li><span>알아요</span><span><kbd>→</kbd> 오른쪽 스와이프</span></li>
       <li><span>아직 몰라요</span><span><kbd>←</kbd> 왼쪽 스와이프</span></li>
-      <li><span>저장 + 아직 몰라요</span><span><kbd>↑</kbd> 위로 스와이프</span></li>
+      <li><span>저장 (판정 없음)</span><span><kbd>↑</kbd> 위로 스와이프</span></li>
       <li><span>정답 보기</span><span><kbd>Space</kbd> 탭</span></li>
       <li><span>되돌리기</span><span><kbd>Z</kbd></span></li>
       <li><span>발음 듣기</span><span><kbd>P</kbd></span></li>
@@ -653,9 +654,9 @@ const I18N = {
     'hint.front':'Tap the photo to reveal the answer','hint.back':'<span class="l">← Still learning</span>&nbsp;·&nbsp;<span class="k">Know it →</span>',
     'tts.aria':v=>`Play pronunciation of ${v.ko}`,
     'toast.noReview':'Nothing to review right now','toast.noCards':'No cards here yet','toast.undid':'Undid last card',
-    'toast.removed':'Removed from saved','toast.saved':'Saved to your list','toast.reset':'Progress reset',
+    'toast.removed':'Removed from saved','toast.saved':'Saved to your list','toast.already':'Already in your saved list','toast.reset':'Progress reset',
     'toast.noAudio':'Audio isn’t supported in this browser','toast.noVoice':'No Korean voice found — using default',
-    'live.know':'Marked as known','live.save':'Saved, marked as still learning','live.learn':'Marked as still learning',
+    'live.know':'Marked as known','live.learn':'Marked as still learning',
     'dlg.leaveT':'Leave this session?','dlg.leaveB':'Your answers so far are saved. You can start a new session anytime.','dlg.leave':'Leave',
     'dlg.resetT':'Reset all progress?','dlg.resetB':'This clears your study history, saved signs and streak. This can’t be undone.','dlg.reset':'Reset',
   },
@@ -693,9 +694,9 @@ const I18N = {
     'hint.front':'사진을 탭하면 정답이 나와요','hint.back':'<span class="l">← 아직 몰라요</span>&nbsp;·&nbsp;<span class="k">알아요 →</span>',
     'tts.aria':v=>`${v.ko} 발음 듣기`,
     'toast.noReview':'지금은 복습할 간판이 없어요','toast.noCards':'아직 카드가 없어요','toast.undid':'방금 카드를 되돌렸어요',
-    'toast.removed':'저장을 해제했어요','toast.saved':'저장했어요','toast.reset':'학습 기록을 초기화했어요',
+    'toast.removed':'저장을 해제했어요','toast.saved':'저장했어요','toast.already':'이미 저장한 간판이에요','toast.reset':'학습 기록을 초기화했어요',
     'toast.noAudio':'이 브라우저는 소리 재생을 지원하지 않아요','toast.noVoice':'한국어 음성이 없어 기본 음성으로 들려줘요',
-    'live.know':'알아요로 표시했어요','live.save':'저장하고 아직 몰라요로 표시했어요','live.learn':'아직 몰라요로 표시했어요',
+    'live.know':'알아요로 표시했어요','live.learn':'아직 몰라요로 표시했어요',
     'dlg.leaveT':'학습을 그만할까요?','dlg.leaveB':'지금까지 넘긴 카드는 저장돼요. 언제든 새로 시작할 수 있어요.','dlg.leave':'그만하기',
     'dlg.resetT':'학습 기록을 모두 지울까요?','dlg.resetB':'학습 기록, 저장한 간판, 연속 학습일이 모두 지워지고 되돌릴 수 없어요.','dlg.reset':'초기화',
   },
@@ -1024,65 +1025,87 @@ function setReveal(on){
 
 function hideCoach(){ const c=$('#coach'); if(c){ c.style.opacity=0; setTimeout(()=>c.remove(),300); } if(!store.hintSeen){ store.hintSeen=true; save(); } }
 
-/* Drag & swipe — thresholds from PRD §9.4 */
+/* Drag & swipe — thresholds from PRD §9.4.
+   Only left/right decides Know / Still learning. A steep upward swipe just saves the card,
+   so a thumb that arcs upward while swiping right can never be recorded as "still learning". */
+const SWIPE = {dist:.25, speed:500, minFlick:30, tapMove:8, tapTime:500, upDist:.2};
+function swipeIntent(dx, dy, vx, W, H){
+  const adx=Math.abs(dx), ady=Math.abs(dy);
+  const horizontal = adx >= ady*.5;                       // within ~63° of horizontal counts as a side swipe
+  if(horizontal && (dx >  W*SWIPE.dist || (vx >  SWIPE.speed && dx >  SWIPE.minFlick))) return 'know';
+  if(horizontal && (dx < -W*SWIPE.dist || (vx < -SWIPE.speed && dx < -SWIPE.minFlick))) return 'learn';
+  if(dy < -H*SWIPE.upDist && ady > adx*2) return 'save';
+  return null;
+}
 function attachDrag(el){
   let sx=0, sy=0, dx=0, dy=0, t0=0, down=false, samples=[];
   const W = el.offsetWidth || 390, H = el.offsetHeight || 844;
   const stamps = {know:$('.stamp-know',el), learn:$('.stamp-learn',el), save:$('.stamp-save',el)};
+  const clamp = v => Math.max(0, Math.min(1, v));
   const paint = () => {
     el.style.transform = `translate(${dx}px,${dy}px) rotate(${dx/W*15}deg)`;
-    stamps.know.style.opacity = Math.max(0, Math.min(1, dx/(W*.3)));
-    stamps.learn.style.opacity = Math.max(0, Math.min(1, -dx/(W*.3)));
-    stamps.save.style.opacity = Math.abs(dx)<W*.2 ? Math.max(0, Math.min(1, -dy/(H*.2))) : 0;
-    $('#pKnow').classList.toggle('hot', dx > W*.15);       // Tinder-style: the matching button lights up
-    $('#pLearn').classList.toggle('hot', dx < -W*.15);
+    const horizontal = Math.abs(dx) >= Math.abs(dy)*.5, steepUp = dy<0 && Math.abs(dy) > Math.abs(dx)*2;
+    stamps.know.style.opacity  = horizontal ? clamp(dx/(W*SWIPE.dist)) : 0;      // stamps preview the real outcome
+    stamps.learn.style.opacity = horizontal ? clamp(-dx/(W*SWIPE.dist)) : 0;
+    stamps.save.style.opacity  = steepUp ? clamp(-dy/(H*SWIPE.upDist)) : 0;
+    $('#pKnow').classList.toggle('hot', horizontal && dx > W*.12);                // Tinder-style: the matching button lights up
+    $('#pLearn').classList.toggle('hot', horizontal && dx < -W*.12);
   };
-  const cool = () => { $('#pKnow').classList.remove('hot'); $('#pLearn').classList.remove('hot'); };
+  const reset = () => {
+    el.style.transition='transform .45s cubic-bezier(.3,1.5,.5,1)';             // spring back
+    el.style.transform=''; Object.values(stamps).forEach(s=>s.style.opacity=0);
+    $('#pKnow').classList.remove('hot'); $('#pLearn').classList.remove('hot');
+    setTimeout(()=>el.classList.remove('moving'),300);
+  };
   el.addEventListener('pointerdown', e=>{
     if(S.busy || e.button>0 || e.target.closest('button')) return;
-    el.setPointerCapture(e.pointerId); down=true; sx=e.clientX; sy=e.clientY; dx=dy=0; t0=performance.now();
+    try{ el.setPointerCapture(e.pointerId); }catch(err){}
+    down=true; sx=e.clientX; sy=e.clientY; dx=dy=0; t0=performance.now();
     samples=[[t0,0]]; el.style.transition='none';
   });
   el.addEventListener('pointermove', e=>{
     if(!down) return;
     dx=(e.clientX-sx)/scale; dy=(e.clientY-sy)/scale;
-    if(Math.hypot(dx,dy)>8){ el.classList.add('moving'); hideCoach(); }
-    samples.push([performance.now(),dx]); if(samples.length>6) samples.shift();
+    if(Math.hypot(dx,dy)>SWIPE.tapMove){ el.classList.add('moving'); hideCoach(); }
+    const now=performance.now(); samples.push([now,dx]);
+    while(samples.length>2 && now-samples[0][0]>100) samples.shift();           // velocity over the last ~100 ms
     paint();
   });
   const end = e=>{
     if(!down) return; down=false;
     const dt=performance.now()-t0, [ta,xa]=samples[0], [tb,xb]=samples[samples.length-1];
     const vx = tb>ta ? (xb-xa)/(tb-ta)*1000 : 0;   // px/s
-    if(Math.hypot(dx,dy)<8 && dt<350){ el.classList.remove('moving'); el.style.transform=''; setReveal(!S.revealed); return; }
-    if(dx>W*.3 || (vx>500 && dx>30)) return commit('know');
-    if(dx<-W*.3 || (vx<-500 && dx<-30)) return commit('learn');
-    if(dy<-H*.2 && Math.abs(dx)<W*.2) return commit('save');
-    el.style.transition='transform .45s cubic-bezier(.3,1.5,.5,1)';   // spring back
-    el.style.transform=''; Object.values(stamps).forEach(s=>s.style.opacity=0); cool();
-    setTimeout(()=>el.classList.remove('moving'),300);
+    if(e.type==='pointerup' && Math.hypot(dx,dy)<SWIPE.tapMove && dt<SWIPE.tapTime){ el.classList.remove('moving'); el.style.transform=''; setReveal(!S.revealed); return; }
+    const intent = e.type==='pointercancel' ? null : swipeIntent(dx, dy, vx, W, H);
+    if(intent==='know' || intent==='learn') return commit(intent);
+    if(intent==='save') saveCurrent();
+    reset();
   };
   el.addEventListener('pointerup', end); el.addEventListener('pointercancel', end);
 }
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
 function commit(dir){
+  if(!S || (dir!=='know' && dir!=='learn')) return;
   const el = topCard(); if(!el || S.busy) return;
   S.busy = true; hideCoach();
-  const W = el.offsetWidth, H = el.offsetHeight, id = el.dataset.id;
+  const sess = S;
+  const W = el.offsetWidth, id = el.dataset.id;
   el.classList.add('moving');
+  el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
   $('.stamp-'+dir, el).style.opacity = 1;
   if(RM.matches){ el.style.transition='opacity .2s'; el.style.opacity=0; }
   else{
     el.style.transition='transform .28s ease-out';
-    el.style.transform = dir==='save' ? `translate(0,${-H*1.1}px)` : `translate(${(dir==='know'?1:-1)*W*1.5}px,${80}px) rotate(${dir==='know'?28:-28}deg)`;
+    el.style.transform = `translate(${(dir==='know'?1:-1)*W*1.5}px,80px) rotate(${dir==='know'?28:-28}deg)`;
   }
   const under = $('#deck .card.under'); if(under) under.classList.add('promote');
   record(id, dir);
-  const pill = dir==='know' ? $('#pKnow') : $('#pLearn'); pill.classList.remove('bump'); void pill.offsetWidth; pill.classList.add('bump');
+  const btn = dir==='know' ? $('#pKnow') : $('#pLearn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
   if(navigator.vibrate) try{ navigator.vibrate(10); }catch(e){}
-  $('#live').textContent = dir==='know' ? t('live.know') : dir==='save' ? t('live.save') : t('live.learn');
+  $('#live').textContent = dir==='know' ? t('live.know') : t('live.learn');
   setTimeout(()=>{
+    if(S!==sess) return;            // user left the session while the card was flying away
     S.idx++; S.busy=false;
     if(S.idx >= S.queue.length) return finish();
     mountCards();
@@ -1090,28 +1113,34 @@ function commit(dir){
 }
 
 function record(id, dir){
-  const prev = P(id) ? {...P(id)} : null, prevBm = store.bookmarks.includes(id), prevStreak = {...store.streak};
+  const prev = P(id) ? {...P(id)} : null, prevStreak = {...store.streak};
   const p = P(id) ? {...P(id)} : {box:0, seen:0, know:0};
   if(dir==='know'){ p.box = Math.min(Math.max(p.box,1)+1, 5); p.know++; S.know++; }
   else { p.box = 1; S.learn++; S.missed.push(id); }
-  if(dir==='save' && !prevBm) store.bookmarks.unshift(id);
   p.seen++; p.last = today(); p.due = addDays(today(), INTERVAL[p.box]);
   store.progress[id] = p; bumpStreak(); save();
-  S.history.push({id, dir, prev, prevBm, prevStreak});
+  S.history.push({id, dir, prev, prevStreak});
+}
+
+/* Swipe up / ↑ key: save the card without judging it (it stays on screen) */
+function saveCurrent(){
+  const id = S.queue[S.idx]; if(!id) return;
+  if(store.bookmarks.includes(id)){ toast(t('toast.already')); return; }
+  store.bookmarks.unshift(id); save(); updateHud(); toast(t('toast.saved'));
+  const b=$('#bSave'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
 }
 
 function undo(){
   if(!S.history.length || S.busy) return;
   const h = S.history.pop();
   if(h.prev) store.progress[h.id]=h.prev; else delete store.progress[h.id];
-  if(!h.prevBm) store.bookmarks = store.bookmarks.filter(x=>x!==h.id);
   store.streak = h.prevStreak; save();
   if(h.dir==='know') S.know--; else { S.learn--; S.missed.pop(); }
   S.idx--; mountCards();
   const el = topCard();
   if(!RM.matches){
     el.style.transition='none';
-    el.style.transform = h.dir==='save' ? 'translate(0,-900px)' : `translate(${h.dir==='know'?600:-600}px,80px) rotate(${h.dir==='know'?28:-28}deg)`;
+    el.style.transform = `translate(${h.dir==='know'?600:-600}px,80px) rotate(${h.dir==='know'?28:-28}deg)`;
     void el.offsetWidth;
     el.style.transition='transform .35s cubic-bezier(.2,.8,.2,1)'; el.style.transform='';
   }
@@ -1146,6 +1175,7 @@ async function exitStudy(){
 $('#screen').addEventListener('click', async e=>{
   const b = e.target.closest('[data-act]'); if(!b) return;
   const a = b.dataset.act, arg = b.dataset.arg;
+  if(e.detail>0 && route==='study') b.blur();   // mouse/touch click: don't leave focus on ✕/✓ (Space would press it again)
   switch(a){
     case 'tab': go(arg); break;
     case 'start': {
@@ -1185,8 +1215,12 @@ document.addEventListener('keydown', e=>{
   const k = e.key;
   if(k==='ArrowRight'){ e.preventDefault(); commit('know'); }
   else if(k==='ArrowLeft'){ e.preventDefault(); commit('learn'); }
-  else if(k==='ArrowUp'){ e.preventDefault(); commit('save'); }
-  else if(k===' '||k==='Enter'){ if(e.target.closest && e.target.closest('button')) return; e.preventDefault(); setReveal(!S.revealed); }
+  else if(k==='ArrowUp'){ e.preventDefault(); saveCurrent(); }
+  else if(k===' '||k==='Enter'){
+    // A focused button keeps its normal Enter/Space activation only when it was reached with the keyboard (focus-visible)
+    if(e.target.closest && e.target.closest('button') && e.target.matches(':focus-visible')) return;
+    e.preventDefault(); setReveal(!S.revealed);
+  }
   else if(k==='z'||k==='Z'||k==='Backspace'){ undo(); }
   else if(k==='p'||k==='P'){ const el=topCard(); if(el) speak(byId[S.queue[S.idx]].ko, $('.tts',el)); }
   else if(k==='Escape'){ exitStudy(); }
@@ -1198,7 +1232,7 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.data
 function setLang(v){
   store.settings.lang=v; save(); document.documentElement.lang=v;
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===v));
-  if(route==='study') updateHud(); else render();
+  if(route==='study' && S) mountCards(); else render();
 }
 setLang(lang());
 
