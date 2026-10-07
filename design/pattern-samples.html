@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SignSwipe Pattern Samples</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#F5F6F8;--ink:#111827;--ink2:#4B5563;--ink3:#9CA3AF;--line:#E5E7EB;--know:#22A04B;--learn:#E5572B;--save:#2F6BFF;--sel:#2F6BFF}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Pretendard,system-ui,sans-serif;background:#E9ECF1;color:var(--ink);padding:32px 24px 120px}
+h1{font-size:26px;font-weight:800}
+.lead{color:var(--ink2);margin:6px 0 4px;font-size:15px;line-height:22px}
+.note{display:inline-block;margin-top:6px;font-size:13px;color:#92400E;background:#FEF3C7;padding:6px 10px;border-radius:8px}
+section{margin-top:40px}
+section h2{font-size:20px;font-weight:800}
+section h2 small{font-size:14px;color:var(--ink3);font-weight:600;margin-left:8px}
+.row{display:flex;gap:28px;flex-wrap:wrap;margin-top:16px}
+.opt{width:270px;background:#fff;border-radius:20px;padding:12px 10px 16px;border:3px solid transparent;cursor:pointer;transition:border-color .15s,transform .15s;text-align:left;font:inherit;color:inherit}
+.opt:hover{transform:translateY(-2px)}
+.opt[aria-pressed=true]{border-color:var(--sel);box-shadow:0 0 0 4px rgba(47,107,255,.15)}
+.opt .tag{display:flex;align-items:center;justify-content:space-between;margin:0 4px 10px}
+.opt .tag b{font-size:16px}
+.opt .tag span{font-size:12px;font-weight:700;color:var(--ink3);background:#F3F4F6;padding:3px 8px;border-radius:10px}
+.opt[aria-pressed=true] .tag span{background:var(--sel);color:#fff}
+.opt p{font-size:13px;line-height:19px;color:var(--ink2);margin:12px 4px 0}
+.opt p em{font-style:normal;font-weight:700;color:var(--ink)}
+.ph{position:relative;width:250px;height:520px;margin:0 auto;border-radius:34px;border:7px solid #111;overflow:hidden;background:var(--bg)}
+.abs{position:absolute}
+.photo{position:absolute;inset:0}
+.photo svg{width:100%;height:100%;display:block}
+.scrim{position:absolute;left:0;right:0;height:120px;pointer-events:none}
+.top-s{top:0;background:linear-gradient(rgba(0,0,0,.55),transparent)}
+.bot-s{bottom:0;background:linear-gradient(transparent,rgba(0,0,0,.55))}
+.bar{position:absolute;top:30px;left:38px;right:44px;height:3px;border-radius:2px;background:rgba(255,255,255,.35)}
+.bar i{display:block;width:20%;height:100%;background:#fff;border-radius:2px}
+.x{position:absolute;top:22px;left:12px;color:#fff;font-size:16px;font-weight:700}
+.cnt{position:absolute;top:23px;right:12px;color:#fff;font-size:11px;font-weight:800}
+.pill{position:absolute;top:46px;height:22px;padding:0 9px;border-radius:11px;color:#fff;font-size:11px;font-weight:800;display:flex;align-items:center}
+.circ{display:grid;place-items:center;border-radius:50%;background:#fff;box-shadow:0 4px 10px rgba(0,0,0,.25);font-weight:800}
+.hint{position:absolute;bottom:18px;left:50%;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.92);border-radius:14px;padding:6px 12px;font-size:10px;font-weight:600}
+.panel{position:absolute;left:8px;right:8px;background:#fff;border-radius:16px;padding:12px}
+.ko{font-size:28px;font-weight:800;line-height:32px}
+.rom{font-size:11px;color:var(--ink2)}
+.en{font-size:15px;font-weight:700;margin-top:4px}
+.chips{display:flex;gap:5px;margin-top:8px}
+.chips span{background:#F3F4F6;border-radius:8px;padding:4px 7px;font-size:10px;text-align:center;line-height:13px}
+.chips b{display:block;font-size:13px}
+.phr{margin-top:8px;background:#EAF0FF;border-radius:8px;padding:6px 8px;font-size:10px}
+.tts{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:grid;place-items:center;font-size:12px}
+.page{position:absolute;inset:0;padding:30px 14px 0}
+.h{font-size:17px;font-weight:800}
+.sm{font-size:11px;color:var(--ink2)}
+.tab{position:absolute;left:0;right:0;bottom:0;height:44px;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:space-around;align-items:center;font-size:9px;color:var(--ink3);font-weight:600}
+.tab b{color:var(--ink)}
+.btn{height:34px;border-radius:10px;display:grid;place-items:center;font-size:12px;font-weight:700}
+.btn.p{background:var(--ink);color:#fff}
+.btn.s{background:#fff;border:1.5px solid var(--line)}
+.tile{background:#fff;border-radius:12px;padding:10px}
+.modes{display:inline-flex;gap:4px;margin-top:18px;padding:4px;background:#fff;border-radius:12px}
+.modes button{border:0;background:none;font:700 14px Pretendard,sans-serif;color:var(--ink2);padding:8px 14px;border-radius:9px;cursor:pointer}
+.modes button[aria-checked=true]{background:var(--ink);color:#fff}
+body.ab .opt[data-k="C"]{display:none}
+body.ab .row{gap:40px}
+body.ab .opt{width:auto;padding:14px 14px 18px}
+body.ab .ph{zoom:1.3}
+body.ab .opt p{max-width:325px}
+body.ab .vs{display:flex}
+.vs{display:none;align-self:center;font-weight:800;color:var(--ink3);font-size:18px}
+#pick{position:fixed;left:0;right:0;bottom:0;background:rgba(17,24,39,.94);color:#fff;padding:14px 24px;display:flex;align-items:center;gap:16px;flex-wrap:wrap;font-size:14px;z-index:9}
+#pick b{color:#93C5FD}
+#copy{margin-left:auto;background:#fff;color:var(--ink);border:0;border-radius:10px;padding:9px 14px;font:700 13px Pretendard,sans-serif;cursor:pointer}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#1B1E24}}
+</style>
+</head>
+<body>
+<h1>SignSwipe 디자인 시안 고르기</h1>
+<p class="lead">화면마다 마음에 드는 시안을 하나씩 눌러 주세요. 아래 막대에 고른 조합이 표시되고, 복사해서 채팅에 붙여 넣으면 그대로 프로토타입에 반영합니다.</p>
+<span class="note">Mobbin 캡처가 아니라, Quizlet·Tinder·Duolingo 등의 화면 패턴을 우리 앱에 적용해 다시 그린 시안입니다.</span>
+
+<div class="modes" role="radiogroup" aria-label="보기 방식">
+  <button role="radio" data-mode="ab" aria-checked="true">A · B 비교</button>
+  <button role="radio" data-mode="all" aria-checked="false">전체 (A · B · C)</button>
+</div>
+<div id="sections"></div>
+
+<div id="pick"><span id="pickText"></span><button id="copy">선택 복사</button></div>
+
+<script>
+/* simplified sign photos */
+function sign(kind){
+  const bg = `<defs><linearGradient id="k${kind}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#cdd6de"/><stop offset="1" stop-color="#8f99a2"/></linearGradient><filter id="b${kind}"><feGaussianBlur stdDeviation="3"/></filter></defs>
+  <g filter="url(#b${kind})"><rect width="390" height="844" fill="url(#k${kind})"/><rect x="-10" width="140" height="700" fill="#7b8086"/>
+  ${[40,150,260,370,480].map(y=>`<rect x="12" y="${y}" width="92" height="74" fill="#a8b8c6" opacity=".6"/>`).join('')}
+  <rect x="300" width="100" height="844" fill="#aba69d"/><polygon points="0,610 390,500 390,545 0,660" fill="#4c535a"/><rect y="650" width="390" height="194" fill="#24323a"/>
+  <circle cx="232" cy="700" r="58" fill="#6aa947"/><circle cx="292" cy="668" r="42" fill="#88c35c"/></g>`;
+  const box = `<rect x="56" y="122" width="270" height="380" rx="8" fill="#D5D8DB"/><rect x="68" y="134" width="246" height="356" rx="4" fill="#1F6B3A"/>
+  <rect x="172" y="172" width="38" height="112" rx="4" fill="#fff"/><rect x="135" y="209" width="112" height="38" rx="4" fill="#fff"/>
+  <rect x="84" y="326" width="214" height="146" rx="10" fill="none" stroke="#fff" stroke-width="3"/>
+  <text x="191" y="400" font-family="Pretendard" font-weight="800" font-size="92" fill="#fff" text-anchor="middle" dominant-baseline="central">약국</text>`;
+  return `<svg viewBox="0 0 390 844" preserveAspectRatio="xMidYMid slice">${bg}${box}</svg>`;
+}
+const thumb = (w,h,r=10)=>`<div style="width:${w}px;height:${h}px;border-radius:${r}px;overflow:hidden;position:relative;flex:none"><div class="photo">${sign('t'+Math.random().toString(36).slice(2,6))}</div></div>`;
+const answer = (style='')=>`<div class="panel" style="${style}"><div class="tts">🔊</div><div class="ko">약국</div><div class="rom">yakguk</div><div class="en">Pharmacy</div>
+  <div class="chips"><span><b>약</b>medicine</span><span><b>국</b>office</span></div><div class="phr"><b>💬 약국 어디예요?</b><br>Where is the pharmacy?</div></div>`;
+const studyHud = `<div class="scrim top-s"></div><div class="x">✕</div><div class="bar"><i></i></div><div class="cnt">4/20</div>`;
+
+const SECTIONS = [
+ {id:'study', title:'학습 화면 (앞면)', sub:'S2 · 가장 중요한 화면', opts:[
+  {k:'A', name:'Quizlet식 배지', src:'Quizlet + 레퍼런스', cur:true,
+   html:`<div class="photo">${sign('s1')}</div>${studyHud}<div class="scrim bot-s"></div>
+     <div class="pill" style="left:12px;background:var(--learn)">✕ 0</div><div class="pill" style="right:12px;background:var(--know)">3 ✓</div>
+     <div class="circ abs" style="left:12px;bottom:14px;width:30px;height:30px;font-size:13px">↺</div><div class="hint" style="bottom:17px">Tap to reveal the answer</div><div class="circ abs" style="right:12px;bottom:14px;width:30px;height:30px;font-size:12px">🔖</div>`,
+   d:'<em>장점</em> 사진을 가장 넓게 보여 주고, 아는 개수/모르는 개수가 늘 보임. <em>단점</em> 판정 버튼이 위쪽이라 한 손으로 누르기 어려움(스와이프가 주 조작).'},
+  {k:'B', name:'Tinder식 하단 버튼', src:'Tinder',
+   html:`<div class="photo">${sign('s2')}</div>${studyHud}<div class="scrim bot-s" style="height:180px"></div>
+     <div class="abs" style="left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:14px">
+       <div class="circ" style="width:30px;height:30px;font-size:12px">↺</div>
+       <div class="circ" style="width:50px;height:50px;color:var(--learn);font-size:22px">✕</div>
+       <div class="circ" style="width:36px;height:36px;color:var(--save);font-size:14px">🔖</div>
+       <div class="circ" style="width:50px;height:50px;color:var(--know);font-size:22px">✓</div></div>
+     <div class="abs sm" style="left:0;right:0;bottom:84px;text-align:center;color:#fff;font-weight:600">Tap to reveal</div>`,
+   d:'<em>장점</em> 엄지로 누르기 쉬운 큰 판정 버튼, 처음 써도 조작이 바로 보임. <em>단점</em> 버튼이 사진 아래쪽을 가리고, 점수 배지가 없음.'},
+  {k:'C', name:'카드형 (여백 있음)', src:'Quizlet 플래시카드',
+   html:`<div class="page" style="background:#111827;padding:0">
+       <div class="x" style="top:20px">✕</div><div class="bar" style="top:28px"><i></i></div><div class="cnt" style="top:21px">4/20</div>
+       <div class="pill" style="left:12px;top:44px;background:var(--learn)">✕ 0</div><div class="pill" style="right:12px;top:44px;background:var(--know)">3 ✓</div>
+       <div class="abs" style="left:14px;right:14px;top:78px;bottom:66px;border-radius:20px;overflow:hidden;box-shadow:0 10px 30px rgba(0,0,0,.5)"><div class="photo">${sign('s3')}</div></div>
+       <div class="abs" style="left:0;right:0;top:86px;height:20px;display:flex;justify-content:center"><div style="width:90%;height:12px;margin-top:-12px;border-radius:12px 12px 0 0;background:#374151"></div></div>
+       <div class="hint" style="bottom:20px">Tap to reveal the answer</div></div>`,
+   d:'<em>장점</em> "카드를 넘긴다"는 느낌이 가장 분명하고, 뒤 카드가 살짝 보여 남은 양이 느껴짐. <em>단점</em> 사진이 작아짐.'},
+ ]},
+ {id:'answer', title:'정답 보기', sub:'S2 · 카드를 탭했을 때', opts:[
+  {k:'A', name:'떠 있는 정답 패널', src:'현재 프로토타입', cur:true,
+   html:`<div class="photo">${sign('a1')}</div>${studyHud}<div class="abs" style="inset:0;background:rgba(0,0,0,.5)"></div>${answer('bottom:56px')}
+     <div class="hint" style="bottom:16px"><span style="color:var(--learn)">← Still learning</span> · <span style="color:var(--know)">Know it →</span></div>`,
+   d:'<em>장점</em> 간판 사진과 정답을 함께 볼 수 있음. 패널이 열린 채로 스와이프 가능. <em>단점</em> 사진 아래쪽이 가려짐.'},
+  {k:'B', name:'카드 뒤집기', src:'Quizlet',
+   html:`<div class="page" style="background:#111827;padding:0">${studyHud}
+     <div class="abs" style="left:14px;right:14px;top:70px;bottom:60px;border-radius:20px;background:#fff;padding:16px;transform:perspective(600px) rotateY(-8deg)">
+       <div style="display:flex;gap:10px;align-items:center">${thumb(60,80,10)}<div><div class="ko">약국</div><div class="rom">yakguk</div></div></div>
+       <div class="en" style="margin-top:14px;font-size:18px">Pharmacy</div><div class="sm" style="margin-top:4px">Look for the green cross.</div>
+       <div class="chips" style="margin-top:12px"><span><b>약</b>medicine</span><span><b>국</b>office</span></div>
+       <div class="phr" style="margin-top:12px"><b>💬 약국 어디예요?</b><br>Where is the pharmacy?</div>
+       <div class="tts" style="top:16px;right:16px">🔊</div></div></div>`,
+   d:'<em>장점</em> 플래시카드 앱에 익숙한 사용자에게 자연스럽고, 글자 공간이 넉넉함. <em>단점</em> 큰 사진이 사라지고 작은 썸네일만 남음.'},
+  {k:'C', name:'위아래 나누기', src:'Speak / Babbel',
+   html:`<div class="abs" style="left:0;right:0;top:0;height:46%;overflow:hidden"><div class="photo">${sign('a3')}</div></div>${studyHud}
+     <div class="abs" style="left:0;right:0;bottom:0;top:42%;background:#fff;border-radius:20px 20px 0 0;padding:16px 14px">
+       <div class="ko">약국</div><div class="rom">yakguk</div><div class="en">Pharmacy</div>
+       <div class="chips"><span><b>약</b>medicine</span><span><b>국</b>office</span></div><div class="phr"><b>💬 약국 어디예요?</b><br>Where is the pharmacy?</div>
+       <div class="tts" style="top:16px">🔊</div>
+       <div class="abs" style="left:14px;right:14px;bottom:14px;display:flex;gap:8px"><div class="btn" style="flex:1;background:#FDEEE8;color:var(--learn)">Still learning</div><div class="btn" style="flex:1;background:#E8F6EC;color:var(--know)">Know it</div></div></div>`,
+   d:'<em>장점</em> 사진과 정답이 겹치지 않아 깔끔하고, 판정 버튼이 엄지 위치에 옴. <em>단점</em> 스와이프보다 버튼 누르기가 주 조작이 됨.'},
+ ]},
+ {id:'result', title:'결과 화면', sub:'S3 · 세션을 마쳤을 때', opts:[
+  {k:'A', name:'원형 그래프', src:'Quizlet', cur:true,
+   html:`<div class="page" style="text-align:center"><div style="font-size:34px;margin-top:8px">💪</div><div class="h" style="margin-top:4px">Nice progress!</div><div class="sm">You sorted 20 signs in 2:41</div>
+     <div class="tile" style="display:flex;align-items:center;gap:12px;margin-top:14px;text-align:left">
+       <svg width="70" height="70" viewBox="0 0 120 120"><circle cx="60" cy="60" r="46" fill="none" stroke="var(--learn)" stroke-width="16"/><circle cx="60" cy="60" r="46" fill="none" stroke="var(--know)" stroke-width="16" stroke-dasharray="173 289" transform="rotate(-90 60 60)"/><text x="60" y="62" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800">60%</text></svg>
+       <div><div style="color:var(--know);font-weight:800;font-size:18px">12 <span style="font-size:10px">Know it</span></div><div style="color:var(--learn);font-weight:800;font-size:18px">8 <span style="font-size:10px">Still learning</span></div></div></div>
+     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:8px">${['2:41|⏱ Time','60%|🎯 Accuracy','3|🔥 Streak'].map(s=>{const[a,b]=s.split('|');return `<div class="tile" style="padding:8px 4px"><b style="font-size:14px">${a}</b><div class="sm" style="font-size:9px">${b}</div></div>`}).join('')}</div>
+     <div style="display:flex;gap:6px;margin-top:10px">${thumb(54,72)}${thumb(54,72)}${thumb(54,72)}${thumb(54,72)}</div>
+     <div class="abs" style="left:14px;right:14px;bottom:16px;display:grid;gap:6px"><div class="btn p">Practice 8 missed signs</div><div class="btn s">Back to Home</div></div></div>`,
+   d:'<em>장점</em> 아는 비율이 한눈에 보이고 정보가 균형 있게 정리됨. <em>단점</em> 축하하는 느낌은 약함.'},
+  {k:'B', name:'축하 + 큰 숫자', src:'Duolingo',
+   html:`<div class="page" style="text-align:center;background:#fff"><div style="font-size:70px;margin-top:30px">🎉</div><div class="h" style="font-size:22px;color:var(--know);margin-top:8px">Round complete!</div>
+     <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:22px">
+       ${[['12','KNOW IT','#22A04B'],['60%','ACCURACY','#F59E0B'],['2:41','TIME','#3B82F6']].map(([a,b,c])=>`<div style="border:2px solid ${c};border-radius:12px;overflow:hidden"><div style="background:${c};color:#fff;font-size:8px;font-weight:800;padding:3px">${b}</div><div style="font-size:17px;font-weight:800;padding:8px 0;color:${c}">${a}</div></div>`).join('')}</div>
+     <div class="sm" style="margin-top:18px">🔥 3 day streak — keep it going!</div>
+     <div class="abs" style="left:14px;right:14px;bottom:16px;display:grid;gap:6px"><div class="btn" style="background:var(--know);color:#fff">Continue</div><div class="btn s">Review 8 missed signs</div></div></div>`,
+   d:'<em>장점</em> 성취감이 크고 다음에 또 하고 싶어짐. <em>단점</em> 어떤 간판을 틀렸는지는 한 번 더 들어가야 보임.'},
+  {k:'C', name:'틀린 간판 목록', src:'Anki / 단어장 앱',
+   html:`<div class="page"><div class="h">Results</div><div class="sm">12 of 20 known</div>
+     <div style="display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:8px"><i style="width:60%;background:var(--know)"></i><i style="width:40%;background:var(--learn)"></i></div>
+     <div class="sm" style="margin:14px 0 6px;font-weight:700;color:var(--ink)">Still learning · 8</div>
+     ${[['약국','Pharmacy'],['출구','Exit'],['매표소','Ticket office'],['분식','Snack bar']].map(([k,e])=>`<div style="display:flex;align-items:center;gap:10px;background:#fff;border-radius:12px;padding:6px;margin-bottom:6px">${thumb(36,46,8)}<div style="flex:1"><b style="font-size:14px">${k}</b><div class="sm">${e}</div></div><span style="font-size:12px;margin-right:6px">🔊</span></div>`).join('')}
+     <div class="abs" style="left:14px;right:14px;bottom:16px;display:grid;gap:6px"><div class="btn p">Practice these 8</div></div></div>`,
+   d:'<em>장점</em> 틀린 간판의 뜻과 발음을 결과 화면에서 바로 복습할 수 있음. <em>단점</em> 화면이 정보 위주라 담백함.'},
+ ]},
+ {id:'home', title:'홈 화면', sub:'S1', opts:[
+  {k:'A', name:'오늘의 학습 + 카테고리', src:'현재 프로토타입', cur:true,
+   html:`<div class="page"><div style="display:flex;justify-content:space-between"><b style="font-size:13px">SignSwipe</b><span class="sm">🔥 3</span></div>
+     <div class="h" style="margin-top:10px">Ready to read<br>Korean streets?</div>
+     <div style="position:relative;height:96px;border-radius:14px;overflow:hidden;margin-top:10px"><div class="photo">${sign('h1')}</div><div class="abs" style="inset:0;background:linear-gradient(90deg,rgba(0,0,0,.7),rgba(0,0,0,.1))"></div>
+       <div class="abs" style="left:12px;bottom:10px;color:#fff"><div style="font-size:8px;font-weight:700">TODAY'S SIGNS</div><b style="font-size:13px">20 cards · 3 min</b><div style="margin-top:5px;background:#fff;color:var(--ink);border-radius:10px;padding:3px 9px;font-size:10px;font-weight:800;display:inline-block">▶ Start</div></div></div>
+     <div class="tile" style="margin-top:8px;font-size:11px"><b>↺ Review 6 signs</b></div>
+     <div style="display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px">${['🍜 Food','🚇 Transport','🛍️ Shopping','🏥 Health'].map(t=>`<div class="tile" style="font-size:11px;font-weight:700;height:58px">${t}<div style="height:4px;background:#EEF0F3;border-radius:2px;margin-top:14px"><i style="display:block;width:40%;height:100%;background:var(--know);border-radius:2px"></i></div></div>`).join('')}</div>
+     <div class="tab"><b>Home</b><span>Saved</span><span>Progress</span><span>Settings</span></div></div>`,
+   d:'<em>장점</em> 바로 시작하기 쉽고, 원하는 주제를 골라 공부하기도 쉬움. <em>단점</em> 학습 순서는 사용자가 정해야 함.'},
+  {k:'B', name:'학습 경로', src:'Duolingo',
+   html:`<div class="page" style="background:#fff"><div style="display:flex;justify-content:space-between;font-size:12px;font-weight:800"><span>🇰🇷 Signs</span><span style="color:#F59E0B">🔥 3</span></div>
+     <div style="background:var(--know);color:#fff;border-radius:12px;padding:10px;margin-top:10px"><div style="font-size:9px;font-weight:700;opacity:.85">UNIT 1</div><b style="font-size:14px">Street basics</b></div>
+     ${[['🍜',0,'#22A04B','done'],['🚇',40,'#22A04B','done'],['🏥',10,'#F59E0B','now'],['🛍️',-40,'#D1D5DB',''],['🚻',0,'#D1D5DB',''],['🏯',40,'#D1D5DB','']].map(([e,x,c,s])=>`<div style="display:flex;justify-content:center;margin-top:12px"><div style="transform:translateX(${x}px);width:48px;height:44px;border-radius:50%;background:${c};display:grid;place-items:center;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.15);${s==='now'?'outline:4px solid #FDE68A':''}">${e}</div></div>`).join('')}
+     <div class="tab"><b>Learn</b><span>Saved</span><span>Progress</span><span>Settings</span></div></div>`,
+   d:'<em>장점</em> 다음에 무엇을 할지 고민할 필요가 없고 게임처럼 재미있음. <em>단점</em> 필요한 주제(예: 약국)만 골라 보기는 불편함.'},
+  {k:'C', name:'단어장 목록', src:'Quizlet 라이브러리',
+   html:`<div class="page"><div class="h">Your sign decks</div><div class="sm">6 decks · 20 signs</div>
+     <div class="tile" style="margin-top:10px;background:var(--ink);color:#fff;display:flex;justify-content:space-between;align-items:center"><div><b style="font-size:13px">Today's review</b><div style="font-size:10px;opacity:.7">6 due · 14 new</div></div><div style="background:#fff;color:var(--ink);border-radius:8px;padding:4px 10px;font-size:10px;font-weight:800">Start</div></div>
+     ${[['🍜','Food & Cafe','4 signs',50],['🚇','Transport','4 signs',75],['🛍️','Shopping','3 signs',30],['🏥','Health','3 signs',100],['🚻','Facilities','3 signs',0]].map(([e,n,c,p])=>`<div class="tile" style="margin-top:6px;display:flex;align-items:center;gap:10px">${thumb(34,34,8)}<div style="flex:1"><b style="font-size:12px">${e} ${n}</b><div class="sm" style="font-size:10px">${c} · ${p}% known</div></div><span class="sm">›</span></div>`).join('')}
+     <div class="tab"><b>Home</b><span>Saved</span><span>Progress</span><span>Settings</span></div></div>`,
+   d:'<em>장점</em> 카테고리가 많아져도 정리가 잘 되고, 진행률 비교가 쉬움. <em>단점</em> 첫 화면의 설렘은 덜함.'},
+ ]},
+];
+
+const picks = {};
+document.getElementById('sections').innerHTML = SECTIONS.map(s=>`<section><h2>${s.title}<small>${s.sub}</small></h2><div class="row">
+  ${s.opts.map((o,i)=>(i===1?'<span class="vs" aria-hidden="true">VS</span>':'')+`<button class="opt" data-s="${s.id}" data-k="${o.k}" aria-pressed="false"><div class="tag"><b>${o.k}. ${o.name}</b><span>${o.cur?'현재 · ':''}${o.src}</span></div><div class="ph">${o.html}</div><p>${o.d}</p></button>`).join('')}
+</div></section>`).join('');
+
+function update(){
+  const txt = SECTIONS.map(s=>`${s.title.split(' (')[0]}: ${picks[s.id]||'-'}`).join(' / ');
+  document.getElementById('pickText').innerHTML = '선택 → <b>'+txt+'</b>';
+  document.getElementById('copy').dataset.text = '디자인 시안 선택 — '+txt;
+}
+function setMode(m){
+  document.body.classList.toggle('ab', m==='ab');
+  document.querySelectorAll('.modes button').forEach(x=>x.setAttribute('aria-checked', x.dataset.mode===m));
+}
+document.querySelector('.modes').addEventListener('click',e=>{ const b=e.target.closest('[data-mode]'); if(b) setMode(b.dataset.mode); });
+setMode('ab');
+document.addEventListener('click',e=>{
+  const b=e.target.closest('.opt'); if(!b) return;
+  document.querySelectorAll(`.opt[data-s="${b.dataset.s}"]`).forEach(x=>x.setAttribute('aria-pressed', x===b));
+  picks[b.dataset.s]=b.dataset.k; update();
+});
+document.getElementById('copy').onclick=async e=>{
+  try{ await navigator.clipboard.writeText(e.target.dataset.text); e.target.textContent='복사됨!'; setTimeout(()=>e.target.textContent='선택 복사',1500);}catch(err){ e.target.textContent='직접 입력해 주세요'; }
+};
+update();
+</script>
+</body>
+</html>
