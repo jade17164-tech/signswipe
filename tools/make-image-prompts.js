@@ -17,7 +17,7 @@ function prompt(c) {
   return base + `Scene: ${ctx}. The Korean text "${c.ko}" is written large, sharp and correctly spelled in Hangul on the ${OBJECT[kind]}, placed in the upper half of the frame. No English translation and no other readable text.` + tail;
 }
 
-const has = c => fs.existsSync(path.join(root, 'design/photos', c.id + '.jpg'));
+const has = c => ['.jpg', '.png', '.jpeg', '.webp'].some(ext => fs.existsSync(path.join(root, 'design/photos', c.id + ext)));
 const kindKo = { sign: '간판', menu: '메뉴판', label: '상품 라벨', notice: '안내문' };
 let md = `# 카드 이미지 생성 프롬프트 (${CARDS.length}장)
 
@@ -40,7 +40,7 @@ ${CATS.map(cat => { const cs = CARDS.filter(c => c.cat === cat.id); return `| ${
 for (const cat of CATS) {
   md += `\n## ${cat.emoji} ${cat.ko} (${cat.name})\n`;
   for (const c of CARDS.filter(x => x.cat === cat.id)) {
-    md += `\n### ${has(c) ? '✅' : '⬜'} ${c.id} · ${c.ko} — ${c.en}\n- 종류: ${kindKo[c.kind || 'sign']} · 저장할 파일명: ${c.id}.jpg (design/photos 폴더) · ${has(c) ? '**이미지 있음**' : '아직 없음'}\n\n\`\`\`text\n${prompt(c)}\n\`\`\`\n`;
+    md += `\n### ${has(c) ? '✅' : '⬜'} ${c.id} · ${c.ko} — ${c.en}\n- 종류: ${kindKo[c.kind || 'sign']} · 저장할 파일명: ${c.id}.jpg 또는 .png (design/photos 폴더) · ${has(c) ? '**이미지 있음**' : '아직 없음'}\n\n\`\`\`text\n${prompt(c)}\n\`\`\`\n`;
   }
 }
 fs.writeFileSync(path.join(root, 'docs/image-prompts.md'), md);

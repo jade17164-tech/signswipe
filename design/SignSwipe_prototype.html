@@ -103,6 +103,10 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 .photo,.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* real / AI photo files (card.photo) fill the same boxes as the drawn illustrations */
 .photo img,.tb img,.hero-bg img,.bs-photo img,.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+img.ph-bg{object-fit:cover!important;filter:blur(18px) brightness(.65);transform:scale(1.15)}
+img.ph-main{object-fit:contain!important}
+.word-box{position:absolute;border:3px solid #FFE14D;border-radius:12px;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 22px rgba(255,225,77,.55);pointer-events:none}
+.ans-credit{display:block;margin-top:10px;font-size:11px;line-height:15px;color:var(--ink3);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ans-kind{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;color:var(--ink3);margin-bottom:2px}
 .scrim-top{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none}
 .scrim-bot{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(rgba(0,0,0,0),rgba(0,0,0,.55));pointer-events:none}
@@ -317,7 +321,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
   </div>
   <aside id="notes">
     <h2>SignSwipe</h2>
-    <div>인터랙션 프로토타입 · PRD_SRS v1.6 · Tinder식 학습 화면</div>
+    <div>인터랙션 프로토타입 · PRD_SRS v1.7 · Tinder식 학습 화면</div>
     <h3>화면 언어</h3>
     <button class="nbtn" data-lang="ko" aria-pressed="true">한국어</button><button class="nbtn" data-lang="en" aria-pressed="false">English</button>
     <h3>학습 화면 조작</h3>
@@ -479,7 +483,7 @@ const MORE = [
 
   // 교통
   [`transport-005`,`transport`,`sign`,`역`,`yeok`,`Station`,`Added to place names: 서울역 = Seoul Station.`,`장소 이름 뒤에 붙어요. 예: 서울역.`,`역:yeok:station`,`명동역 어디예요?`,`Where is Myeongdong Station?`,`a subway station entrance sign on a Seoul sidewalk`],
-  [`transport-006`,`transport`,`sign`,`환승`,`hwanseung`,`Transfer`,`Follow these signs to change lines.`,`노선을 갈아탈 때 이 표지판을 따라가요.`,`환:hwan:change|승:seung:ride`,`어디서 환승해요?`,`Where do I transfer?`,`a ceiling-hung wayfinding sign in a Seoul subway corridor`],
+  [`transport-006`,`transport`,`sign`,`갈아타는 곳`,`garataneun got`,`Transfer (change lines)`,`Subway signs for changing to another line. Same meaning as 환승.`,`지하철에서 다른 노선으로 갈아타는 곳을 알리는 표지예요. "환승"과 같은 뜻이에요.`,`갈아타는:garataneun:changing (lines)|곳:got:place`,`2호선 갈아타는 곳 어디예요?`,`Where do I transfer to Line 2?`,`a ceiling-hung transfer sign in a Seoul subway corridor`],
   [`transport-007`,`transport`,`sign`,`타는 곳`,`taneun got`,`Boarding area / Platform`,`Where you get on buses and trains.`,`버스·지하철을 타는 장소예요.`,`타는:taneun:riding|곳:got:place`,`2호선 타는 곳이 어디예요?`,`Where do I get on Line 2?`,`a subway platform sign with line colors in Seoul`],
   [`transport-008`,`transport`,`notice`,`내리는 문`,`naerineun mun`,`Doors open this side`,`Shown inside trains: the doors on this side will open.`,`지하철 안에서 이쪽 문이 열린다는 안내예요.`,`내리는:naerineun:getting off|문:mun:door`,`이번 역에서 내려요.`,`I get off at this station.`,`the display above the doors inside a Seoul subway train`],
   [`transport-009`,`transport`,`sign`,`교통카드`,`gyotong kadeu`,`Transit card`,`T-money cards work on subways, buses and taxis.`,`티머니 같은 교통카드는 지하철·버스·택시에서 다 써요.`,`교통:gyotong:transport|카드:kadeu:card`,`교통카드 충전해 주세요.`,`Please top up my transit card.`,`a convenience store window poster about transit cards`],
@@ -546,7 +550,7 @@ const MORE = [
   [`sightseeing-008`,`sightseeing`,`sign`,`전망대`,`jeonmangdae`,`Observatory`,`For city views, like N Seoul Tower.`,`남산타워처럼 도시를 내려다보는 곳이에요.`,`전망:jeonmang:view|대:dae:platform`,`전망대는 몇 층이에요?`,`Which floor is the observatory?`,`a direction sign at an observation deck overlooking Seoul`],
   [`sightseeing-009`,`sightseeing`,`sign`,`한옥마을`,`hanok maeul`,`Hanok village`,`Traditional houses, like Bukchon. People live there — keep quiet.`,`북촌처럼 전통 한옥이 모인 곳이에요. 주민이 살아서 조용히 해야 해요.`,`한옥:hanok:traditional house|마을:maeul:village`,`북촌 한옥마을 가고 싶어요.`,`I want to go to Bukchon Hanok Village.`,`a wooden signpost in a traditional hanok alley`],
   [`sightseeing-010`,`sightseeing`,`sign`,`해수욕장`,`haesuyokjang`,`Beach`,`Busan's Haeundae is the most famous one.`,`부산 해운대가 가장 유명해요.`,`해수:haesu:seawater|욕:yok:bathing|장:jang:place`,`해수욕장 가는 버스 있어요?`,`Is there a bus to the beach?`,`a beach entrance sign in Busan with the sea behind`],
-  [`sightseeing-011`,`sightseeing`,`sign`,`사찰`,`sachal`,`Buddhist temple`,`Visitors are welcome; dress modestly.`,`절은 누구나 갈 수 있어요. 단정한 옷을 입으세요.`,`사:sa:temple|찰:chal:temple`,`이 절 이름이 뭐예요?`,`What's this temple called?`,`a stone signpost at a mountain temple entrance with lanterns`],
+  [`sightseeing-011`,`sightseeing`,`sign`,`산책로`,`sanchaengno`,`Walking trail`,`Trails in parks and along the Han River.`,`공원이나 한강 둘레에 있는 걷는 길이에요.`,`산책:sanchaek:walk|로:ro:road`,`산책로 입구가 어디예요?`,`Where does the walking trail start?`,`a wooden trail signpost in a city park`],
   [`sightseeing-012`,`sightseeing`,`sign`,`공원`,`gongwon`,`Park`,`Han River parks are popular for picnics.`,`한강공원은 소풍 장소로 인기가 많아요.`,`공:gong:public|원:won:garden`,`공원에서 치킨 시켜 먹어요.`,`Let's order chicken in the park.`,`a park entrance sign by the Han River`],
   [`sightseeing-013`,`sightseeing`,`sign`,`야시장`,`yasijang`,`Night market`,`Street food stalls open in the evening.`,`저녁에 길거리 음식 노점이 열려요.`,`야:ya:night|시장:sijang:market`,`야시장 몇 시에 열어요?`,`What time does the night market open?`,`a lit-up night market gate with food stalls`],
   [`sightseeing-014`,`sightseeing`,`notice`,`관람 시간`,`gwallam sigan`,`Visiting hours`,`Also check the closed day (휴관일).`,`쉬는 날("휴관일")도 확인하세요.`,`관람:gwallam:viewing|시간:sigan:time`,`마지막 입장이 몇 시예요?`,`What time is last entry?`,`an information board at a palace entrance`],
@@ -562,16 +566,16 @@ const MORE = [
   [`stay-005`,`stay`,`notice`,`체크아웃`,`chekeuaut`,`Check-out`,`Check-out is usually 11 a.m. or noon.`,`체크아웃은 보통 오전 11시나 정오예요.`,`체크아웃:chekeuaut:check-out`,`체크아웃은 몇 시예요?`,`What time is check-out?`,`a printed notice on the back of a hotel room door`],
   [`stay-006`,`stay`,`sign`,`객실`,`gaeksil`,`Guest rooms`,`Hallway signs show room numbers, e.g. 객실 301–320.`,`손님 방이에요. 표지판에 "객실 301~320"처럼 써요.`,`객:gaek:guest|실:sil:room`,`제 객실이 몇 층이에요?`,`Which floor is my room on?`,`a direction sign on a hotel corridor wall`],
   [`stay-007`,`stay`,`notice`,`조식`,`josik`,`Breakfast`,`Check whether it says 조식 포함 (breakfast included).`,`아침 식사예요. "조식 포함"인지 확인하세요.`,`조:jo:morning|식:sik:meal`,`조식 포함이에요?`,`Is breakfast included?`,`a breakfast-hours stand sign at a hotel restaurant entrance`],
-  [`stay-008`,`stay`,`label`,`비밀번호`,`bimilbeonho`,`Password / Door code`,`Guesthouses often use keypad door locks.`,`비밀번호예요. 게스트하우스는 번호키 문이 많아요.`,`비밀:bimil:secret|번호:beonho:number`,`비밀번호가 뭐예요?`,`What's the password?`,`a digital keypad door lock on a guesthouse door`],
+  [`stay-008`,`stay`,`notice`,`빈방 있음`,`binbang isseum`,`Vacancy (rooms available)`,`Shown outside motels and guesthouses. The opposite is 만실 (fully booked).`,`모텔·게스트하우스 앞에 붙어요. 반대말은 "만실"이에요.`,`빈방:binbang:empty room|있음:isseum:available`,`오늘 빈방 있어요?`,`Do you have a room available tonight?`,`a lit vacancy sign next to a motel entrance at night`],
   [`stay-009`,`stay`,`sign`,`세탁실`,`setaksil`,`Laundry room`,`Coin washers are common in guesthouses.`,`빨래하는 방이에요. 게스트하우스에 동전 세탁기가 많아요.`,`세탁:setak:laundry|실:sil:room`,`세탁실 어디예요?`,`Where is the laundry room?`,`a laundry room door sign with washing machines inside`],
   [`stay-010`,`stay`,`label`,`수건`,`sugeon`,`Towel`,`Some budget stays charge extra for towels.`,`수건이에요. 저렴한 숙소는 따로 돈을 받기도 해요.`,`수건:sugeon:towel`,`수건 더 주세요.`,`More towels, please.`,`a stack of white towels with a small label on a shelf`],
   [`stay-011`,`stay`,`label`,`온수`,`onsu`,`Hot water`,`Look for it on boilers and faucets.`,`뜨거운 물이에요. 보일러나 수도꼭지에 쓰여 있어요.`,`온:on:warm|수:su:water`,`온수가 안 나와요.`,`There's no hot water.`,`a wall-mounted boiler control panel in a Korean apartment`],
   [`stay-012`,`stay`,`label`,`냉방`,`naengbang`,`Cooling (A/C)`,`The cooling mode on air-conditioner remotes.`,`에어컨 리모컨의 시원한 바람 모드예요.`,`냉:naeng:cold|방:bang:room`,`에어컨이 안 돼요.`,`The air conditioner isn't working.`,`an air conditioner remote control held in a hand`],
-  [`stay-013`,`stay`,`label`,`난방`,`nanbang`,`Heating`,`Korean rooms are heated through the floor (ondol).`,`따뜻하게 하는 모드예요. 한국은 바닥 난방(온돌)이에요.`,`난:nan:warm|방:bang:room`,`난방 좀 켜 주세요.`,`Please turn on the heating.`,`a floor-heating thermostat panel on a wall`],
-  [`stay-014`,`stay`,`label`,`전원`,`jeonwon`,`Power (on/off)`,`The power button label on appliances.`,`가전제품의 켜고 끄는 버튼이에요.`,`전:jeon:electric|원:won:source`,`전원이 안 켜져요.`,`It won't turn on.`,`the power button area on a kettle or appliance`],
+  [`stay-013`,`stay`,`sign`,`숙박`,`sukbak`,`Lodging`,`Signs for places to stay. 숙박 요금 = room rates.`,`묵을 곳을 알리는 간판이에요. "숙박 요금"은 방값이에요.`,`숙:suk:stay overnight|박:bak:lodge`,`1박에 얼마예요?`,`How much is it per night?`,`a vertical lodging sign on a narrow building in a Seoul side street`],
+  [`stay-014`,`stay`,`sign`,`로비`,`robi`,`Lobby`,`Hotel lobby. Elevator buttons may also say 로비.`,`호텔 로비예요. 엘리베이터 버튼에 "로비"로 쓰여 있기도 해요.`,`로비:robi:lobby`,`로비에서 만나요.`,`Let's meet in the lobby.`,`a direction sign pointing to the lobby in a hotel corridor`],
   [`stay-015`,`stay`,`sign`,`분리수거`,`bullisugeo`,`Recycling`,`Sort plastic, cans, paper and glass separately.`,`재활용 분리배출이에요. 플라스틱, 캔, 종이, 유리를 나눠요.`,`분리:bulli:separate|수거:sugeo:collection`,`분리수거 어디서 해요?`,`Where do I sort the recycling?`,`a row of recycling bins with a sign behind a building`],
   [`stay-016`,`stay`,`label`,`일반쓰레기`,`ilbansseuregi`,`General waste`,`Trash that cannot be recycled.`,`재활용이 안 되는 일반 쓰레기예요.`,`일반:ilban:general|쓰레기:sseuregi:trash`,`이거 일반쓰레기예요?`,`Is this general waste?`,`a trash bin lid with a label in a guesthouse kitchen`],
-  [`stay-017`,`stay`,`sign`,`짐 보관`,`jim bogwan`,`Luggage storage`,`Found at stations and hotels.`,`역이나 호텔에서 짐을 맡기는 곳이에요.`,`짐:jim:luggage|보관:bogwan:storage`,`짐 보관 돼요?`,`Can I store my luggage?`,`coin lockers with a sign in a Seoul station`],
+  [`stay-017`,`stay`,`sign`,`보관함`,`bogwanham`,`Lockers (storage)`,`Coin lockers at stations and terminals. Also written 물품보관함.`,`역과 터미널의 짐 보관용 사물함이에요. "물품보관함"이라고도 써요.`,`보관:bogwan:storage|함:ham:box`,`보관함 어디 있어요?`,`Where are the lockers?`,`a row of coin lockers with a sign in a bus terminal`],
 ];
 /* English scene notes for the first 26 cards (used for the AI image prompts) */
 const PROMPT_CTX = {
@@ -592,6 +596,27 @@ MORE.forEach(([id,cat,kind,ko,rom,en,desc,dko,parts,pk,pe,ctx])=>{
   CARDS.push({id,cat,kind,ko,rom,en,desc,parts:parts.split('|').map(p=>p.split(':')),phrase:[pk,pe]});
   DESC_KO[id]=dko; PROMPT_CTX[id]=ctx;
 });
+/* Free real photos from Wikimedia Commons, linked (not downloaded). Credit is shown on the answer panel.
+   id: {src, page, author, license, box:[x,y,w,h] = where the word is, in % of the photo}.
+   The word is zoomed to fill the upper part of the card and outlined with a box. A photo you put in design/photos/ takes priority. */
+const PHOTO_CREDITS = {
+  'health-001':{src:'https://upload.wikimedia.org/wikipedia/commons/4/49/YakPharmacy.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:YakPharmacy.jpg', author:'Andrewssi2', license:'CC BY-SA 3.0', box:[48,38,8,21]},
+  'transport-002':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg/960px-20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg', author:'Striker9498', license:'CC0', box:[35,9,12,8]},
+  'transport-005':{src:'https://upload.wikimedia.org/wikipedia/commons/d/d9/%EC%84%9C%EC%9A%B8%EC%97%AD_%EA%B0%84%ED%8C%90_2024.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%97%AD_%EA%B0%84%ED%8C%90_2024.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[22,18,37,13]},
+  'shopping-001':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg/960px-%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg', author:'Hippietrail', license:'CC BY-SA 4.0', box:[28,24,64,38]},
+  'transport-006':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg/960px-%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg', author:'Pectus Solentis (ko.wikipedia)', license:'CC BY-SA 2.0 KR', box:[29,16,27,10]},
+  'stay-017':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/%EC%9D%B8%EC%B2%9C%ED%84%B0%EB%AF%B8%EB%84%90_%EB%AC%BC%ED%92%88%EB%B3%B4%EA%B4%80%ED%95%A8.jpg/960px-%EC%9D%B8%EC%B2%9C%ED%84%B0%EB%AF%B8%EB%84%90_%EB%AC%BC%ED%92%88%EB%B3%B4%EA%B4%80%ED%95%A8.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%ED%84%B0%EB%AF%B8%EB%84%90_%EB%AC%BC%ED%92%88%EB%B3%B4%EA%B4%80%ED%95%A8.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[31,21,42,9]},
+  'sightseeing-012':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%EA%B3%B5%EC%9B%90.jpg/960px-%EA%B3%B5%EC%9B%90.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EC%9B%90.jpg', author:'Hippietrail', license:'CC BY-SA 4.0', box:[1,12,97,78]},
+  'stay-002':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg/960px-%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg', author:'Hippietrail', license:'CC0', box:[11,6,76,88]},
+};
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const catOf = c => CATS.find(x => x.id === c.cat);
 
@@ -742,16 +767,52 @@ const SIGN = {
    otherwise a stand-in illustration. */
 const PHOTO_DIR = 'photos/';
 const PHOTO_POS = {full:'center 40%', thumb:'center 35%', wide:'center 35%', hero:'center 30%'};
-const photoMissing = new Set();     // ids whose photo failed once — don't request them again
+const photoMissing = new Set();     // ids with no working photo — don't request them again
+const photoFound = new Map();       // id -> the first source that loaded
+const PHOTO_EXT = ['.jpg','.png','.jpeg','.webp'];   // AI tools often save .png — accept the common types
+/* Where a card's picture can come from, in order: card.photo, your own file in photos/, a free Wikimedia Commons photo */
+function photoSources(c){
+  if(c.photo) return [c.photo];
+  const list = PHOTO_EXT.map(ext => `${PHOTO_DIR}${c.id}${ext}`);
+  if(PHOTO_CREDITS[c.id]) list.push(PHOTO_CREDITS[c.id].src);
+  return list;
+}
 function scene(c, mode='full'){
   if(photoMissing.has(c.id)) return drawScene(c, mode);
-  const src = c.photo || `${PHOTO_DIR}${c.id}.jpg`;
-  const img = `<img src="${src}" alt="" draggable="false" decoding="async" ${mode==='full'?'':'loading="lazy"'}
-    data-id="${c.id}" data-mode="${mode}" style="object-position:${PHOTO_POS[mode]||'center'}" onerror="photoFallback(this)">`;
-  return img;
+  const found = photoFound.get(c.id), src = found || photoSources(c)[0], lazy = mode==='full' ? '' : 'loading="lazy"';
+  // Blurred copy fills the frame; the sharp copy is shown whole, so text on landscape photos is never cropped off
+  return `<img class="ph-bg" src="${src}" alt="" aria-hidden="true" draggable="false" decoding="async" ${lazy} referrerpolicy="no-referrer">`
+    + `<img class="ph-main" src="${src}" alt="" draggable="false" decoding="async" ${lazy} referrerpolicy="no-referrer"
+    data-id="${c.id}" data-mode="${mode}" data-i="${found?-1:0}" style="object-position:${PHOTO_POS[mode]||'center'}"
+    onload="photoLoaded(this)" onerror="photoFallback(this)">`;
 }
-function photoFallback(img){   // missing/broken photo file -> show the stand-in illustration instead
-  photoMissing.add(img.dataset.id);
+/* Zoom the photo so the key word fills the card, and draw a box around it */
+function photoLoaded(img){
+  const id = img.dataset.id; photoFound.set(id, img.src);
+  const cr = PHOTO_CREDITS[id];
+  if(!cr || !cr.box || img.src !== cr.src) return;
+  const W = img.clientWidth, H = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
+  if(!W || !H || !nw) return;
+  const a = nw/nh, cw = a > W/H ? W : H*a, ch = a > W/H ? W/a : H, ox = (W-cw)/2, oy = (H-ch)/2;   // object-fit: contain
+  const [x,y,w,h] = cr.box.map(v => v/100);
+  const bx = ox + x*cw, by = oy + y*ch, bw = w*cw, bh = h*ch, cx = bx + bw/2, cy = by + bh/2;
+  const full = img.dataset.mode === 'full';
+  const z = Math.max(1, Math.min(3.2, (full?.84:.9)*W/bw, (full?.3:.62)*H/bh));
+  const tx = W/2, ty = H*(full ? .33 : .5);
+  img.style.transformOrigin = cx+'px '+cy+'px';
+  img.style.transform = 'translate('+(tx-cx)+'px,'+(ty-cy)+'px) scale('+z+')';
+  const pad = 8, box = document.createElement('div');
+  box.className = 'word-box';
+  Object.assign(box.style, {left:(tx - bw*z/2 - pad)+'px', top:(ty - bh*z/2 - pad)+'px', width:(bw*z + pad*2)+'px', height:(bh*z + pad*2)+'px'});
+  img.parentElement.querySelectorAll('.word-box').forEach(b => b.remove());
+  img.after(box);
+}
+function photoFallback(img){   // try the next source, then show the stand-in illustration
+  const c = byId[img.dataset.id], i = +img.dataset.i;
+  const next = i>=0 ? photoSources(c)[i+1] : null, bg = img.previousElementSibling;
+  if(next){ img.dataset.i = i+1; img.src = next; if(bg && bg.classList.contains('ph-bg')) bg.src = next; return; }
+  if(bg && bg.classList.contains('ph-bg')) bg.remove();
+  photoFound.delete(c.id); photoMissing.add(img.dataset.id);
   const tmp=document.createElement('div'); tmp.innerHTML=drawScene(byId[img.dataset.id], img.dataset.mode);
   img.replaceWith(tmp.firstElementChild);
 }
@@ -1006,13 +1067,19 @@ function speak(text, btn){
 /* =========================================================
    7. Screens
    ========================================================= */
+function photoCredit(c){   // shown only while the Commons photo is the one on screen
+  const cr = PHOTO_CREDITS[c.id];
+  if(!cr || c.photo || (photoFound.get(c.id) && photoFound.get(c.id)!==cr.src)) return '';
+  const esc = s => String(s||'').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
+  return `<a class="ans-credit" href="${esc(cr.page)}" target="_blank" rel="noopener">📷 ${esc(cr.author||'Unknown')} · ${esc(cr.license)} · Wikimedia Commons</a>`;
+}
 function answerHTML(c){
   const r = store.settings.showRoman, kind = KIND[c.kind||'sign'] || KIND.sign;
   return `<div class="ans-kind">${lang()==='ko'?kind[0]:kind[1].toUpperCase()}</div><div class="ans-head"><div><div class="ans-ko" lang="ko">${c.ko}</div>${r?`<div class="ans-rom">${c.rom}</div>`:''}</div>
       <button class="tts" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',24)}</button></div>
     <div class="ans-en">${c.en}</div><p class="ans-desc">${descOf(c)}</p>
     <div class="parts">${c.parts.map(p=>`<div class="part"><b lang="ko">${p[0]}</b>${r?`<span>${p[1]}</span>`:''}<i>${p[2]}</i></div>`).join('')}</div>
-    <div class="phrase"><span class="ph-ko" lang="ko">💬 ${c.phrase[0]}</span><span class="ph-en">${c.phrase[1]}</span></div>`;
+    <div class="phrase"><span class="ph-ko" lang="ko">💬 ${c.phrase[0]}</span><span class="ph-en">${c.phrase[1]}</span></div>${photoCredit(c)}`;
 }
 
 /* ---------- S0 Onboarding ---------- */
@@ -1265,7 +1332,7 @@ function attachDrag(el){
     setTimeout(()=>el.classList.remove('moving'),300);
   };
   el.addEventListener('pointerdown', e=>{
-    if(S.busy || e.button>0 || e.target.closest('button')) return;
+    if(S.busy || e.button>0 || e.target.closest('button,a')) return;
     try{ el.setPointerCapture(e.pointerId); }catch(err){}
     down=true; sx=e.clientX; sy=e.clientY; dx=dy=0; t0=performance.now();
     samples=[[t0,0]]; el.style.transition='none';

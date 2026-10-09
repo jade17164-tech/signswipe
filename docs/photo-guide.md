@@ -4,7 +4,7 @@
 
 ## 1. 파일 넣는 법
 - 폴더: `design/photos/`
-- 파일명: **`카드ID.jpg`** (예: `health-001.jpg`, `basics-004.jpg`). 카드 ID는 [image-prompts.md](image-prompts.md)에 있어요.
+- 파일명: **`카드ID.jpg`** 또는 **`카드ID.png`** (예: `health-001.png`). ChatGPT에서 받은 png 파일도 이름만 바꾸면 돼요. 카드 ID는 [image-prompts.md](image-prompts.md)에 있어요.
 - 같은 이름으로 덮어쓰면 AI 이미지가 실사진으로 바뀌어요. 코드는 고치지 않아도 돼요.
 - 사진이 아직 없는 카드는 임시 그림이 나와요.
 - 확장자를 바꾸고 싶으면 카드 데이터에 `photo:'photos/파일명.webp'`를 적어요.
