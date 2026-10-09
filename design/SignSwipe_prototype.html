@@ -105,7 +105,11 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 .photo img,.tb img,.hero-bg img,.bs-photo img,.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 img.ph-bg{object-fit:cover!important;filter:blur(18px) brightness(.65);transform:scale(1.15)}
 img.ph-main{object-fit:contain!important}
-.word-box{position:absolute;border:3px solid #FFE14D;border-radius:12px;box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 22px rgba(255,225,77,.55);pointer-events:none}
+/* Key word highlight: yellow marker box + everything outside it dimmed (spotlight) */
+.word-box{position:absolute;border:4px solid #FFE14D;border-radius:14px;background:rgba(255,225,77,.18);
+  box-shadow:0 0 0 9999px rgba(0,0,0,.5),0 0 26px 6px rgba(255,225,77,.65);pointer-events:none;animation:wordpop .6s ease-out}
+@keyframes wordpop{0%{transform:scale(1.25);opacity:0}60%{transform:scale(.97);opacity:1}100%{transform:none}}
+.under .word-box{animation:none}
 .ans-credit{display:block;margin-top:10px;font-size:11px;line-height:15px;color:var(--ink3);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ans-kind{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;color:var(--ink3);margin-bottom:2px}
 .scrim-top{position:absolute;left:0;right:0;top:0;height:200px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,0));pointer-events:none}
@@ -605,7 +609,7 @@ const PHOTO_CREDITS = {
   'transport-002':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg/960px-20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg',
     page:'https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg', author:'Striker9498', license:'CC0', box:[35,9,12,8]},
   'transport-005':{src:'https://upload.wikimedia.org/wikipedia/commons/d/d9/%EC%84%9C%EC%9A%B8%EC%97%AD_%EA%B0%84%ED%8C%90_2024.jpg',
-    page:'https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%97%AD_%EA%B0%84%ED%8C%90_2024.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[22,18,37,13]},
+    page:'https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%97%AD_%EA%B0%84%ED%8C%90_2024.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[22,21,38,17]},
   'shopping-001':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg/960px-%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg',
     page:'https://commons.wikimedia.org/wiki/File:%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg', author:'Hippietrail', license:'CC BY-SA 4.0', box:[28,24,64,38]},
   'transport-006':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg/960px-%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg',
@@ -787,10 +791,18 @@ function scene(c, mode='full'){
     onload="photoLoaded(this)" onerror="photoFallback(this)">`;
 }
 /* Zoom the photo so the key word fills the card, and draw a box around it */
+const boxObserver = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => placeWordBox(e.target))) : null;
 function photoLoaded(img){
   const id = img.dataset.id; photoFound.set(id, img.src);
   const cr = PHOTO_CREDITS[id];
   if(!cr || !cr.box || img.src !== cr.src) return;
+  placeWordBox(img);
+  if(boxObserver) boxObserver.observe(img);   // the frame can change size later (window resize, phone/desktop layout)
+}
+function placeWordBox(img){
+  const cr = PHOTO_CREDITS[img.dataset.id];
+  if(!img.isConnected || !cr || !cr.box || img.src !== cr.src || !img.naturalWidth){ if(boxObserver && !img.isConnected) boxObserver.unobserve(img); return; }
+  img.style.objectPosition = '50% 50%';   // the math below assumes the photo is centred (object-fit: contain)
   const W = img.clientWidth, H = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
   if(!W || !H || !nw) return;
   const a = nw/nh, cw = a > W/H ? W : H*a, ch = a > W/H ? W/a : H, ox = (W-cw)/2, oy = (H-ch)/2;   // object-fit: contain
