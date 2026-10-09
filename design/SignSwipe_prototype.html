@@ -106,9 +106,9 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 img.ph-bg{object-fit:cover!important;filter:blur(18px) brightness(.65);transform:scale(1.15)}
 img.ph-main{object-fit:contain!important}
 /* Key word highlight: yellow marker box + everything outside it dimmed (spotlight) */
-.word-box{position:absolute;border:4px solid #FFE14D;border-radius:14px;background:rgba(255,225,77,.18);
+.word-box{position:absolute;border:4px solid #FFE14D;border-radius:10px;background:rgba(255,225,77,.18);
   box-shadow:0 0 0 9999px rgba(0,0,0,.5),0 0 26px 6px rgba(255,225,77,.65);pointer-events:none;animation:wordpop .6s ease-out}
-@keyframes wordpop{0%{transform:scale(1.25);opacity:0}60%{transform:scale(.97);opacity:1}100%{transform:none}}
+@keyframes wordpop{0%{opacity:0}100%{opacity:1}}
 .under .word-box{animation:none}
 .ans-credit{display:block;margin-top:10px;font-size:11px;line-height:15px;color:var(--ink3);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ans-kind{font-size:12px;line-height:16px;font-weight:700;letter-spacing:.04em;color:var(--ink3);margin-bottom:2px}
@@ -601,23 +601,23 @@ MORE.forEach(([id,cat,kind,ko,rom,en,desc,dko,parts,pk,pe,ctx])=>{
   DESC_KO[id]=dko; PROMPT_CTX[id]=ctx;
 });
 /* Free real photos from Wikimedia Commons, linked (not downloaded). Credit is shown on the answer panel.
-   id: {src, page, author, license, box:[x,y,w,h] = where the word is, in % of the photo}.
+   id: {src, page, author, license, box:[x,y,w,h,skew] = where the word is, in % of the photo; skew tilts the box for slanted lettering}.
    The word is zoomed to fill the upper part of the card and outlined with a box. A photo you put in design/photos/ takes priority. */
 const PHOTO_CREDITS = {
   'health-001':{src:'https://upload.wikimedia.org/wikipedia/commons/4/49/YakPharmacy.jpg',
     page:'https://commons.wikimedia.org/wiki/File:YakPharmacy.jpg', author:'Andrewssi2', license:'CC BY-SA 3.0', box:[48,38,8,21]},
   'transport-002':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg/960px-20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg',
-    page:'https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg', author:'Striker9498', license:'CC0', box:[35,9,12,8]},
+    page:'https://commons.wikimedia.org/wiki/File:20260609_%EC%82%BC%EC%84%B1%EC%97%AD_%EC%B6%9C%EA%B5%AC_%EC%95%88%EB%82%B4%ED%8C%90.jpg', author:'Striker9498', license:'CC0', box:[35.5,11.5,9.5,8.5,-3]},
   'transport-005':{src:'https://upload.wikimedia.org/wikipedia/commons/d/d9/%EC%84%9C%EC%9A%B8%EC%97%AD_%EA%B0%84%ED%8C%90_2024.jpg',
-    page:'https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%97%AD_%EA%B0%84%ED%8C%90_2024.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[22,21,38,17]},
+    page:'https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%EC%97%AD_%EA%B0%84%ED%8C%90_2024.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[25,25.2,34,8.5,37]},
   'shopping-001':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg/960px-%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg',
-    page:'https://commons.wikimedia.org/wiki/File:%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg', author:'Hippietrail', license:'CC BY-SA 4.0', box:[28,24,64,38]},
+    page:'https://commons.wikimedia.org/wiki/File:%ED%8E%B8%EC%9D%98%EC%A0%90_sign.jpg', author:'Hippietrail', license:'CC BY-SA 4.0', box:[33.5,27.5,56.5,43.5]},
   'transport-006':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg/960px-%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg',
-    page:'https://commons.wikimedia.org/wiki/File:%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg', author:'Pectus Solentis (ko.wikipedia)', license:'CC BY-SA 2.0 KR', box:[29,16,27,10]},
+    page:'https://commons.wikimedia.org/wiki/File:%EC%B2%9C%ED%98%B8%EC%97%AD_%ED%99%98%EC%8A%B9_01.jpg', author:'Pectus Solentis (ko.wikipedia)', license:'CC BY-SA 2.0 KR', box:[31.5,17,25,9.5]},
   'stay-017':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/%EC%9D%B8%EC%B2%9C%ED%84%B0%EB%AF%B8%EB%84%90_%EB%AC%BC%ED%92%88%EB%B3%B4%EA%B4%80%ED%95%A8.jpg/960px-%EC%9D%B8%EC%B2%9C%ED%84%B0%EB%AF%B8%EB%84%90_%EB%AC%BC%ED%92%88%EB%B3%B4%EA%B4%80%ED%95%A8.jpg',
-    page:'https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%ED%84%B0%EB%AF%B8%EB%84%90_%EB%AC%BC%ED%92%88%EB%B3%B4%EA%B4%80%ED%95%A8.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[31,21,42,9]},
+    page:'https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%ED%84%B0%EB%AF%B8%EB%84%90_%EB%AC%BC%ED%92%88%EB%B3%B4%EA%B4%80%ED%95%A8.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[32,23,39,7.5]},
   'sightseeing-012':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/%EA%B3%B5%EC%9B%90.jpg/960px-%EA%B3%B5%EC%9B%90.jpg',
-    page:'https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EC%9B%90.jpg', author:'Hippietrail', license:'CC BY-SA 4.0', box:[1,12,97,78]},
+    page:'https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EC%9B%90.jpg', author:'Hippietrail', license:'CC BY-SA 4.0', box:[8,14,91,73]},
   'stay-002':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg/960px-%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg',
     page:'https://commons.wikimedia.org/wiki/File:%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg', author:'Hippietrail', license:'CC0', box:[11,6,76,88]},
 };
@@ -635,6 +635,30 @@ function units(t){let u=0;for(const ch of t)u+=ch===' '?0.38:/[0-9A-Za-z%]/.test
 function txt(t,x,y,w,max,font,fill,extra=''){
   const fs=Math.min(max,Math.floor(w/units(t)));
   return `<text x="${x}" y="${y}" font-family="${FONT[font]||FONT.pre}" font-size="${fs}" font-weight="800" fill="${fill}" text-anchor="middle" dominant-baseline="central" ${extra}>${t}</text>`;
+}
+/* Yellow marker box around the key word on drawn cards (same look as the photo word box) */
+function hlRect(cx,cy,tw,th,fsz){
+  const px=Math.max(10,fsz*.18), py=Math.max(8,fsz*.12);
+  return `<rect x="${cx-tw/2-px}" y="${cy-th/2-py}" width="${tw+px*2}" height="${th+py*2}" rx="${Math.min(14,fsz*.2)}" fill="#FFE14D" fill-opacity=".16" stroke="#FFE14D" stroke-width="${Math.max(3,fsz*.06)}"/>`;
+}
+function hl(t,x,y,w,max){
+  const fsz=Math.min(max,Math.floor(w/units(t)));
+  return hlRect(x,y,units(t)*fsz,fsz*1.12,fsz);
+}
+const txtHL = (t,x,y,w,max,font,fill,extra='') => txt(t,x,y,w,max,font,fill,extra) + hl(t,x,y,w,max);
+/* Long words with a space (e.g. 사진 촬영 금지) go on two lines so they stay large */
+function splitWord(t){
+  if(!t.includes(' ') || units(t) < 4.2) return [t];
+  const sp=[...t].map((ch,i)=>ch===' '?i:-1).filter(i=>i>0), mid=t.length/2;
+  const i=sp.reduce((a,b)=>Math.abs(b-mid)<Math.abs(a-mid)?b:a);
+  return [t.slice(0,i), t.slice(i+1)];
+}
+function txtLinesHL(t,x,cy,w,max,font,fill){
+  const lines=splitWord(t);
+  if(lines.length===1) return txtHL(t,x,cy,w,max,font,fill);
+  const fsz=Math.min(max*.8, Math.floor(w/Math.max(...lines.map(units)))), gap=fsz*1.08;
+  const out=lines.map((ln,i)=>`<text x="${x}" y="${cy+(i-.5)*gap}" font-family="${FONT[font]||FONT.pre}" font-size="${fsz}" font-weight="800" fill="${fill}" text-anchor="middle" dominant-baseline="central">${ln}</text>`).join('');
+  return out + hlRect(x,cy,Math.max(...lines.map(units))*fsz,gap+fsz*1.0,fsz);
 }
 function shade(hex,amt){const n=parseInt(hex.slice(1),16);const f=v=>Math.max(0,Math.min(255,v+amt));
   return '#'+[f(n>>16),f(n>>8&255),f(n&255)].map(v=>v.toString(16).padStart(2,'0')).join('')}
@@ -705,22 +729,22 @@ const SIGN = {
       <rect x="68" y="134" width="246" height="356" rx="4" fill="${s.bg}"/>
       ${ICON[s.icon](191,228,112,s.iconColor||s.fg)}
       <rect x="84" y="326" width="214" height="146" rx="10" fill="none" stroke="${s.fg}" stroke-width="3" opacity=".9"/>
-      ${txt(c.ko,191,400,192,120,s.font,s.fg)}
+      ${txtHL(c.ko,191,400,192,120,s.font,s.fg)}
       <rect x="68" y="134" width="246" height="356" rx="4" fill="url(#${u}sn)"/>
     </g>`,
   fascia:(u,s,c)=>`<g filter="url(#${u}sh)">
       <rect x="-10" y="200" width="410" height="190" fill="${s.bg}"/>
       <rect x="-10" y="200" width="410" height="14" fill="${s.trim}"/><rect x="-10" y="376" width="410" height="14" fill="${s.trim}"/>
-      ${s.icon?ICON[s.icon](72,295,78,s.iconColor||s.fg)+txt(c.ko,228,295,236,128,s.font,s.fg):txt(c.ko,195,295,320,140,s.font,s.fg)}
+      ${s.icon?ICON[s.icon](72,295,78,s.iconColor||s.fg)+txtHL(c.ko,228,295,236,128,s.font,s.fg):txtLinesHL(c.ko,195,295,280,140,s.font,s.fg)}
       <rect x="-10" y="200" width="410" height="190" fill="url(#${u}sn)"/>
     </g><rect x="-10" y="390" width="410" height="36" fill="#000" opacity=".22"/>`,
   neon:(u,s,c)=>`<rect x="38" y="168" width="314" height="270" rx="20" fill="#1b1a22" stroke="#2c2b36" stroke-width="4"/>
     <g filter="url(#${u}gl)">${txt(c.ko,195,282,250,138,s.font,'none',`stroke="${s.fg}" stroke-width="8" stroke-linejoin="round"`)}${ICON[s.icon](195,384,62,s.fg)}</g>
-    ${txt(c.ko,195,282,250,138,s.font,'none','stroke="#fff" stroke-width="2.4" stroke-linejoin="round" opacity=".95"')}`,
+    ${txtHL(c.ko,195,282,250,138,s.font,'none','stroke="#fff" stroke-width="2.4" stroke-linejoin="round" opacity=".95"')}`,
   pole:(u,s,c)=>`<rect x="184" y="360" width="22" height="500" fill="#6f747a"/><rect x="184" y="360" width="6" height="500" fill="#8d9298"/>
     <g filter="url(#${u}sh)"><rect x="40" y="166" width="310" height="214" rx="16" fill="${s.bg}"/>
-      ${ICON[s.icon](195,226,72,s.fg)}
-      ${txt(c.ko,195,318,262,92,s.font,s.fg)}
+      ${splitWord(c.ko).length>1?ICON[s.icon](195,198,40,s.fg):ICON[s.icon](195,226,72,s.fg)}
+      ${txtLinesHL(c.ko,195,316,262,92,s.font,s.fg)}
       <rect x="40" y="166" width="310" height="214" rx="16" fill="url(#${u}sn)"/></g>`,
   hanging:(u,s,c)=>{
     const b=s.badge; let lead='';
@@ -730,18 +754,18 @@ const SIGN = {
     else if(s.icon) lead = ICON[s.icon](88,280,80,s.fg);
     return `<rect x="88" y="0" width="5" height="214" fill="#555"/><rect x="298" y="0" width="5" height="214" fill="#555"/>
     <g filter="url(#${u}sh)"><rect x="24" y="208" width="342" height="144" rx="8" fill="${s.bg}"/>${lead}
-      ${txt(c.ko,240,282,200,86,s.font,s.fg)}
+      ${txtHL(c.ko,240,282,200,86,s.font,s.fg)}
       <rect x="24" y="208" width="342" height="144" rx="8" fill="url(#${u}sn)"/></g>`;},
   poster:(u,s,c)=>`<rect x="24" y="110" width="342" height="580" fill="#dfe8ec" opacity=".35"/><rect x="24" y="110" width="342" height="580" fill="none" stroke="#6b7177" stroke-width="10"/>
     <g filter="url(#${u}sh)" transform="rotate(-3 195 320)"><rect x="70" y="150" width="250" height="340" fill="#fff"/><rect x="70" y="150" width="250" height="196" fill="${s.bg}"/>
       <text x="195" y="252" font-family="${FONT.bhs}" font-size="104" fill="#fff" text-anchor="middle" dominant-baseline="central">50%</text>
-      ${txt(c.ko,195,416,200,112,s.font,s.bg)}</g>`,
+      ${txtHL(c.ko,195,416,200,112,s.font,s.bg)}</g>`,
   board:(u,s,c)=>`<rect x="118" y="144" width="4" height="40" fill="#222"/><rect x="268" y="144" width="4" height="40" fill="#222"/>
     <g filter="url(#${u}sh)"><rect x="58" y="180" width="274" height="134" rx="4" fill="${s.trim}"/><rect x="68" y="190" width="254" height="114" fill="${s.bg}"/>
-      ${txt(c.ko,195,248,214,86,s.font,s.fg)}<rect x="68" y="190" width="254" height="114" fill="url(#${u}sn)"/></g>`,
+      ${txtHL(c.ko,195,248,214,86,s.font,s.fg)}<rect x="68" y="190" width="254" height="114" fill="url(#${u}sn)"/></g>`,
   stone:(u,s,c)=>`<g filter="url(#${u}sh)"><rect x="22" y="330" width="346" height="196" rx="6" fill="#bab4a9"/>
       ${Array.from({length:6},(_,i)=>`<rect x="22" y="${342+i*32}" width="346" height="1.5" fill="#a59e92" opacity=".6"/>`).join('')}
-      ${txt(c.ko,195,430,286,112,s.font,'#f4f0e8')}${txt(c.ko,195,427,286,112,s.font,'#58534a')}</g>`,
+      ${txt(c.ko,195,430,286,112,s.font,'#f4f0e8')}${txtHL(c.ko,195,427,286,112,s.font,'#58534a')}</g>`,
   /* menu board: the target item is circled */
   menu:(u,s,c)=>{
     const rows=[[c.ko,s.price],...s.items];
@@ -749,22 +773,32 @@ const SIGN = {
       <text x="195" y="172" font-family="${FONT.jua}" font-size="34" fill="#F5E6A8" text-anchor="middle" dominant-baseline="central">메뉴</text>
       <rect x="70" y="200" width="250" height="2" fill="#F5E6A8" opacity=".5"/>
       ${rows.map((r,i)=>{const y=262+i*92, hi=i===0;
-        return `${hi?`<rect x="52" y="${y-38}" width="286" height="76" rx="14" fill="none" stroke="#FFD84D" stroke-width="4" stroke-dasharray="10 6"/>`:''}
-        <text x="66" y="${y}" font-family="${FONT.jua}" font-size="${hi?42:34}" fill="${hi?'#FFFFFF':'#E8E2CF'}" dominant-baseline="central">${r[0]}</text>
-        <text x="326" y="${y}" font-family="${FONT.jua}" font-size="24" fill="#F5E6A8" text-anchor="end" dominant-baseline="central">${r[1]}</text>`;}).join('')}</g>`;},
+        return `${hi?`<rect x="52" y="${y-38}" width="286" height="76" rx="12" fill="#FFE14D" fill-opacity=".16" stroke="#FFE14D" stroke-width="5"/>`:''}
+        <text x="62" y="${y}" font-family="${FONT.jua}" font-size="${hi?50:32}" fill="${hi?'#FFFFFF':'#E8E2CF'}" dominant-baseline="central">${r[0]}</text>
+        <text x="326" y="${y}" font-family="${FONT.jua}" font-size="22" fill="#F5E6A8" text-anchor="end" dominant-baseline="central">${r[1]}</text>`;}).join('')}</g>`;},
   /* product label: ramen package */
   label:(u,s,c)=>`<g filter="url(#${u}sh)" transform="rotate(-4 195 330)"><path d="M70 150h250l-8 362H78Z" fill="${s.bg}"/>
       <path d="M70 150h250v20l-12 6-12-6-12 6-12-6-12 6-12-6-12 6-12-6-12 6-12-6-12 6-12-6-12 6-12-6-12 6-12-6-12 6-12-6-12 6-12-6-12 6-12-6Z" fill="${shade(s.bg,-35)}"/>
       ${s.top?`<text x="195" y="214" font-family="${FONT.bhs}" font-size="40" fill="#fff" text-anchor="middle" dominant-baseline="central">${s.top}</text>`:''}
       <circle cx="195" cy="322" r="78" fill="#F4E3C1"/><circle cx="195" cy="322" r="60" fill="#E07A2E"/>
       <path d="M150 312q12-14 24 0t24 0 24 0M150 330q12-14 24 0t24 0 24 0" stroke="#F8D27A" stroke-width="6" fill="none" stroke-linecap="round"/>
-      <rect x="92" y="412" width="206" height="74" rx="37" fill="#111"/>${txt(c.ko,195,449,172,58,s.font,s.fg)}
+      <rect x="78" y="408" width="234" height="82" rx="41" fill="#111"/>${txtHL(c.ko,195,449,206,62,s.font,s.fg)}
       <path d="M70 150h250l-8 362H78Z" fill="url(#${u}sn)"/></g>`,
+  /* label: big hanging product tag (generic labels: 품절, 감기약, 수건, 온수 …) */
+  tag:(u,s,c)=>`<path d="M195 40 C 170 90 220 110 195 168" stroke="#8a8f96" stroke-width="3" fill="none"/>
+    <g filter="url(#${u}sh)" transform="rotate(-3 195 330)">
+      <rect x="58" y="150" width="274" height="340" rx="24" fill="#fff"/>
+      <path d="M58 174a24 24 0 0 1 24-24h226a24 24 0 0 1 24 24v58H58Z" fill="${s.bg}"/>
+      <circle cx="195" cy="186" r="13" fill="#e9e4dc" stroke="${shade(s.bg,-40)}" stroke-width="3"/>
+      <rect x="86" y="440" width="218" height="6" rx="3" fill="${s.bg}" opacity=".35"/>
+      ${txtLinesHL(c.ko,195,338,226,104,s.font,s.fg)}
+      <rect x="58" y="150" width="274" height="340" rx="24" fill="url(#${u}sn)"/>
+    </g>`,
   /* notice: hanging sign on a glass shop door */
   door:(u,s,c)=>`<rect x="40" y="40" width="310" height="804" fill="#2b2f33"/><rect x="56" y="56" width="278" height="788" fill="#a9c0cc" opacity=".55"/>
       <polygon points="80,56 150,56 70,300 56,300" fill="#fff" opacity=".18"/><rect x="300" y="430" width="12" height="130" rx="6" fill="#d7d9dc"/>
-      <circle cx="195" cy="88" r="6" fill="#c9ccd0"/><path d="M150 124 195 88 240 124" stroke="#d7d9dc" stroke-width="3" fill="none"/>
-      <g filter="url(#${u}sh)"><rect x="92" y="120" width="206" height="124" rx="16" fill="#fff" stroke="${s.fg}" stroke-width="6"/>${txt(c.ko,195,182,166,60,s.font,s.fg)}</g>`,
+      <circle cx="195" cy="88" r="6" fill="#c9ccd0"/><path d="M110 124 195 88 280 124" stroke="#d7d9dc" stroke-width="3" fill="none"/>
+      <g filter="url(#${u}sh)"><rect x="62" y="120" width="266" height="${splitWord(c.ko).length>1?190:140}" rx="16" fill="#fff" stroke="${s.fg}" stroke-width="6"/>${txtLinesHL(c.ko,195,splitWord(c.ko).length>1?215:190,226,78,s.font,s.fg)}</g>`,
 };
 
 /* A card's picture: the photo file photos/<card id>.jpg (or card.photo) when it exists,
@@ -806,16 +840,17 @@ function placeWordBox(img){
   const W = img.clientWidth, H = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
   if(!W || !H || !nw) return;
   const a = nw/nh, cw = a > W/H ? W : H*a, ch = a > W/H ? W/a : H, ox = (W-cw)/2, oy = (H-ch)/2;   // object-fit: contain
-  const [x,y,w,h] = cr.box.map(v => v/100);
+  const [x,y,w,h] = cr.box.slice(0,4).map(v => v/100), skew = cr.box[4] || 0;
   const bx = ox + x*cw, by = oy + y*ch, bw = w*cw, bh = h*ch, cx = bx + bw/2, cy = by + bh/2;
   const full = img.dataset.mode === 'full';
-  const z = Math.max(1, Math.min(3.2, (full?.84:.9)*W/bw, (full?.3:.62)*H/bh));
+  const tall = bh + bw*Math.abs(Math.tan(skew*Math.PI/180));   // vertical extent of a skewed box
+  const z = Math.max(1, Math.min(2.4, (full?.7:.85)*W/bw, (full?.26:.6)*H/tall));
   const tx = W/2, ty = H*(full ? .33 : .5);
   img.style.transformOrigin = cx+'px '+cy+'px';
   img.style.transform = 'translate('+(tx-cx)+'px,'+(ty-cy)+'px) scale('+z+')';
   const pad = 8, box = document.createElement('div');
   box.className = 'word-box';
-  Object.assign(box.style, {left:(tx - bw*z/2 - pad)+'px', top:(ty - bh*z/2 - pad)+'px', width:(bw*z + pad*2)+'px', height:(bh*z + pad*2)+'px'});
+  Object.assign(box.style, {left:(tx - bw*z/2 - pad)+'px', top:(ty - bh*z/2 - pad)+'px', width:(bw*z + pad*2)+'px', height:(bh*z + pad*2)+'px', transform:skew?'skewY('+skew+'deg)':''});
   img.parentElement.querySelectorAll('.word-box').forEach(b => b.remove());
   img.after(box);
 }
@@ -834,7 +869,7 @@ function autoSign(c){
   const col = (CATS.find(x=>x.id===c.cat)||{color:'#475569'}).color, scn = CAT_SCENE[c.cat]||'street';
   switch(c.kind){
     case 'menu':   return {type:'menu', scene:'indoor', font:'jua', items:[['라면','4,000'],['만두','5,000']], price:'9,000'};
-    case 'label':  return {type:'label', scene:'indoor', bg:col, fg:'#FFFFFF', font:'bhs'};
+    case 'label':  return {type:'tag', scene:'indoor', bg:col, fg:shade(col,-70), font:'bhs'};
     case 'notice': return {type:'door', scene:'street', fg:shade(col,-50), font:'dh'};
     default:       return {type:'fascia', scene:scn, bg:shade(col,-30), fg:'#FFFFFF', trim:shade(col,-80), font:'bhs'};
   }
