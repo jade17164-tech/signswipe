@@ -123,8 +123,10 @@ img.ph-main{object-fit:contain!important}
 .answer{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 132px);padding:20px;border-radius:var(--r-lg);background:var(--surface);color:var(--ink);
   opacity:0;transform:translateY(28px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .card.revealed .answer{opacity:1;transform:none;pointer-events:auto}
-.ans-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.ans-head>div:first-child{min-width:0}
+.ans-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
+/* the word never shrinks under the buttons: on narrow screens the buttons drop to their own line */
+.ans-head .ans-ko{white-space:nowrap}
+.ans-head>.tts,.ans-head .btns{margin-left:auto}
 .ans-ko{font-size:44px;line-height:52px;font-weight:800;letter-spacing:-.01em}
 .ans-rom{font-size:17px;line-height:22px;color:var(--ink2);font-weight:500}
 .tts{display:grid;place-items:center;width:52px;height:52px;border-radius:26px;background:var(--brand);color:#fff;flex:none}
@@ -389,6 +391,7 @@ img.ph-main{object-fit:contain!important}
 .sugg button{flex:none;height:36px;padding:0 12px;border-radius:18px;background:#F3F4F6;font-weight:700;font-size:15px}
 .tts.ai{background:var(--ai)}
 .ans-head .btns{display:flex;gap:8px}
+.ans-head .btns .tts{width:44px;height:44px}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
