@@ -124,6 +124,7 @@ img.ph-main{object-fit:contain!important}
   opacity:0;transform:translateY(28px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .card.revealed .answer{opacity:1;transform:none;pointer-events:auto}
 .ans-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.ans-head>div:first-child{min-width:0}
 .ans-ko{font-size:44px;line-height:52px;font-weight:800;letter-spacing:-.01em}
 .ans-rom{font-size:17px;line-height:22px;color:var(--ink2);font-weight:500}
 .tts{display:grid;place-items:center;width:52px;height:52px;border-radius:26px;background:var(--brand);color:#fff;flex:none}
@@ -299,9 +300,100 @@ img.ph-main{object-fit:contain!important}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,8px)}10%,85%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
+/* ===== S7 Scan · S8 AI tutor (FR-40 ~ FR-49) ===== */
+:root{--ai:#6D28D9; --ai-bg:#F1EBFF}
+.tab.scan .scan-ic{display:grid;place-items:center;width:46px;height:46px;margin-top:-18px;border-radius:23px;background:var(--ai);color:#fff;box-shadow:0 6px 14px rgba(109,40,217,.35);border:3px solid #fff}
+.tab.scan.on{color:var(--ai)}
+.banner.ai .b-ic{background:var(--ai-bg);color:var(--ai)}
+.viewfinder{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:220px;margin-top:16px;border-radius:var(--r-lg);background:#14161b;color:#fff;cursor:pointer;overflow:hidden;transition:transform .15s}
+.viewfinder:active{transform:scale(.98)}
+.viewfinder:focus-within{outline:3px solid var(--save);outline-offset:2px}
+.viewfinder i{position:absolute;width:34px;height:34px;border:4px solid #FFE14D}
+.viewfinder i:nth-of-type(1){top:22px;left:22px;border-right:0;border-bottom:0;border-radius:10px 0 0 0}
+.viewfinder i:nth-of-type(2){top:22px;right:22px;border-left:0;border-bottom:0;border-radius:0 10px 0 0}
+.viewfinder i:nth-of-type(3){bottom:22px;left:22px;border-right:0;border-top:0;border-radius:0 0 0 10px}
+.viewfinder i:nth-of-type(4){bottom:22px;right:22px;border-left:0;border-top:0;border-radius:0 0 10px 0}
+.vf-ic{display:grid;place-items:center;width:64px;height:64px;border-radius:32px;background:var(--ai)}
+.viewfinder b{font-size:18px}
+.viewfinder small{font-size:13px;opacity:.75}
+.viewfinder input{position:absolute;width:1px;height:1px;opacity:0}
+.recent{display:flex;flex-wrap:wrap;gap:8px}
+.recent button{height:36px;padding:0 14px;border-radius:18px;background:var(--surface);font-weight:700;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
+
+.tutor{position:absolute;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;animation:fade .2s}
+.tu-scroll{flex:1;overflow-y:auto;scrollbar-width:none}
+.tu-scroll::-webkit-scrollbar{display:none}
+.tu-photo{position:relative;height:300px;background:#1a1d21;overflow:hidden;transition:height .5s cubic-bezier(.2,.8,.2,1)}
+.tu-ph-word{position:absolute;inset:0;display:grid;place-items:center;padding:24px;background:linear-gradient(160deg,#2a1d4f,#111827);color:#fff;font-size:44px;font-weight:800;text-align:center;word-break:keep-all}
+.tu-photo>svg,.tu-photo img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.tu-photo.tall{height:100%}
+.tu-photo.reading .word-box{opacity:0;animation:none}
+.tu-photo:not(.reading) .word-box{animation:wordpop .5s ease-out}
+.tu-scan{position:absolute;left:0;right:0;height:90px;top:-90px;background:linear-gradient(rgba(167,139,250,0),rgba(167,139,250,.55));border-bottom:3px solid #C4B5FD;pointer-events:none;display:none}
+.reading .tu-scan{display:block;animation:scan 1.3s ease-in-out infinite}
+@keyframes scan{to{top:100%}}
+.tu-chip{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:8px;height:36px;padding:0 16px;border-radius:18px;background:rgba(17,24,39,.85);color:#fff;font-size:14px;font-weight:700;white-space:nowrap}
+.dots3{display:inline-flex;gap:3px}.dots3 i{width:5px;height:5px;border-radius:50%;background:#C4B5FD;animation:blink 1s infinite}
+.dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
+@keyframes blink{50%{opacity:.25}}
+.tu-close{position:absolute;top:calc(var(--st) + 4px);left:12px;z-index:2;background:rgba(0,0,0,.45);color:#fff}
+.tu-body{padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px}
+.tu-bubble{display:flex;gap:10px;align-items:flex-start}
+.tu-av{display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:var(--ai);color:#fff;font-size:13px;font-weight:800;flex:none}
+.tu-bubble p{flex:1;padding:12px 14px;border-radius:4px 16px 16px 16px;background:var(--ai-bg);font-size:15px;line-height:22px;color:var(--ink)}
+.tu-card{padding:18px;border-radius:var(--r-lg);background:var(--surface);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.tu-card h3{display:flex;align-items:center;gap:6px;font-size:15px;line-height:20px;font-weight:800;margin-bottom:10px}
+.tu-card .parts{margin-top:0}
+.tu-in{animation:tuin .35s ease-out both}
+@keyframes tuin{from{opacity:0;transform:translateY(10px)}}
+.pron{display:flex;align-items:center;gap:12px}
+.pron b{font-size:30px;line-height:38px;font-weight:800;color:var(--ai)}
+.pron span{flex:1;font-size:15px;font-weight:600;color:var(--ink2)}
+.pron .tts{width:44px;height:44px}
+.rule{margin-top:10px;padding:10px 12px;border-radius:var(--r-sm);background:#F6F7F9}
+.rule-h{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;font-weight:800;color:var(--ai)}
+.rule-h span:last-child{color:var(--ink);font-size:14px;white-space:nowrap}
+.rule p{font-size:13px;line-height:19px;color:var(--ink2);margin-top:2px}
+.same{font-size:14px;color:var(--ink2)}
+.fam + .fam{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.fam-h{font-size:14px;color:var(--ink2)}
+.fam-h b{font-size:20px;color:var(--ink);margin-right:4px}
+.fam-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.wchip{display:flex;flex-direction:column;align-items:flex-start;padding:8px 12px;border-radius:var(--r-sm);background:#F3F4F6;text-align:left;min-height:44px}
+.wchip b{font-size:16px;line-height:20px}
+.wchip small{font-size:12px;color:var(--ink2)}
+.wchip.out{background:#fff;border:1.5px dashed var(--line);cursor:default}
+.wchip mark{background:#FFE98A;color:inherit;border-radius:3px;padding:0 1px}
+.fam-tip{font-size:13px;line-height:19px;color:var(--ink2);margin-top:8px}
+.cf{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.cf:last-child{border-bottom:0;padding-bottom:0}
+.cf:first-of-type{padding-top:0}
+.cf p{flex:1;font-size:13px;line-height:19px;color:var(--ink2)}
+.cf p b{color:var(--ink)}
+.tu-card .phrase{margin-top:0;flex-direction:row;align-items:center;gap:10px}
+.tu-card .phrase>span{flex:1;display:flex;flex-direction:column}
+.tu-card .phrase .tts{width:40px;height:40px}
+.tu-note{font-size:12px;line-height:17px;color:var(--ink3);text-align:center;padding:0 12px}
+.tu-foot{display:flex;gap:10px;padding:12px 16px calc(var(--sb) + 8px);background:var(--surface);border-top:1px solid var(--line)}
+.tu-foot .btn{height:50px;font-size:15px;white-space:nowrap;padding:0 10px}
+.btn.ai{background:var(--ai);color:#fff}
+.tu-ask{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 12px);padding:18px;border-radius:var(--r-lg);background:var(--surface);box-shadow:0 12px 40px rgba(0,0,0,.35);animation:up .3s cubic-bezier(.2,.8,.2,1)}
+.tu-ask b{font-size:18px;display:block}
+.tu-ask p{font-size:13px;color:var(--ink2);margin:4px 0 12px;line-height:19px}
+.tu-ask form{display:flex;gap:8px}
+.tu-ask input{flex:1;min-width:0;height:48px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);font:600 18px var(--font);color:var(--ink);background:#fff}
+.tu-ask input:focus{outline:none;border-color:var(--ai)}
+.tu-ask .btn{width:auto;height:48px;padding:0 18px}
+.sugg{display:flex;gap:8px;overflow-x:auto;margin-top:12px;scrollbar-width:none;min-height:36px}
+.sugg::-webkit-scrollbar{display:none}
+.sugg button{flex:none;height:36px;padding:0 12px;border-radius:18px;background:#F3F4F6;font-weight:700;font-size:15px}
+.tts.ai{background:var(--ai)}
+.ans-head .btns{display:flex;gap:8px}
+
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
   .coach{display:none}
+  .reading .tu-scan{display:none}
 }
 </style>
 </head>
@@ -338,6 +430,8 @@ img.ph-main{object-fit:contain!important}
       <li><span>발음 듣기</span><span><kbd>P</kbd></span></li>
       <li><span>학습 그만하기</span><span><kbd>Esc</kbd></span></li>
     </ul>
+    <h3>AI 간판 선생님 (v1.8)</h3>
+    <div>하단 가운데 📷 <b>찍기</b> 탭에서 간판 사진을 찍거나 거리 사진 예시를 누르면, AI 선생님이 뜻·실제 발음(규칙)·단어 가족·헷갈리는 단어·반대말을 알려 줘요. 학습 중 정답 패널의 ✨ 버튼으로도 열 수 있어요. 시연용이라 설명은 카드 데이터와 발음 규칙 엔진으로 만들어요.</div>
     <h3>데모</h3>
     <div>학습 기록은 이 브라우저에 저장돼요. 지금은 AI 이미지·그림을 쓰고, 카드에 <code>photo</code> 경로를 적으면 실사진으로 바뀌어요 (docs/photo-guide.md).</div>
     <button class="nbtn" id="nReset">데모 데이터 초기화</button><button class="nbtn" id="nOnb">튜토리얼 보기</button>
@@ -924,6 +1018,9 @@ const IC = {
   trash:'<path d="M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>',
   help:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
   info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>',
+  camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/>',
+  sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
+  back:'<path d="m15 18-6-6 6-6"/>',
 };
 const ico = (n,s=24,f=false)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const LOGO = `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="6" width="17" height="22" rx="4" fill="#E5572B" transform="rotate(-12 11 17)"/><rect x="10" y="3" width="17" height="22" rx="4" fill="#22A04B" transform="rotate(10 18 14)"/><text x="18.5" y="15" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Pretendard" transform="rotate(10 18 14)">가</text></svg>`;
@@ -933,12 +1030,13 @@ const HAND = `<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"
    4. Persistent store (localStorage, PRD §7.3, NFR-10)
    ========================================================= */
 const KEY='signswipe.v1';
-const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sessionSize:20, lang:'ko'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false});
+const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sessionSize:20, lang:'ko'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[]});
 let store = load();
 function load(){
   try{
     const raw = JSON.parse(localStorage.getItem(KEY));
     if(!raw || raw.version!==1 || typeof raw.progress!=='object' || !Array.isArray(raw.bookmarks)) return DEFAULTS();
+    if(!Array.isArray(raw.scans)) delete raw.scans;
     const d = DEFAULTS(); return {...d, ...raw, settings:{...d.settings, ...raw.settings}, streak:{...d.streak, ...raw.streak}};
   }catch(e){ return DEFAULTS(); }
 }
@@ -988,6 +1086,35 @@ const I18N = {
     'live.know':'Marked as known','live.learn':'Marked as still learning',
     'dlg.leaveT':'Leave this session?','dlg.leaveB':'Your answers so far are saved. You can start a new session anytime.','dlg.leave':'Leave',
     'dlg.resetT':'Reset all progress?','dlg.resetB':'This clears your study history, saved cards and streak. This can’t be undone.','dlg.reset':'Reset',
+    'tab.scan':'Scan','home.scanT':'Snap a sign, ask the AI tutor','home.scanS':'Meaning, real pronunciation and related words',
+    'scan.title':'AI Sign Tutor','scan.sub':'Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.',
+    'scan.shoot':'Take a photo of a sign','scan.album':'or choose one from your album','scan.samples':'Try a street photo','scan.samplesSub':'Real photos taken in Korea',
+    'scan.recent':'Recently asked','scan.recentNone':'Words you ask about will show up here.',
+    'tu.reading':'AI tutor is reading the sign','tu.found':v=>`I found <b>‘${v.ko}’</b> in this photo. It means <b>${v.en}</b>. `,
+    'tu.about':v=>`Here’s what to know about <b>‘${v.ko}’</b> — <b>${v.en}</b>. `,
+    'tu.sayLike':v=>`Say it like <b>[${v.p}]</b>, not letter by letter.`,'tu.asWritten':'Read it just as it’s written.',
+    'tu.unknown':v=>`<b>‘${v.ko}’</b> isn’t in my cards yet. Here’s how it sounds, and cards that use the same letters.`,
+    'tu.pron':'How it really sounds','tu.same':'No sound changes — read each letter as written.',
+    'tu.parts':'Word pieces','tu.family':'Word family','tu.famTip':v=>`See “${v.p}” on a sign? Think “${v.g}”.`,
+    'tu.confuse':'Easy to mix up','tu.cfNote':v=>`Same “${v.p}”, different meaning: <b>${v.a}</b> here, <b>${v.b}</b> there.`,
+    'tu.opp':'Opposite','tu.notInDeck':'not in cards yet','tu.use':'Use it',
+    'tu.save':'Save to my cards','tu.saved':'Saved','tu.study':v=>`Study ${v.n} related words`,'tu.unknownEn':'Not in the cards yet',
+    'tu.guess':'Word pieces','tu.offNote':'It isn’t one of the 120 cards yet.','tu.sameChar':'Cards with the same letters','tu.sameCharTip':'The same letter can mean different things in different words, so use these as hints only.','tu.note':'Prototype: explanations come from prepared card data. The real app reads your photo with a vision AI model.',
+    'tu.askT':'Which word do you want to learn?','tu.askD':'Type the Korean you see in the photo. (In the real app, the AI reads it for you.)',
+    'tu.ask':'Explain','tu.askPh':'e.g. 약국','tu.needKo':'Type a Korean word (Hangul)','tu.aria':'AI tutor explanation','tu.open':v=>`Ask the AI tutor about ${v.ko}`,
+    'tu.back':'Back',
+    'rule.tense':'Tensing','rule.liaison':'Linking','rule.nasal':'Nasal sound','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'L + L','rule.aspirate':'Aspiration',
+    'rule.ui':'ㅢ → ㅣ','rule.final':'Final sound','rule.h-drop':'Silent ㅎ','rule.palatal':'ㄷ/ㅌ + 이',
+    'ruleD.tense':'After a final ㄱ/ㄷ/ㅂ, the next ㄱ/ㄷ/ㅂ/ㅅ/ㅈ is said tense (ㄲ/ㄸ/ㅃ/ㅆ/ㅉ).',
+    'ruleD.liaison':'When the next syllable starts with a silent ㅇ, the final consonant moves over to it.',
+    'ruleD.nasal':'Final ㄱ/ㄷ/ㅂ turn into ㅇ/ㄴ/ㅁ right before ㄴ or ㅁ.',
+    'ruleD.nasal-r':'After a final other than ㄴ/ㄹ, ㄹ is said like ㄴ (and ㄱ/ㅂ before it become ㅇ/ㅁ).',
+    'ruleD.liquid':'When ㄴ meets ㄹ, both are said as ㄹ (an L sound).',
+    'ruleD.aspirate':'ㅎ merges with ㄱ/ㄷ/ㅂ/ㅈ into the breathy ㅋ/ㅌ/ㅍ/ㅊ.',
+    'ruleD.ui':'ㅢ after a consonant is said like ㅣ.',
+    'ruleD.final':'A final consonant only makes one of 7 sounds. ㅅ/ㅈ/ㅊ/ㅌ/ㅎ stop short like ㄷ (t).',
+    'ruleD.h-drop':'A final ㅎ before a vowel is silent.',
+    'ruleD.palatal':'ㄷ/ㅌ followed by 이 is said 지/치.',
   },
   ko:{
     'tab.home':'홈','tab.saved':'저장','tab.progress':'진행도','tab.settings':'설정',
@@ -1028,6 +1155,35 @@ const I18N = {
     'live.know':'알아요로 표시했어요','live.learn':'아직 몰라요로 표시했어요',
     'dlg.leaveT':'학습을 그만할까요?','dlg.leaveB':'지금까지 넘긴 카드는 저장돼요. 언제든 새로 시작할 수 있어요.','dlg.leave':'그만하기',
     'dlg.resetT':'학습 기록을 모두 지울까요?','dlg.resetB':'학습 기록, 저장한 카드, 연속 학습일이 모두 지워지고 되돌릴 수 없어요.','dlg.reset':'초기화',
+    'tab.scan':'찍기','home.scanT':'간판 찍고 AI 선생님에게 묻기','home.scanS':'뜻, 실제 발음, 비슷한 단어까지 알려 줘요',
+    'scan.title':'AI 간판 선생님','scan.sub':'길에서 본 간판을 찍어 보세요. AI 선생님이 뜻과 실제 발음, 같은 글자가 들어간 단어까지 알려 줘요.',
+    'scan.shoot':'간판 사진 찍기','scan.album':'앨범에서 고를 수도 있어요','scan.samples':'거리 사진으로 해 보기','scan.samplesSub':'한국에서 실제로 찍은 사진이에요',
+    'scan.recent':'최근에 물어본 단어','scan.recentNone':'물어본 단어가 여기에 모여요.',
+    'tu.reading':'AI 선생님이 간판을 읽는 중','tu.found':v=>`이 사진에서 <b>‘${v.ko}’</b>${josa(v.ko,'을','를')} 찾았어요. 뜻은 <b>${v.en}</b>예요. `,
+    'tu.about':v=>`<b>‘${v.ko}’</b>${josa(v.ko,'은','는')} <b>${v.en}</b>라는 뜻이에요. `,
+    'tu.sayLike':v=>`글자 그대로가 아니라 <b>[${v.p}]</b>처럼 소리 나요.`,'tu.asWritten':'쓰인 그대로 읽으면 돼요.',
+    'tu.unknown':v=>`<b>‘${v.ko}’</b>${josa(v.ko,'은','는')} 아직 카드에 없는 단어예요. 실제 발음과, 같은 글자가 들어간 카드를 알려 줄게요.`,
+    'tu.pron':'실제 발음','tu.same':'소리가 바뀌는 곳이 없어요. 쓰인 그대로 읽으면 돼요.',
+    'tu.parts':'글자 풀이','tu.family':'단어 가족','tu.famTip':v=>`간판에서 ‘${v.p}’${josa(v.p,'을','를')} 보면 “${v.g}”라는 뜻을 떠올려 보세요.`,
+    'tu.confuse':'헷갈리기 쉬운 단어','tu.cfNote':v=>`같은 ‘${v.p}’지만 뜻이 달라요: 여기선 <b>${v.a}</b>, 저기선 <b>${v.b}</b>.`,
+    'tu.opp':'반대말','tu.notInDeck':'카드에 없음','tu.use':'이렇게 써요',
+    'tu.save':'내 카드에 저장','tu.saved':'저장됨','tu.study':v=>`가족 단어 ${v.n}개 학습`,'tu.unknownEn':'아직 카드에 없는 단어',
+    'tu.guess':'글자 풀이','tu.offNote':'아직 120장 카드에는 없는 단어예요.','tu.sameChar':'같은 글자가 들어간 카드','tu.sameCharTip':'같은 글자라도 단어마다 뜻이 다를 수 있어요. 힌트로만 봐 주세요.','tu.note':'프로토타입: 미리 준비한 카드 데이터로 설명해요. 실제 앱에서는 비전 AI 모델이 사진을 읽어요.',
+    'tu.askT':'어떤 단어가 궁금하세요?','tu.askD':'사진 속 한국어를 입력해 주세요. (실제 앱에서는 AI가 자동으로 읽어요.)',
+    'tu.ask':'설명','tu.askPh':'예: 약국','tu.needKo':'한글 단어를 입력해 주세요','tu.aria':'AI 선생님 설명','tu.open':v=>`${v.ko}, AI 선생님에게 묻기`,
+    'tu.back':'뒤로',
+    'rule.tense':'된소리되기','rule.liaison':'연음','rule.nasal':'비음화','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'유음화','rule.aspirate':'거센소리되기',
+    'rule.ui':'ㅢ → ㅣ','rule.final':'받침 소리','rule.h-drop':'ㅎ 탈락','rule.palatal':'구개음화',
+    'ruleD.tense':'ㄱ·ㄷ·ㅂ 받침 뒤의 ㄱ·ㄷ·ㅂ·ㅅ·ㅈ은 세게(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ) 소리 나요.',
+    'ruleD.liaison':'받침 뒤에 ㅇ으로 시작하는 글자가 오면 받침이 그 자리로 넘어가 읽혀요.',
+    'ruleD.nasal':'ㄱ·ㄷ·ㅂ 받침이 ㄴ·ㅁ 앞에서 ㅇ·ㄴ·ㅁ으로 바뀌어요.',
+    'ruleD.nasal-r':'ㄴ·ㄹ이 아닌 받침 뒤의 ㄹ은 ㄴ으로 소리 나요. 이때 ㄱ·ㅂ 받침은 ㅇ·ㅁ으로 바뀌어요.',
+    'ruleD.liquid':'ㄴ과 ㄹ이 만나면 둘 다 ㄹ로 소리 나요.',
+    'ruleD.aspirate':'ㅎ이 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리(ㅋ·ㅌ·ㅍ·ㅊ)가 돼요.',
+    'ruleD.ui':'자음 뒤의 ㅢ는 ㅣ로 읽어요.',
+    'ruleD.final':'받침은 7가지 소리로만 나요. ㅅ·ㅈ·ㅊ·ㅌ·ㅎ 받침은 ㄷ처럼 짧게 끊어요.',
+    'ruleD.h-drop':'모음 앞의 ㅎ 받침은 소리 나지 않아요.',
+    'ruleD.palatal':'ㄷ·ㅌ 받침 뒤에 이가 오면 지·치로 소리 나요.',
   },
 };
 const lang = () => I18N[store.settings.lang] ? store.settings.lang : 'ko';
@@ -1064,8 +1220,8 @@ function buildQueue(mode, arg){
     pool = dueCards().sort(byDue).slice(0,size);
   } else if(mode==='saved'){
     pool = store.bookmarks.map(id=>byId[id]).filter(Boolean).slice(0,size);
-  } else if(mode==='retry'){
-    pool = arg.map(id=>byId[id]);
+  } else if(mode==='retry' || mode==='list'){
+    pool = arg.map(id=>byId[id]).filter(Boolean);
   }
   return shuffle(pool).map(c=>c.id);
 }
@@ -1091,17 +1247,22 @@ function render(){
   $('#statusbar').classList.toggle('light', route==='study');
   if(route==='study'){ renderStudy(); return; }
   S = null;
-  const v = {onboarding:viewOnboarding, home:viewHome, saved:viewSaved, progress:viewProgress, settings:viewSettings, result:viewResult}[route];
+  const v = {onboarding:viewOnboarding, home:viewHome, saved:viewSaved, progress:viewProgress, settings:viewSettings, result:viewResult, scan:viewScan}[route];
   app.innerHTML = v();
   const pg = $('.page', app); if(pg) pg.scrollTop = 0;
 }
 function tabbar(on){
   const n = store.bookmarks.length;
   const tb = (id,label,icon,badge='') => `<button class="tab ${on===id?'on':''}" data-act="tab" data-arg="${id}" aria-current="${on===id?'page':'false'}">${ico(icon,24,on===id&&icon==='bookmark')}${badge}<span>${label}</span></button>`;
-  return `<nav class="tabbar">${tb('home',t('tab.home'),'home')}${tb('saved',t('tab.saved'),'bookmark', n?`<span class="badge">${n}</span>`:'')}${tb('progress',t('tab.progress'),'chart')}${tb('settings',t('tab.settings'),'sliders')}</nav>`;
+  const scan = `<button class="tab scan ${on==='scan'?'on':''}" data-act="tab" data-arg="scan" aria-current="${on==='scan'?'page':'false'}"><span class="scan-ic">${ico('camera',22)}</span><span>${t('tab.scan')}</span></button>`;
+  return `<nav class="tabbar">${tb('home',t('tab.home'),'home')}${tb('saved',t('tab.saved'),'bookmark', n?`<span class="badge">${n}</span>`:'')}${scan}${tb('progress',t('tab.progress'),'chart')}${tb('settings',t('tab.settings'),'sliders')}</nav>`;
 }
 function toast(msg){ const el=document.createElement('div'); el.className='toast'; el.textContent=msg; $('#screen').appendChild(el); setTimeout(()=>el.remove(),2000); $('#live').textContent=msg; }
-function closeLayer(){ layer.innerHTML=''; }
+function closeLayer(){
+  layer.innerHTML='';
+  if(TU){ if(TU.img) URL.revokeObjectURL(TU.img); TU=null; }
+  $('#statusbar').classList.toggle('light', route==='study');
+}
 function confirmDialog({title, body, ok, danger}){
   return new Promise(res=>{
     layer.innerHTML = `<div class="scrim" role="dialog" aria-modal="true" aria-label="${title}"><div class="dialog"><b>${title}</b><p>${body}</p>
@@ -1136,8 +1297,8 @@ function photoCredit(c){   // shown only while the Commons photo is the one on s
 }
 function answerHTML(c){
   const r = store.settings.showRoman, kind = KIND[c.kind||'sign'] || KIND.sign;
-  return `<div class="ans-kind">${lang()==='ko'?kind[0]:kind[1].toUpperCase()}</div><div class="ans-head"><div><div class="ans-ko" lang="ko">${c.ko}</div>${r?`<div class="ans-rom">${c.rom}</div>`:''}</div>
-      <button class="tts" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',24)}</button></div>
+  return `<div class="ans-kind">${lang()==='ko'?kind[0]:kind[1].toUpperCase()}</div><div class="ans-head"><div><div class="ans-ko" lang="ko"${units(c.ko)>4.2?` style="font-size:${Math.floor(190/units(c.ko))}px;line-height:52px"`:''}>${c.ko}</div>${r?`<div class="ans-rom">${c.rom}</div>`:''}</div>
+      <div class="btns"><button class="tts ai" data-act="tutor" data-arg="${c.id}" aria-label="${t('tu.open',{ko:c.ko})}">${ico('sparkle',24)}</button><button class="tts" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',24)}</button></div></div>
     <div class="ans-en">${c.en}</div><p class="ans-desc">${descOf(c)}</p>
     <div class="parts">${c.parts.map(p=>`<div class="part"><b lang="ko">${p[0]}</b>${r?`<span>${p[1]}</span>`:''}<i>${p[2]}</i></div>`).join('')}</div>
     <div class="phrase"><span class="ph-ko" lang="ko">💬 ${c.phrase[0]}</span><span class="ph-en">${c.phrase[1]}</span></div>${photoCredit(c)}`;
@@ -1178,6 +1339,7 @@ function viewHome(){
       <div class="hero-in"><span class="eyebrow">${t('home.today')}</span><strong>${t('home.meta',{size, min:Math.max(1,Math.round(size*9/60))})}</strong><span class="hero-btn">${ico('play',14)} ${t('home.start')}</span></div>
     </button>
     ${due?`<button class="banner" data-act="start" data-arg="review"><span class="b-ic">${ico('undo',20)}</span><span class="b-tx"><b>${t('home.review',{n:due})}</b><small>${t('home.reviewSub')}</small></span>${ico('chev',20)}</button>`:''}
+    <button class="banner ai" data-act="tab" data-arg="scan"><span class="b-ic">${ico('camera',20)}</span><span class="b-tx"><b>${t('home.scanT')}</b><small>${t('home.scanS')}</small></span>${ico('chev',20)}</button>
     <h2 class="h2">${t('home.cats')}</h2>
     <div class="cats">${CATS.map(cat=>{
       const cs=CARDS.filter(c=>c.cat===cat.id), k=cs.filter(c=>isKnown(c.id)).length;
@@ -1289,6 +1451,272 @@ function openDetail(id){
     </div></div></div>`;
   const sc=$('.scrim',layer); sc.addEventListener('click',e=>{ if(e.target===sc) closeLayer(); });
 }
+
+/* =========================================================
+   7-1. AI sign tutor (FR-40 ~ FR-49)
+   Prototype: the "AI" answer is built from the card data plus a rule-based pronunciation engine.
+   The real app sends the photo to a vision AI model and gets the same fields back as JSON (PRD §4.8).
+   ========================================================= */
+const escH = s => String(s ?? '').replace(/[<>&"']/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;',"'":'&#39;'}[ch]));
+const HB = 0xAC00, L_ = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', T_ = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+const isSyl = ch => { const n = ch.charCodeAt(0); return n >= HB && n < HB + 11172; };
+const dec = ch => { const n = ch.charCodeAt(0) - HB; return {l:L_[Math.floor(n/588)], v:Math.floor(n/28)%21, t:T_[n%28]}; };
+const com = s => String.fromCharCode(HB + (L_.indexOf(s.l)*21 + s.v)*28 + Math.max(0, T_.indexOf(s.t)));
+/* 을/를-style particle that matches the last syllable (digits read in Sino-Korean) */
+function josa(w, withFinal, noFinal){
+  const ch = [...String(w).replace(/[^가-힣0-9]/g,'')].pop() || '';
+  const fin = /[0-9]/.test(ch) ? '0136789'.includes(ch) : isSyl(ch) && dec(ch).t !== ' ';
+  return fin ? withFinal : noFinal;
+}
+const T_REP = {'ㄲ':'ㄱ','ㅋ':'ㄱ','ㄳ':'ㄱ','ㄺ':'ㄱ','ㅅ':'ㄷ','ㅆ':'ㄷ','ㅈ':'ㄷ','ㅊ':'ㄷ','ㅌ':'ㄷ','ㅎ':'ㄷ','ㅍ':'ㅂ','ㅄ':'ㅂ','ㄿ':'ㅂ','ㄵ':'ㄴ','ㄶ':'ㄴ','ㄼ':'ㄹ','ㄽ':'ㄹ','ㄾ':'ㄹ','ㅀ':'ㄹ','ㄻ':'ㅁ'};
+const SPLIT = {'ㄳ':['ㄱ','ㅆ'],'ㄵ':['ㄴ','ㅈ'],'ㄶ':['ㄴ',''],'ㄺ':['ㄹ','ㄱ'],'ㄻ':['ㄹ','ㅁ'],'ㄼ':['ㄹ','ㅂ'],'ㄽ':['ㄹ','ㅆ'],'ㄾ':['ㄹ','ㅌ'],'ㄿ':['ㄹ','ㅍ'],'ㅀ':['ㄹ',''],'ㅄ':['ㅂ','ㅆ']};
+const TENSE = {'ㄱ':'ㄲ','ㄷ':'ㄸ','ㅂ':'ㅃ','ㅅ':'ㅆ','ㅈ':'ㅉ'}, ASP = {'ㄱ':'ㅋ','ㄷ':'ㅌ','ㅂ':'ㅍ','ㅈ':'ㅊ'}, NASAL = {'ㄱ':'ㅇ','ㄷ':'ㄴ','ㅂ':'ㅁ'};
+const DIGIT_KO = '영일이삼사오육칠팔구';
+/* Standard pronunciation rules between syllables, inside each space-separated chunk.
+   Returns {pron:'약꾹', rules:[{id, from:'약국', to:'약꾹'}]} */
+function pronounce(word){
+  const rules = [];
+  const pron = word.replace(/[0-9]/g, d => DIGIT_KO[d]).split(' ').map(chunk => {
+    const orig = [...chunk], s = orig.map(ch => isSyl(ch) ? dec(ch) : {raw:ch}), hits = [];
+    for(let i = 0; i < s.length - 1; i++){
+      const a = s[i], b = s[i+1];
+      if(a.raw || b.raw || a.t === ' ') continue;
+      let id = null;
+      if(b.l === 'ㅇ'){
+        if(a.t === 'ㅇ') continue;
+        if(a.t === 'ㅎ'){ a.t = ' '; id = 'h-drop'; }
+        else if(SPLIT[a.t]){ const [x, y] = SPLIT[a.t]; a.t = x; b.l = y || 'ㅇ'; id = 'liaison'; }
+        else if((a.t === 'ㄷ' || a.t === 'ㅌ') && b.v === 20){ b.l = a.t === 'ㄷ' ? 'ㅈ' : 'ㅊ'; a.t = ' '; id = 'palatal'; }
+        else { b.l = a.t; a.t = ' '; id = 'liaison'; }
+      } else if(a.t === 'ㅎ' && ASP[b.l]){ b.l = ASP[b.l]; a.t = ' '; id = 'aspirate'; }
+      else if(b.l === 'ㅎ' && ASP[T_REP[a.t] || a.t]){ b.l = ASP[T_REP[a.t] || a.t]; a.t = ' '; id = 'aspirate'; }
+      else {
+        const rep = T_REP[a.t] || a.t;
+        if(b.l === 'ㄹ' && (rep === 'ㄴ' || rep === 'ㄹ')){ a.t = 'ㄹ'; id = 'liquid'; }               // 관람 → 괄람
+        else if(rep === 'ㄹ' && b.l === 'ㄴ'){ b.l = 'ㄹ'; id = 'liquid'; }
+        else if(b.l === 'ㄹ'){ b.l = 'ㄴ'; a.t = NASAL[rep] || rep; id = 'nasal-r'; }               // 정류장 → 정뉴장
+        else if(NASAL[rep] && (b.l === 'ㄴ' || b.l === 'ㅁ')){ a.t = NASAL[rep]; id = 'nasal'; }       // 박물관 → 방물관
+        else if(NASAL[rep] && TENSE[b.l]){ a.t = rep; b.l = TENSE[b.l]; id = 'tense'; }               // 약국 → 약꾹
+        else if(rep !== a.t){ a.t = rep; id = 'final'; }                                              // 첫차 → 첟차
+      }
+      if(id) hits.push([id, i, i+1]);
+    }
+    s.forEach((x, i) => { if(!x.raw && i > 0 && x.v === 19 && x.l !== 'ㅇ'){ x.v = 20; hits.push(['ui', i, i]); } });   // 편의점 → 펴니점
+    const z = s.length - 1;
+    if(z >= 0 && !s[z].raw && T_REP[s[z].t]){ s[z].t = T_REP[s[z].t]; hits.push(['final', z, z]); }                      // 곳 → 곧
+    const out = s.map(x => x.raw || com(x));
+    hits.forEach(([id, i, j]) => {
+      const from = orig.slice(i, j+1).join(''), to = out.slice(i, j+1).join('');
+      if(from !== to && !rules.some(r => r.id === id && r.from === from)) rules.push({id, from, to});
+    });
+    return out.join('');
+  }).join(' ');
+  return {pron, rules};
+}
+/* Romanize the sound itself, so tense consonants show up (약꾹 → yak-kkuk) */
+const RL = ['g','kk','n','d','tt','r','m','b','pp','s','ss','','j','jj','ch','k','t','p','h'];
+const RV = ['a','ae','ya','yae','eo','e','yeo','ye','o','wa','wae','oe','yo','u','wo','we','wi','yu','eu','ui','i'];
+const RT = {' ':'','ㄱ':'k','ㄴ':'n','ㄷ':'t','ㄹ':'l','ㅁ':'m','ㅂ':'p','ㅇ':'ng'};
+const romanizeSound = pron => pron.split(' ').map(chunk => [...chunk].map((ch, i, arr) => {
+  if(!isSyl(ch)) return ch;
+  const d = dec(ch), prev = i > 0 && isSyl(arr[i-1]) ? dec(arr[i-1]) : null;
+  const l = d.l === 'ㄹ' && prev && prev.t === 'ㄹ' ? 'l' : RL[L_.indexOf(d.l)];
+  return l + RV[d.v] + (RT[T_REP[d.t] || d.t] ?? '');
+}).join('-')).join(' ');
+
+/* Word families: pieces with the same spelling and the same meaning. A few glosses are synonyms of each other */
+const GLOSS_SAME = {meal:'food', down:'below', machine:'device', platform:'counter'};
+const pieceKey = p => p[0] + '|' + (GLOSS_SAME[p[2]] || p[2]);
+const byKo = w => CARDS.find(c => c.ko === w) || CARDS.find(c => c.ko.replace(/ /g,'') === String(w).replace(/ /g,''));
+const familyOf = (p, c) => CARDS.filter(x => x !== c && x.parts.some(q => pieceKey(q) === pieceKey(p)));
+const lookalikesOf = (p, c) => CARDS.filter(x => x !== c && !x.parts.some(q => pieceKey(q) === pieceKey(p)) && x.parts.some(q => q[0] === p[0]))
+  .map(x => ({card:x, gloss:x.parts.find(q => q[0] === p[0])[2]}));
+const OPP = [['입구','출구'],['미세요','당기세요'],['남자','여자'],['첫차','막차'],['체크인','체크아웃'],['타는 곳','내리는 문'],
+  ['냉방','난방'],['무료','유료'],['금연','흡연'],['성인','어린이'],['영업 중','영업 종료'],['하차','승차'],['사용 중','비어 있음']];
+const OFF_DECK = {'난방':'Heating','유료':'Paid','흡연':'Smoking','어린이':'Child','영업 종료':'Closed','승차':'Boarding','비어 있음':'Vacant'};
+/* Common sign words outside the 120 cards that share a piece (shown as "not in cards yet") */
+const OFF_FAMILY = {
+  '국|office':[['우체국','Post office'],['방송국','Broadcasting station']],
+  '실|room':[['대기실','Waiting room'],['수유실','Nursing room']],
+  '점|store':[['음식점','Restaurant'],['서점','Bookstore']],
+  '장|place':[['공사장','Construction site'],['승강장','Platform']],
+  '소|office':[['주유소','Gas station'],['파출소','Police box']],
+  '과|department':[['안과','Eye clinic'],['피부과','Dermatology']],
+  '관|building':[['도서관','Library'],['대사관','Embassy']],
+  '원|institution':[['학원','Academy'],['미용원','Beauty salon']],
+  '구|opening':[['개찰구','Ticket gate']],
+  '약|medicine':[['한약','Herbal medicine']],
+  '역|station':[['서울역','Seoul Station']],
+  '품|goods':[['식품','Food products']],
+  '료|fee':[['수수료','Service fee']],
+  '제|medicine':[['소독제','Disinfectant']],
+};
+const OFF_WORDS = {};   // ko -> {en, piece:[p, '', gloss] | null}
+Object.entries(OFF_FAMILY).forEach(([k, list]) => { const [p, g] = k.split('|'); list.forEach(([ko, en]) => OFF_WORDS[ko] = {en, piece:[p, '', g]}); });
+Object.entries(OFF_DECK).forEach(([ko, en]) => { if(!OFF_WORDS[ko]) OFF_WORDS[ko] = {en, piece:null}; });
+const oppositeOf = w => { const p = OPP.find(x => x.includes(w)); return p ? (p[0] === w ? p[1] : p[0]) : null; };
+const markPiece = (w, p) => escH(w).replace(escH(p), `<mark>${escH(p)}</mark>`);
+
+let TU = null;   // tutor state: {from, cur:{cardId, word, img, photo}, stack:[…], img, tok}
+function openTutor(o){
+  if(o.push && TU){ TU.stack.push(TU.cur); }
+  else { if(TU && TU.img) URL.revokeObjectURL(TU.img); TU = {from:o.from, stack:[], img:o.img || null, tok:0}; }
+  const card = o.cardId ? byId[o.cardId] : o.word ? byKo(o.word) : null;
+  TU.cur = {cardId:card ? card.id : null, word:card ? card.ko : (o.word || null), img:o.img || null, photo:!!(o.photo || o.img)};
+  const reading = TU.cur.photo && !o.instant;
+  tutorRender(reading);
+  if(!reading) return;
+  const tok = ++TU.tok;
+  setTimeout(() => { if(TU && TU.tok === tok && $('.tutor', layer)) tutorReveal(); }, RM.matches ? 350 : 1600);
+}
+function tutorPhoto(cur){
+  const c = cur.cardId ? byId[cur.cardId] : null;
+  if(cur.img) return `<img class="ph-bg" src="${cur.img}" alt="" aria-hidden="true"><img class="ph-main" src="${cur.img}" alt="">`;
+  if(c) return scene(c, 'wide');
+  return `<div class="tu-ph-word" lang="ko">${escH(cur.word)}</div>`;
+}
+function tutorRender(reading){
+  const cur = TU.cur, back = TU.stack.length;
+  $('#statusbar').classList.add('light');   // the photo sits under the status bar
+  layer.innerHTML = `<div class="tutor" role="dialog" aria-modal="true" aria-label="${t('tu.aria')}">
+    <div class="tu-scroll"><div class="tu-photo ${reading ? 'tall reading' : ''}">${tutorPhoto(cur)}<div class="tu-scan"></div>
+      ${reading ? `<div class="tu-chip" role="status">${ico('sparkle',16)} ${t('tu.reading')} <span class="dots3"><i></i><i></i><i></i></span></div>` : ''}</div>
+      <div class="tu-body">${reading ? '' : tutorBody(cur)}</div></div>
+    <button class="icon-btn tu-close" data-act="tu-back" aria-label="${back ? t('tu.back') : t('common.close')}">${ico(back ? 'back' : 'x', 24)}</button>
+    ${reading ? '' : tutorFoot(cur)}</div>`;
+  if(!reading) logScan(cur);
+}
+function tutorReveal(){   // the "AI" finished reading: shrink the photo, show the word box and the explanation
+  const ph = $('.tu-photo', layer); if(!ph) return;
+  ph.classList.remove('reading'); const chip = $('.tu-chip', layer); if(chip) chip.remove();
+  if(!TU.cur.word){ tutorAsk(); return; }
+  ph.classList.remove('tall');
+  $('.tu-body', layer).innerHTML = tutorBody(TU.cur);
+  $('.tutor', layer).insertAdjacentHTML('beforeend', tutorFoot(TU.cur));
+  logScan(TU.cur);
+}
+function tutorAsk(){   // own photo: the prototype can't read it, so the user types the word
+  $('.tutor', layer).insertAdjacentHTML('beforeend', `<div class="tu-ask"><b>${t('tu.askT')}</b><p>${t('tu.askD')}</p>
+    <form id="tuForm"><input id="tuIn" lang="ko" autocomplete="off" enterkeyhint="go" placeholder="${t('tu.askPh')}" aria-label="${t('tu.askT')}"><button class="btn ai" type="submit">${t('tu.ask')}</button></form>
+    <div class="sugg" id="tuSugg">${suggestHTML('')}</div></div>`);
+  const inp = $('#tuIn');
+  inp.addEventListener('input', () => { $('#tuSugg').innerHTML = suggestHTML(inp.value); });
+  $('#tuForm').addEventListener('submit', e => { e.preventDefault(); tutorAnswer(inp.value); });
+  setTimeout(() => inp.focus(), 50);
+}
+function suggestHTML(q){
+  q = q.replace(/\s/g, '');
+  const list = q ? CARDS.filter(c => c.ko.replace(/ /g,'').includes(q)) : CATS.map(cat => CARDS.find(c => c.cat === cat.id));
+  return list.slice(0, 10).map(c => `<button type="button" data-act="tu-pick" data-arg="${escH(c.ko)}" lang="ko">${escH(c.ko)}</button>`).join('');
+}
+function tutorAnswer(w){
+  w = String(w || '').trim().replace(/\s+/g, ' ');
+  if(!/[가-힣]/.test(w)){ toast(t('tu.needKo')); return; }
+  if(w.length > 20) w = w.slice(0, 20);
+  const card = byKo(w);
+  Object.assign(TU.cur, {cardId:card ? card.id : null, word:card ? card.ko : w});
+  const ask = $('.tu-ask', layer); if(ask) ask.remove();
+  tutorReveal();
+}
+function tutorBack(){
+  if(TU && TU.stack.length){ TU.cur = TU.stack.pop(); tutorRender(false); $('.tu-scroll', layer).scrollTop = 0; return; }
+  closeLayer();
+  if(route === 'study'){ if(S) updateHud(); } else render();   // saved badge, recent words
+}
+function logScan(cur){
+  if(!cur.word) return;
+  store.scans = [{w:cur.word, id:cur.cardId}, ...(store.scans || []).filter(x => x.w !== cur.word)].slice(0, 12);
+  save();
+}
+function tutorSave(id){
+  const i = store.bookmarks.indexOf(id);
+  if(i >= 0){ store.bookmarks.splice(i, 1); toast(t('toast.removed')); } else { store.bookmarks.unshift(id); toast(t('toast.saved')); }
+  save();
+  const f = $('.tu-foot', layer); if(f) f.outerHTML = tutorFoot(TU.cur);
+}
+function tutorStudyIds(cur){
+  const c = cur.cardId ? byId[cur.cardId] : null;
+  const ow = c ? null : OFF_WORDS[cur.word];
+  const ids = c ? [c.id, ...c.parts.flatMap(p => familyOf(p, c)).map(x => x.id)]
+        : ow ? (ow.piece ? familyOf(ow.piece, null).map(x => x.id) : [])
+        : [];   // same letters alone don't make a word family
+  return [...new Set(ids)].slice(0, 12);
+}
+function tutorFoot(cur){
+  const c = cur.cardId ? byId[cur.cardId] : null, ids = tutorStudyIds(cur);
+  const bm = c && store.bookmarks.includes(c.id);
+  const save = c ? `<button class="btn ${bm ? 'secondary' : 'primary'}" data-act="tu-save" data-arg="${c.id}" aria-pressed="${!!bm}">${ico('bookmark',18,bm)} ${bm ? t('tu.saved') : t('tu.save')}</button>` : '';
+  const study = ids.length >= 2 && TU.from !== 'study' ? `<button class="btn ai" data-act="tu-study" data-arg="${ids.join(',')}">${ico('play',14)} ${t('tu.study',{n:ids.length})}</button>` : '';
+  return save || study ? `<div class="tu-foot">${save}${study}</div>` : '';
+}
+function tutorBody(cur){
+  const c = cur.cardId ? byId[cur.cardId] : null, w = cur.word, r = store.settings.showRoman;
+  const {pron, rules} = pronounce(w), heard = w.replace(/[0-9]/g, d => DIGIT_KO[d]);
+  let n = 0; const sec = (icon, title, body) => `<section class="tu-card tu-in" style="animation-delay:${(++n)*90}ms"><h3>${icon} ${title}</h3>${body}</section>`;
+  const tts = (txt, size=22) => `<button class="tts" data-act="tts" data-arg="${escH(txt)}" aria-label="${t('tts.aria',{ko:escH(txt)})}">${ico('volume',size)}</button>`;
+  const say = pron !== heard ? t('tu.sayLike',{p:pron}) : t('tu.asWritten');
+  const ow = c ? null : OFF_WORDS[w];
+  const bubble = c ? (cur.photo ? t('tu.found',{ko:c.ko, en:c.en}) : t('tu.about',{ko:c.ko, en:c.en})) + say
+    : ow ? t('tu.about',{ko:escH(w), en:ow.en}) + say + ' ' + t('tu.offNote') : t('tu.unknown',{ko:escH(w)});
+  let h = `<div class="tu-bubble tu-in"><span class="tu-av" aria-hidden="true">AI</span><p>${bubble}</p></div>`;
+  // 1. the word
+  const kind = c ? (KIND[c.kind||'sign'] || KIND.sign) : null;
+  h += `<section class="tu-card tu-in" style="animation-delay:${(++n)*90}ms">${c ? `<div class="ans-kind">${lang()==='ko' ? kind[0] : kind[1].toUpperCase()}</div>` : ''}
+    <div class="ans-head"><div><div class="ans-ko" lang="ko">${escH(w)}</div>${c && r ? `<div class="ans-rom">${c.rom}</div>` : ''}</div>${tts(w, 24)}</div>
+    <div class="ans-en">${c ? c.en : ow ? ow.en : t('tu.unknownEn')}</div>${c ? `<p class="ans-desc">${descOf(c)}</p>` : ''}</section>`;
+  // 2. real pronunciation and the rules behind it
+  h += sec('🔊', t('tu.pron'), `<div class="pron"><b lang="ko">[${escH(pron)}]</b><span>${escH(romanizeSound(pron))}</span></div>`
+    + (rules.length ? rules.map(x => `<div class="rule"><div class="rule-h"><span>${t('rule.'+x.id)}</span><span lang="ko">${escH(x.from)} → [${escH(x.to)}]</span></div><p>${t('ruleD.'+x.id)}</p></div>`).join('')
+                    : `<p class="same">${t('tu.same')}</p>`));
+  // 3. pieces
+  const pieces = c ? c.parts : ow && ow.piece ? [ow.piece] : [];
+  if(pieces.length) h += sec('🧩', c ? t('tu.parts') : t('tu.guess'), `<div class="parts">${pieces.map(p => `<div class="part"><b lang="ko">${escH(p[0])}</b>${r && p[1] ? `<span>${p[1]}</span>` : ''}<i>${p[2]}</i></div>`).join('')}</div>`);
+  // 4. word family: other cards that share a piece with the same meaning
+  const off = p => (OFF_FAMILY[pieceKey(p)] || []).filter(([ko]) => ko !== w).map(([ko, en]) => ({ko, en, off:true}));
+  const fams = pieces.map(p => [p, [...familyOf(p, c).slice(0, 4), ...off(p)]]).filter(x => x[1].length);
+  if(fams.length) h += sec('👪', t('tu.family'), fams.map(([p, list]) => `<div class="fam"><div class="fam-h"><b lang="ko">${escH(p[0])}</b> = ${p[2]}</div>
+      <div class="fam-list">${list.slice(0, 6).map(x => x.off ? `<div class="wchip out"><b lang="ko">${markPiece(x.ko, p[0])}</b><small>${x.en} · ${t('tu.notInDeck')}</small></div>`
+        : `<button class="wchip" data-act="tu-word" data-arg="${x.id}"><b lang="ko">${markPiece(x.ko, p[0])}</b><small>${x.en}</small></button>`).join('')}</div>
+      <p class="fam-tip">${t('tu.famTip',{p:escH(p[0]), g:p[2]})}</p></div>`).join(''));
+  if(!c && !ow){
+    const rows = [...new Set([...w].filter(isSyl))].map(ch => [ch, CARDS.filter(x => x.ko.includes(ch))]).filter(x => x[1].length);
+    if(rows.length) h += sec('🔤', t('tu.sameChar'), rows.map(([ch, list]) => `<div class="fam"><div class="fam-h"><b lang="ko">${escH(ch)}</b></div>
+      <div class="fam-list">${list.slice(0, 6).map(x => `<button class="wchip" data-act="tu-word" data-arg="${x.id}"><b lang="ko">${markPiece(x.ko, ch)}</b><small>${x.en}</small></button>`).join('')}</div></div>`).join('')
+      + `<p class="fam-tip">${t('tu.sameCharTip')}</p>`);
+  }
+  // 5. same spelling, different meaning
+  const cfs = c ? c.parts.flatMap(p => lookalikesOf(p, c).map(x => ({...x, p}))) : [];
+  if(cfs.length) h += sec('⚠️', t('tu.confuse'), cfs.map(x => `<div class="cf"><button class="wchip" data-act="tu-word" data-arg="${x.card.id}"><b lang="ko">${markPiece(x.card.ko, x.p[0])}</b><small>${x.card.en}</small></button>
+      <p>${t('tu.cfNote',{p:escH(x.p[0]), a:x.p[2], b:x.gloss})}</p></div>`).join(''));
+  // 6. opposite
+  const op = c && oppositeOf(c.ko);
+  if(op){ const oc = byKo(op);
+    h += sec('↔️', t('tu.opp'), `<div class="fam-list">${oc ? `<button class="wchip" data-act="tu-word" data-arg="${oc.id}"><b lang="ko">${oc.ko}</b><small>${oc.en}</small></button>`
+      : `<div class="wchip out"><b lang="ko">${op}</b><small>${OFF_DECK[op] || ''} · ${t('tu.notInDeck')}</small></div>`}</div>`); }
+  // 7. a sentence to use it in
+  if(c) h += sec('💬', t('tu.use'), `<div class="phrase"><span><span class="ph-ko" lang="ko">${c.phrase[0]}</span><span class="ph-en">${c.phrase[1]}</span></span>${tts(c.phrase[0], 20)}</div>`);
+  return h + `<p class="tu-note">${t('tu.note')}</p>${c ? photoCredit(c).replace('ans-credit', 'ans-credit tu-note') : ''}`;
+}
+
+/* ---------- S7 Scan (AI tutor entry) ---------- */
+function viewScan(){
+  const recent = store.scans || [];
+  return `<div class="page"><header class="topbar"><h1 class="h1">${t('scan.title')}</h1></header>
+    <p class="sub">${t('scan.sub')}</p>
+    <label class="viewfinder"><i></i><i></i><i></i><i></i><span class="vf-ic">${ico('camera',30)}</span><b>${t('scan.shoot')}</b><small>${t('scan.album')}</small>
+      <input type="file" accept="image/*" capture="environment" id="scanFile"></label>
+    <h2 class="h2">${t('scan.samples')}</h2><p class="sub" style="margin:-6px 0 12px">${t('scan.samplesSub')}</p>
+    <div class="thumbs">${Object.keys(PHOTO_CREDITS).map(id => `<button class="thumb" data-act="sample" data-arg="${id}" aria-label="${escH(catName(catOf(byId[id])))}"><div class="tb">${scene(byId[id],'thumb')}</div></button>`).join('')}</div>
+    <h2 class="h2">${t('scan.recent')}</h2>
+    ${recent.length ? `<div class="recent">${recent.map(x => `<button data-act="recent" data-arg="${escH(x.w)}" lang="ko">${escH(x.w)}</button>`).join('')}</div>` : `<p class="sub">${t('scan.recentNone')}</p>`}
+  </div>${tabbar('scan')}`;
+}
+$('#screen').addEventListener('change', e => {
+  if(e.target.id !== 'scanFile' || !e.target.files || !e.target.files[0]) return;
+  const url = URL.createObjectURL(e.target.files[0]);
+  e.target.value = '';
+  openTutor({img:url, from:'scan'});
+});
 
 /* =========================================================
    8. S2 Study screen (FR-01 ~ FR-11)
@@ -1539,13 +1967,21 @@ $('#screen').addEventListener('click', async e=>{
       const ok = await confirmDialog({title:t('dlg.resetT'), body:t('dlg.resetB'), ok:t('dlg.reset'), danger:true});
       if(ok){ const keep={onboardingDone:true, hintSeen:store.hintSeen, settings:store.settings}; store={...DEFAULTS(), ...keep}; save(); render(); toast(t('toast.reset')); }
       break; }
+    case 'tutor': openTutor({cardId:arg, from:route}); break;
+    case 'sample': openTutor({cardId:arg, photo:true, from:'scan'}); break;
+    case 'recent': openTutor({word:arg, from:'scan', instant:true}); break;
+    case 'tu-word': openTutor({cardId:arg, from:TU?TU.from:route, instant:true, push:true}); break;
+    case 'tu-back': tutorBack(); break;
+    case 'tu-pick': tutorAnswer(arg); break;
+    case 'tu-save': tutorSave(arg); break;
+    case 'tu-study': startSession('list', arg.split(',')); break;
     case 'ob-next': obStep++; render(); break;
     case 'ob-done': store.onboardingDone=true; save(); obStep=0; go('home'); break;
   }
 });
 
 document.addEventListener('keydown', e=>{
-  if(layer.innerHTML){ if(e.key==='Escape') closeLayer(); return; }
+  if(layer.innerHTML){ if(e.key==='Escape'){ if(TU) tutorBack(); else closeLayer(); } return; }
   if(route!=='study' || !S) return;
   const k = e.key;
   if(k==='ArrowRight'){ e.preventDefault(); commit('know'); }
