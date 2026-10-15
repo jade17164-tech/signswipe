@@ -105,9 +105,9 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 .photo img,.tb img,.hero-bg img,.bs-photo img,.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 img.ph-bg{object-fit:cover!important;filter:blur(18px) brightness(.65);transform:scale(1.15)}
 img.ph-main{object-fit:contain!important}
-/* Key word highlight: yellow marker box + everything outside it dimmed (spotlight) */
+/* Key word highlight: yellow marker box. The rest of the photo stays fully visible so other Korean text can be read too */
 .word-box{position:absolute;border:4px solid #FFE14D;border-radius:10px;background:rgba(255,225,77,.18);
-  box-shadow:0 0 0 9999px rgba(0,0,0,.5),0 0 26px 6px rgba(255,225,77,.65);pointer-events:none;animation:wordpop .6s ease-out}
+  box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 26px 6px rgba(255,225,77,.65);pointer-events:none;animation:wordpop .6s ease-out}
 @keyframes wordpop{0%{opacity:0}100%{opacity:1}}
 .under .word-box{animation:none}
 .ans-credit{display:block;margin-top:10px;font-size:11px;line-height:15px;color:var(--ink3);text-decoration:none;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -620,6 +620,20 @@ const PHOTO_CREDITS = {
     page:'https://commons.wikimedia.org/wiki/File:%EA%B3%B5%EC%9B%90.jpg', author:'Hippietrail', license:'CC BY-SA 4.0', box:[8,14,91,73]},
   'stay-002':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3d/%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg/960px-%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg',
     page:'https://commons.wikimedia.org/wiki/File:%EA%B2%8C%EC%8A%A4%ED%8A%B8%ED%95%98%EC%9A%B0%EC%8A%A4.jpg', author:'Hippietrail', license:'CC0', box:[11,6,76,88]},
+  'shopping-003':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/2020-03-31_12.45.03_%ED%9A%A1%EC%84%B1%EA%B5%B0_%ED%9A%A1%EC%84%B1%EC%9D%8D_%EC%95%84%EC%9D%B4%EC%8A%A4%ED%81%AC%EB%A6%BC_%ED%95%A0%EC%9D%B8%EC%A0%90.jpg/960px-2020-03-31_12.45.03_%ED%9A%A1%EC%84%B1%EA%B5%B0_%ED%9A%A1%EC%84%B1%EC%9D%8D_%EC%95%84%EC%9D%B4%EC%8A%A4%ED%81%AC%EB%A6%BC_%ED%95%A0%EC%9D%B8%EC%A0%90.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:2020-03-31_12.45.03_%ED%9A%A1%EC%84%B1%EA%B5%B0_%ED%9A%A1%EC%84%B1%EC%9D%8D_%EC%95%84%EC%9D%B4%EC%8A%A4%ED%81%AC%EB%A6%BC_%ED%95%A0%EC%9D%B8%EC%A0%90.jpg', author:'Choi Kwang-mo', license:'CC0', box:[56.5,10.5,13,8.5]},
+  'sightseeing-008':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%EC%86%8C%EB%9E%98%ED%95%B4%EB%84%98%EC%9D%B4%EC%A0%84%EB%A7%9D%EB%8C%80.jpg/960px-%EC%86%8C%EB%9E%98%ED%95%B4%EB%84%98%EC%9D%B4%EC%A0%84%EB%A7%9D%EB%8C%80.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EC%86%8C%EB%9E%98%ED%95%B4%EB%84%98%EC%9D%B4%EC%A0%84%EB%A7%9D%EB%8C%80.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[52,51.5,36,18]},
+  'facilities-015':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/2020-04-08_12.37.07_%ED%9A%A1%EC%84%B1%EA%B5%B0_%EC%9B%90%ED%9D%A52%EC%B0%A8%EC%95%84%ED%8C%8C%ED%8A%B8_%EC%98%A5%EC%83%81%EB%AC%B4%EB%8B%A8%EC%B6%9C%EC%9E%85%EA%B8%88%EC%A7%80_%EC%95%88%EB%82%B4%EB%AC%B8.jpg/960px-2020-04-08_12.37.07_%ED%9A%A1%EC%84%B1%EA%B5%B0_%EC%9B%90%ED%9D%A52%EC%B0%A8%EC%95%84%ED%8C%8C%ED%8A%B8_%EC%98%A5%EC%83%81%EB%AC%B4%EB%8B%A8%EC%B6%9C%EC%9E%85%EA%B8%88%EC%A7%80_%EC%95%88%EB%82%B4%EB%AC%B8.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:2020-04-08_12.37.07_%ED%9A%A1%EC%84%B1%EA%B5%B0_%EC%9B%90%ED%9D%A52%EC%B0%A8%EC%95%84%ED%8C%8C%ED%8A%B8_%EC%98%A5%EC%83%81%EB%AC%B4%EB%8B%A8%EC%B6%9C%EC%9E%85%EA%B8%88%EC%A7%80_%EC%95%88%EB%82%B4%EB%AC%B8.jpg', author:'Choi Kwang-mo', license:'Public domain', box:[49,24.5,15,7]},
+  'facilities-006':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/20240518_%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%97%AD_%EC%97%98%EB%A6%AC%EB%B2%A0%EC%9D%B4%ED%84%B0.jpg/960px-20240518_%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%97%AD_%EC%97%98%EB%A6%AC%EB%B2%A0%EC%9D%B4%ED%84%B0.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:20240518_%EA%B9%80%ED%8F%AC%EA%B3%B5%ED%95%AD%EC%97%AD_%EC%97%98%EB%A6%AC%EB%B2%A0%EC%9D%B4%ED%84%B0.jpg', author:'Striker9498', license:'CC0', box:[46.3,28,11.4,4.8]},
+  'facilities-011':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EB%B2%84%EC%8A%A4_%EA%B3%B5%EA%B3%B5%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4_%EC%95%88%EB%82%B4%EB%AC%B8.jpg/960px-%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EB%B2%84%EC%8A%A4_%EA%B3%B5%EA%B3%B5%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4_%EC%95%88%EB%82%B4%EB%AC%B8.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EC%84%9C%EC%9A%B8%ED%8A%B9%EB%B3%84%EC%8B%9C_%EB%B2%84%EC%8A%A4_%EA%B3%B5%EA%B3%B5%EC%99%80%EC%9D%B4%ED%8C%8C%EC%9D%B4_%EC%95%88%EB%82%B4%EB%AC%B8.jpg', author:'Kth696586', license:'CC BY-SA 3.0', box:[53,21.6,16,6.2,-2]},
+  'shopping-002':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/%EB%82%A8%EC%B4%8C%EB%86%8D%EC%88%98%EC%82%B0%EB%AC%BC%EB%8F%84%EB%A7%A4%EC%8B%9C%EC%9E%A5_%EC%9E%85%EA%B5%AC%EA%B0%84%ED%8C%90_2024.jpg/960px-%EB%82%A8%EC%B4%8C%EB%86%8D%EC%88%98%EC%82%B0%EB%AC%BC%EB%8F%84%EB%A7%A4%EC%8B%9C%EC%9E%A5_%EC%9E%85%EA%B5%AC%EA%B0%84%ED%8C%90_2024.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EB%82%A8%EC%B4%8C%EB%86%8D%EC%88%98%EC%82%B0%EB%AC%BC%EB%8F%84%EB%A7%A4%EC%8B%9C%EC%9E%A5_%EC%9E%85%EA%B5%AC%EA%B0%84%ED%8C%90_2024.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[64,42.5,9.6,8.8,6]},
+  'transport-007':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%EC%9D%B8%EC%B2%9C%EC%A7%80%ED%95%98%EC%B2%A0_%EA%B0%88%EC%82%B0%EC%97%AD_%EA%B2%80%EB%8B%A8%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%B0%A9%ED%96%A5_%ED%83%80%EB%8A%94%EA%B3%B3_%EC%95%88%EB%82%B4%ED%8C%90.jpg/960px-%EC%9D%B8%EC%B2%9C%EC%A7%80%ED%95%98%EC%B2%A0_%EA%B0%88%EC%82%B0%EC%97%AD_%EA%B2%80%EB%8B%A8%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%B0%A9%ED%96%A5_%ED%83%80%EB%8A%94%EA%B3%B3_%EC%95%88%EB%82%B4%ED%8C%90.jpg',
+    page:'https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EC%A7%80%ED%95%98%EC%B2%A0_%EA%B0%88%EC%82%B0%EC%97%AD_%EA%B2%80%EB%8B%A8%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%B0%A9%ED%96%A5_%ED%83%80%EB%8A%94%EA%B3%B3_%EC%95%88%EB%82%B4%ED%8C%90.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[27.3,37.6,13.6,4.2]},
 };
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const catOf = c => CATS.find(x => x.id === c.cat);

@@ -14,13 +14,13 @@
 | 카테고리 | 이미지 있음 / 전체 |
 |---|---|
 | 🍜 음식·카페 | 0 / 18 |
-| 🚇 교통 | 0 / 17 |
-| 🛍️ 쇼핑 | 0 / 17 |
-| 🏥 의료·응급 | 0 / 17 |
-| 🚻 편의시설 | 0 / 17 |
-| 🏯 관광 | 0 / 17 |
-| 🏨 숙소 | 0 / 17 |
-| **합계** | **0 / 120** |
+| 🚇 교통 | 4 / 17 |
+| 🛍️ 쇼핑 | 3 / 17 |
+| 🏥 의료·응급 | 1 / 17 |
+| 🚻 편의시설 | 3 / 17 |
+| 🏯 관광 | 2 / 17 |
+| 🏨 숙소 | 2 / 17 |
+| **합계** | **15 / 120** |
 
 ## 🍜 음식·카페 (Food & Cafe)
 
@@ -159,8 +159,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a subway station entrance sign with a line-number circle. The Korean text "지하철" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ transport-002 · 출구 — Exit
-- 종류: 간판 · 저장할 파일명: transport-002.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ transport-002 · 출구 — Exit
+- 종류: 간판 · 저장할 파일명: transport-002.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a yellow subway exit sign with a number. The Korean text "출구" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -180,22 +180,22 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a yellow taxi stand sign at a station. The Korean text "택시 타는 곳" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ transport-005 · 역 — Station
-- 종류: 간판 · 저장할 파일명: transport-005.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ transport-005 · 역 — Station
+- 종류: 간판 · 저장할 파일명: transport-005.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a subway station entrance sign on a Seoul sidewalk. The Korean text "역" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ transport-006 · 갈아타는 곳 — Transfer (change lines)
-- 종류: 간판 · 저장할 파일명: transport-006.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ transport-006 · 갈아타는 곳 — Transfer (change lines)
+- 종류: 간판 · 저장할 파일명: transport-006.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a ceiling-hung transfer sign in a Seoul subway corridor. The Korean text "갈아타는 곳" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ transport-007 · 타는 곳 — Boarding area / Platform
-- 종류: 간판 · 저장할 파일명: transport-007.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ transport-007 · 타는 곳 — Boarding area / Platform
+- 종류: 간판 · 저장할 파일명: transport-007.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a subway platform sign with line colors in Seoul. The Korean text "타는 곳" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -273,22 +273,22 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 
 ## 🛍️ 쇼핑 (Shopping)
 
-### ⬜ shopping-001 · 편의점 — Convenience store
-- 종류: 간판 · 저장할 파일명: shopping-001.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ shopping-001 · 편의점 — Convenience store
+- 종류: 간판 · 저장할 파일명: shopping-001.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a convenience store storefront sign at night. The Korean text "편의점" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ shopping-002 · 시장 — Market
-- 종류: 간판 · 저장할 파일명: shopping-002.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ shopping-002 · 시장 — Market
+- 종류: 간판 · 저장할 파일명: shopping-002.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a traditional market entrance gate sign. The Korean text "시장" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ shopping-003 · 할인 — Discount / Sale
-- 종류: 간판 · 저장할 파일명: shopping-003.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ shopping-003 · 할인 — Discount / Sale
+- 종류: 간판 · 저장할 파일명: shopping-003.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a red discount poster in a clothing shop window. The Korean text "할인" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -394,8 +394,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 
 ## 🏥 의료·응급 (Health & Emergency)
 
-### ⬜ health-001 · 약국 — Pharmacy
-- 종류: 간판 · 저장할 파일명: health-001.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ health-001 · 약국 — Pharmacy
+- 종류: 간판 · 저장할 파일명: health-001.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a green-cross pharmacy lightbox sign projecting from a building. The Korean text "약국" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -550,8 +550,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a restroom door sign in a Seoul shopping mall. The Korean text "여자" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ facilities-006 · 엘리베이터 — Elevator
-- 종류: 간판 · 저장할 파일명: facilities-006.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ facilities-006 · 엘리베이터 — Elevator
+- 종류: 간판 · 저장할 파일명: facilities-006.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: an elevator sign next to the doors in a subway station. The Korean text "엘리베이터" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -585,8 +585,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a sticker on a glass café door. The Korean text "미세요" is written large, sharp and correctly spelled in Hangul on the notice, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ facilities-011 · 와이파이 — Wi-Fi
-- 종류: 안내문 · 저장할 파일명: facilities-011.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ facilities-011 · 와이파이 — Wi-Fi
+- 종류: 안내문 · 저장할 파일명: facilities-011.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a small Wi-Fi notice card on a café table. The Korean text "와이파이" is written large, sharp and correctly spelled in Hangul on the notice, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -613,8 +613,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a trash and recycling bin station in a Seoul subway. The Korean text "휴지통" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ facilities-015 · 출입금지 — No entry
-- 종류: 간판 · 저장할 파일명: facilities-015.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ facilities-015 · 출입금지 — No entry
+- 종류: 간판 · 저장할 파일명: facilities-015.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a barrier with a warning sign at a construction site. The Korean text "출입금지" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -685,8 +685,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a small stand sign inside a museum gallery. The Korean text "사진 촬영 금지" is written large, sharp and correctly spelled in Hangul on the notice, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ sightseeing-008 · 전망대 — Observatory
-- 종류: 간판 · 저장할 파일명: sightseeing-008.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ sightseeing-008 · 전망대 — Observatory
+- 종류: 간판 · 저장할 파일명: sightseeing-008.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a direction sign at an observation deck overlooking Seoul. The Korean text "전망대" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -713,8 +713,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a wooden trail signpost in a city park. The Korean text "산책로" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ sightseeing-012 · 공원 — Park
-- 종류: 간판 · 저장할 파일명: sightseeing-012.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ sightseeing-012 · 공원 — Park
+- 종류: 간판 · 저장할 파일명: sightseeing-012.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a park entrance sign by the Han River. The Korean text "공원" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -764,8 +764,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a vertical hotel sign on a building at night. The Korean text "호텔" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ stay-002 · 게스트하우스 — Guesthouse
-- 종류: 간판 · 저장할 파일명: stay-002.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ stay-002 · 게스트하우스 — Guesthouse
+- 종류: 간판 · 저장할 파일명: stay-002.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a small guesthouse sign by a door in a Seoul alley. The Korean text "게스트하우스" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
@@ -869,8 +869,8 @@ Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Kore
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a trash bin lid with a label in a guesthouse kitchen. The Korean text "일반쓰레기" is written large, sharp and correctly spelled in Hangul on the package label, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.
 ```
 
-### ⬜ stay-017 · 보관함 — Lockers (storage)
-- 종류: 간판 · 저장할 파일명: stay-017.jpg 또는 .png (design/photos 폴더) · 아직 없음
+### ✅ stay-017 · 보관함 — Lockers (storage)
+- 종류: 간판 · 저장할 파일명: stay-017.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
 
 ```text
 Photorealistic vertical smartphone photo, 9:16 aspect ratio, taken in South Korea. Scene: a row of coin lockers with a sign in a bus terminal. The Korean text "보관함" is written large, sharp and correctly spelled in Hangul on the sign, placed in the upper half of the frame. No English translation and no other readable text. Natural light, realistic textures, background slightly out of focus, no logos or brand names; any people are turned away or out of focus so no face is recognizable.

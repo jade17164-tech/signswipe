@@ -6,8 +6,8 @@ const root = path.join(__dirname, '..');
 const html = fs.readFileSync(path.join(root, 'design/SignSwipe_prototype.html'), 'utf8');
 const js = html.slice(html.indexOf('const CATS'), html.indexOf('const byId'));
 const m = { exports: {} };
-new Function('module', js + '\nmodule.exports={CATS,CARDS,PROMPT_CTX};')(m);
-const { CATS, CARDS, PROMPT_CTX } = m.exports;
+new Function('module', js + '\nmodule.exports={CATS,CARDS,PROMPT_CTX,PHOTO_CREDITS};')(m);
+const { CATS, CARDS, PROMPT_CTX, PHOTO_CREDITS } = m.exports;
 
 const OBJECT = { sign: 'sign', notice: 'notice', label: 'package label', menu: 'menu (make this item stand out)' };
 function prompt(c) {
@@ -17,7 +17,8 @@ function prompt(c) {
   return base + `Scene: ${ctx}. The Korean text "${c.ko}" is written large, sharp and correctly spelled in Hangul on the ${OBJECT[kind]}, placed in the upper half of the frame. No English translation and no other readable text.` + tail;
 }
 
-const has = c => ['.jpg', '.png', '.jpeg', '.webp'].some(ext => fs.existsSync(path.join(root, 'design/photos', c.id + ext)));
+const hasFile = c => ['.jpg', '.png', '.jpeg', '.webp'].some(ext => fs.existsSync(path.join(root, 'design/photos', c.id + ext)));
+const has = c => hasFile(c) || !!PHOTO_CREDITS[c.id];   // own photo file, or a Wikimedia Commons photo
 const kindKo = { sign: '간판', menu: '메뉴판', label: '상품 라벨', notice: '안내문' };
 let md = `# 카드 이미지 생성 프롬프트 (${CARDS.length}장)
 
@@ -40,7 +41,7 @@ ${CATS.map(cat => { const cs = CARDS.filter(c => c.cat === cat.id); return `| ${
 for (const cat of CATS) {
   md += `\n## ${cat.emoji} ${cat.ko} (${cat.name})\n`;
   for (const c of CARDS.filter(x => x.cat === cat.id)) {
-    md += `\n### ${has(c) ? '✅' : '⬜'} ${c.id} · ${c.ko} — ${c.en}\n- 종류: ${kindKo[c.kind || 'sign']} · 저장할 파일명: ${c.id}.jpg 또는 .png (design/photos 폴더) · ${has(c) ? '**이미지 있음**' : '아직 없음'}\n\n\`\`\`text\n${prompt(c)}\n\`\`\`\n`;
+    md += `\n### ${has(c) ? '✅' : '⬜'} ${c.id} · ${c.ko} — ${c.en}\n- 종류: ${kindKo[c.kind || 'sign']} · 저장할 파일명: ${c.id}.jpg 또는 .png (design/photos 폴더) · ${hasFile(c) ? '**이미지 있음**' : PHOTO_CREDITS[c.id] ? '**커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)' : '아직 없음'}\n\n\`\`\`text\n${prompt(c)}\n\`\`\`\n`;
   }
 }
 fs.writeFileSync(path.join(root, 'docs/image-prompts.md'), md);
