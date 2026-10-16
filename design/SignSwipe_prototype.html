@@ -103,7 +103,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 .card.under.promote{transform:scale(1);filter:none}
 .photo,.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* real / AI photo files (card.photo) fill the same boxes as the drawn illustrations */
-.photo img,.tb img,.hero-bg img,.bs-photo img,.mini img,.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.photo img,.tb img,.hero-bg img,.bs-photo img,.mini img,.rc img,.qz-sign img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 img.ph-bg{object-fit:cover!important;filter:blur(18px) brightness(.65);transform:scale(1.15)}
 img.ph-main{object-fit:contain!important}
 /* Key word highlight: yellow marker box. The rest of the photo stays fully visible so other Korean text can be read too */
@@ -453,36 +453,15 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
 .qz-kind{display:inline-flex;align-items:center;gap:6px;height:28px;padding:0 10px;border-radius:14px;background:var(--surface);font-size:13px;font-weight:800;color:var(--tone);box-shadow:var(--shadow)}
 .qz-q{font-size:22px;line-height:30px;font-weight:800;margin-top:10px;letter-spacing:-.01em}
 .qz-card{background:var(--surface);border-radius:20px;box-shadow:var(--shadow)}
-.qz-play{display:flex;align-items:center;gap:14px;width:100%;margin-top:16px;padding:14px 16px;text-align:left}
-.qz-play .pb{width:56px;height:56px;border-radius:28px;background:var(--brand);color:#fff;display:grid;place-items:center;flex:none;box-shadow:0 6px 14px rgba(31,157,85,.35)}
-.qz-play .pb.playing{animation:pulse 1s infinite}
-.qz-wave{display:flex;align-items:center;gap:4px;flex:1}.qz-wave i{width:4px;border-radius:2px;background:#A9D9BB}
-.qz-play small{font-size:13px;color:var(--ink2);font-weight:600}
 .qz-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
 .qz-opt{position:relative;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);border:3px solid transparent;overflow:hidden;transition:transform .15s,opacity .2s}
 .qz-opt:not(:disabled):active{transform:scale(.97)}
-.qz-opt.ph{height:148px;padding:0;background:#cfd8d2}
-.qz-opt.ph .tb{position:absolute;inset:0}
-.qz-opt.ph .tb svg{position:absolute;inset:0;width:100%;height:100%}
-.qz-opt.ph .word-box{border-width:2.5px;border-radius:6px}
 .qz-opt.ok{border-color:var(--brand);box-shadow:0 0 0 4px rgba(31,157,85,.2)}
 .qz-opt.no{border-color:var(--learn)}
 .qz-opt.dim{opacity:.45}
 .qz-badge{position:absolute;top:8px;right:8px;width:30px;height:30px;border-radius:15px;display:grid;place-items:center;color:#fff;z-index:2}
 .qz-badge.ok{background:var(--brand)}.qz-badge.no{background:var(--learn)}
-.qz-situ{display:flex;gap:12px;align-items:flex-start;margin-top:14px;padding:14px 16px}
-.qz-situ .emo{font-size:30px;line-height:36px}
-.qz-situ p{font-size:15px;line-height:22px;color:var(--ink2)}
-.qz-situ b{display:block;font-size:19px;line-height:26px;color:var(--ink);margin-top:2px}
 .qz-list{display:flex;flex-direction:column;gap:10px;margin-top:14px}
-.qz-opt.row3{display:flex;align-items:center;gap:12px;padding:8px;text-align:left;width:100%;min-height:88px}
-.qz-opt.row3 .tb{position:relative;width:96px;height:72px;border-radius:12px;overflow:hidden;flex:none;background:#cfd8d2}
-.qz-opt.row3 .tb svg{position:absolute;inset:0;width:100%;height:100%}
-.qz-opt.row3 b{flex:1;font-size:18px}
-.qz-opt.row3 .qz-badge{position:static}
-.qz-hint{display:flex;gap:12px;align-items:center;margin-top:14px;padding:16px}
-.qz-hint .big{width:64px;height:64px;border-radius:16px;background:var(--tone-bg);color:var(--tone);display:grid;place-items:center;font-size:40px;font-weight:800;flex:none}
-.qz-hint p{font-size:15px;line-height:22px;color:var(--ink2)}.qz-hint p b{color:var(--ink)}
 .qz-opt.word{height:88px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px}
 .qz-opt.word b{font-size:22px;line-height:28px}
 .qz-opt.word small{font-size:13px;color:var(--ink3);font-weight:600}
@@ -498,6 +477,19 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
 .qz-sheet .btn{height:50px}
 .qz-sheet.no .btn.primary{background:var(--learn)}
 .btn.ai-soft{background:var(--ai-bg);color:var(--ai)}
+.qz-sign{position:relative;height:200px;margin-top:14px;overflow:hidden;background:#1a1d21}
+.qz-sign .tb{position:absolute;inset:0}
+.qz-sign .tb>svg,.qz-sign .tb img{position:absolute;inset:0;width:100%;height:100%}
+.qz-sign>b{position:absolute;left:12px;bottom:10px;z-index:2;padding:4px 12px;border-radius:12px;background:rgba(255,255,255,.92);font-size:22px;line-height:30px}
+.qz-big{margin-top:14px;padding:22px 16px;text-align:center}
+.qz-big b{display:block;font-size:44px;line-height:52px;font-weight:800}
+.qz-big small{font-size:15px;color:var(--ink2);font-weight:600}
+.qz-opt.line{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:10px 14px;text-align:left}
+.qz-opt.line b{flex:1;font-size:17px;line-height:23px}
+.qz-opt.line b.pr{font-size:22px}
+.qz-opt.line .qz-badge{position:static}
+.qz-n{width:26px;height:26px;border-radius:13px;background:#EEF2EF;color:var(--ink2);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
+.qz-sheet .tts.sm{width:36px;height:36px;margin-left:auto}
 .ci.quiz{background:#F59E0B;color:#fff;border-radius:50%}
 .new-tag{font-size:11px;font-weight:800;color:#fff;background:#F06A00;border-radius:8px;padding:2px 6px;margin-left:6px;vertical-align:2px}
 .result{padding-bottom:calc(var(--sb) + 210px)}
@@ -1183,17 +1175,14 @@ const I18N = {
     'home.go':'Start learning','home.continue':'Keep going','home.done':'Goal done! One more round','home.todaySigns':'Signs you learned today','home.preview':'Signs you’ll learn',
     'home.cnt':v=>plural(v.n,'card'),'home.reviewTile':'Review','home.savedTile':'Saved',
     'home.quizT':'Sign quiz','home.quizS':v=>v.n?`Check the ${plural(v.n,'card')} you learned today`:'10 questions to check what you really know','res.quiz':'Check with a quiz',
-    'quiz.aria':'Sign quiz','quiz.leave':'Leave quiz','quiz.kListen':'Listening','quiz.kSitu':'Situation','quiz.kPiece':'Word pieces',
-    'quiz.qListen':'Listen and pick<br>the matching sign','quiz.replay':'Play again','quiz.qSitu':'Which sign should you go to?',
-    'quiz.hint':v=>`On signs, <b>‘${v.p}’</b><br>means <b>${v.g}</b>.`,'quiz.qPiece':v=>`Which sign uses ‘${v.p}’<br>to mean <mark class="hl">${v.g}</mark>?`,
+    'quiz.aria':'Sign quiz','quiz.leave':'Leave quiz','quiz.kMean':'Meaning','quiz.kPron':'Pronunciation','quiz.kEnKo':'English → Korean',
+    'quiz.qMean':'What does this sign mean?','quiz.qPron':'How does this word<br>actually sound?','quiz.qEnKo':v=>`How is <mark class="hl">${v.en}</mark><br>written on Korean signs?`,
+    'quiz.chosenIs':v=>`The one you picked, <b lang="ko">${v.ko}</b>, means ${v.en}.`,
     'quiz.ok':'Correct!','quiz.no':'Not quite','quiz.next':'Next','quiz.finish':'See results','quiz.ai':'AI tutor',
-    'quiz.sounds':v=>`Written ${v.w}, but it sounds like <b>[${v.p}]</b>.`,'quiz.answer':v=>`<b>${v.ko}</b> · ${v.en}`,
-    'quiz.pieceOk':v=>`In <b>${v.ko}</b>, ‘${v.p}’ means ${v.g}.`,'quiz.pieceNo':v=>`In <b>${v.ko}</b>, ‘${v.p}’ means ${v.g2}, not ${v.g}.`,
-    'quiz.leaveT':'Leave the quiz?','quiz.leaveB':'Words you missed are already in your review cards.','quiz.leaveOk':'Leave',
+        'quiz.leaveT':'Leave the quiz?','quiz.leaveB':'Words you missed are already in your review cards.','quiz.leaveOk':'Leave',
     'quiz.resT':v=>v.k===v.n?'Perfect score!':v.k>=v.n*.8?'Great job!':v.k>=v.n*.5?'Nice work!':'Keep practicing!',
     'quiz.score':v=>`You got ${v.k} of ${v.n} right`,'quiz.wrongList':'Words to review','quiz.studyWrong':v=>`Study ${plural(v.n,'missed word')}`,'quiz.again':'Another quiz',
-    'quiz.byType':'By question type','quiz.seenIn':'You see this letter in','quiz.qMean':v=>`What does ‘${v.p}’ mean<br>on these signs?`,
-    'quiz.meanWhy':v=>`‘${v.p}’ means <b>${v.g}</b> in ${v.w}.`,'quiz.hintWhich':'The same letter can mean different things in different words.','quiz.right':'Correct','quiz.missed':'Missed',
+    'quiz.byType':'By question type','quiz.right':'Correct','quiz.missed':'Missed',
     'res.perfect':'Perfect round!','res.great':'Great job!','res.nice':'Nice progress!','res.every':'Every card counts!',
     'res.sorted':v=>`You sorted ${plural(v.n,'card')} in ${v.time}`,'res.time':'⏱ Time','res.acc':'🎯 Accuracy','res.streak':'🔥 Day streak',
     'res.toPractice':'Cards to practice','res.practice':v=>`Practice ${plural(v.n,'missed card')}`,'res.again':'Start another round','res.home':'Back to Home',
@@ -1267,17 +1256,14 @@ const I18N = {
     'home.go':'학습 시작','home.continue':'이어서 학습하기','home.done':'목표 달성! 한 번 더','home.todaySigns':'오늘 배운 간판','home.preview':'이런 간판을 배워요',
     'home.cnt':v=>`${v.n}장`,'home.reviewTile':'복습','home.savedTile':'저장한 카드',
     'home.quizT':'간판 퀴즈','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'10문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
-    'quiz.aria':'간판 퀴즈','quiz.leave':'퀴즈 그만하기','quiz.kListen':'듣기','quiz.kSitu':'상황','quiz.kPiece':'글자 조각',
-    'quiz.qListen':'소리를 듣고<br>맞는 간판을 고르세요','quiz.replay':'다시 듣기','quiz.qSitu':'어느 간판으로 가야 할까요?',
-    'quiz.hint':v=>`간판의 <b>‘${v.p}’</b>${josa(v.p,'은','는')}<br><b>${v.g}</b>라는 뜻이에요.`,'quiz.qPiece':v=>`‘${v.p}’${josa(v.p,'이','가')} <mark class="hl">${v.g}</mark> 뜻으로<br>쓰인 간판은 어느 것일까요?`,
+    'quiz.aria':'간판 퀴즈','quiz.leave':'퀴즈 그만하기','quiz.kMean':'뜻','quiz.kPron':'발음','quiz.kEnKo':'영어 → 한국어',
+    'quiz.qMean':'이 간판은 무슨 뜻일까요?','quiz.qPron':'이 단어는 실제로<br>어떻게 소리 날까요?','quiz.qEnKo':v=>`<mark class="hl">${v.en}</mark>,<br>한국어 간판에는 어떻게 쓰여 있을까요?`,
+    'quiz.chosenIs':v=>`고른 <b lang="ko">${v.ko}</b>${josa(v.ko,'은','는')} ${v.en}라는 뜻이에요.`,
     'quiz.ok':'정답이에요!','quiz.no':'아쉬워요','quiz.next':'다음 문제','quiz.finish':'결과 보기','quiz.ai':'AI 선생님',
-    'quiz.sounds':v=>`글자는 ${v.w}이지만 <b>[${v.p}]</b>로 들려요.`,'quiz.answer':v=>`<b>${v.ko}</b> · ${v.en}`,
-    'quiz.pieceOk':v=>`<b>${v.ko}</b>의 ‘${v.p}’${josa(v.p,'은','는')} ${v.g} 뜻이에요.`,'quiz.pieceNo':v=>`<b>${v.ko}</b>의 ‘${v.p}’${josa(v.p,'은','는')} ${v.g}가 아니라 ${v.g2} 뜻이에요.`,
-    'quiz.leaveT':'퀴즈를 그만할까요?','quiz.leaveB':'틀린 단어는 이미 복습 카드에 넣었어요.','quiz.leaveOk':'그만하기',
+        'quiz.leaveT':'퀴즈를 그만할까요?','quiz.leaveB':'틀린 단어는 이미 복습 카드에 넣었어요.','quiz.leaveOk':'그만하기',
     'quiz.resT':v=>v.k===v.n?'만점이에요!':v.k>=v.n*.8?'아주 잘했어요!':v.k>=v.n*.5?'잘하고 있어요!':'조금 더 연습해 봐요!',
     'quiz.score':v=>`${v.n}문제 중 ${v.k}문제를 맞혔어요`,'quiz.wrongList':'다시 볼 단어','quiz.studyWrong':v=>`틀린 단어 ${v.n}개 학습하기`,'quiz.again':'퀴즈 한 번 더',
-    'quiz.byType':'문제 종류별','quiz.seenIn':'이 글자가 들어간 간판','quiz.qMean':v=>`이 간판들의 ‘${v.p}’${josa(v.p,'은','는')}<br>무슨 뜻일까요?`,
-    'quiz.meanWhy':v=>`${v.w}의 ‘${v.p}’${josa(v.p,'은','는')} <b>${v.g}</b>라는 뜻이에요.`,'quiz.hintWhich':'같은 글자라도 단어마다 뜻이 다를 수 있어요. 잘 보고 골라요.','quiz.right':'맞힘','quiz.missed':'틀림',
+    'quiz.byType':'문제 종류별','quiz.right':'맞힘','quiz.missed':'틀림',
     'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
     'res.sorted':v=>`${v.time} 동안 카드 ${v.n}장을 넘겼어요`,'res.time':'⏱ 걸린 시간','res.acc':'🎯 정답률','res.streak':'🔥 연속 학습',
     'res.toPractice':'다시 볼 카드','res.practice':v=>`모르는 카드 ${v.n}장 다시 하기`,'res.again':'한 번 더 하기','res.home':'홈으로',
@@ -1865,122 +1851,113 @@ function tutorBody(cur){
 
 /* =========================================================
    7-2. Sign quiz (FR-51 ~ FR-58)
-   Swiping is self-graded; the quiz checks what the learner really knows.
-   10 questions: 4 listening, 3 situation, 3 word-piece. Missed words go back to the review deck.
+   Swiping is self-graded; the quiz checks the Korean itself: what a sign means,
+   how it really sounds, and how an English word is written on Korean signs.
+   10 questions: 4 meaning, 3 pronunciation, 3 English → Korean. Missed words go back to the review deck.
    ========================================================= */
-/* Situations: [emoji, Korean, English, answer, wrong1, wrong2, why (ko), why (en)] — distractors are chosen so only one answer is right */
-const SITU = [
-  ['🤒','열이 나요. 해열제를 사야 해요.','I have a fever and need fever medicine.','health-001','shopping-001','sightseeing-012','해열제 같은 약은 약국에서 팔아요. 편의점에는 밴드·소화제 정도만 있어요.','Medicine like fever reducers is sold at a pharmacy (약국).'],
-  ['🚻','화장실에 가고 싶어요.','You need the restroom.','facilities-001','facilities-002','transport-002','화장실은 Restroom이에요. 끝의 ‘실’은 room이라는 뜻이에요.','화장실 is the restroom; 실 at the end means room.'],
-  ['🚇','지하철역에서 밖으로 나가고 싶어요.','You want to leave the subway station.','transport-002','facilities-003','transport-006','출구의 ‘출’은 out이에요. 입구는 들어가는 곳이에요.','출 in 출구 means out. 입구 is the way in.'],
-  ['🔁','2호선에서 3호선으로 바꿔 타야 해요.','You need to change from line 2 to line 3.','transport-006','transport-002','transport-008','다른 노선으로 바꿔 탈 때는 ‘갈아타는 곳’ 표지판을 따라가요.','Follow 갈아타는 곳 signs to change lines.'],
-  ['🧳','짐을 잠깐 맡기고 구경하고 싶어요.','You want to leave your luggage for a while.','stay-017','stay-006','facilities-014','보관함은 짐을 넣어 두는 사물함이에요. 휴지통은 쓰레기통이에요.','보관함 are lockers. 휴지통 is a trash bin.'],
-  ['🛗','무거운 캐리어를 들고 위층으로 가야 해요.','You must take a heavy suitcase upstairs.','facilities-006','facilities-007','health-014','엘리베이터를 타면 돼요. 계단은 stairs, 비상구는 비상시에만 쓰는 출구예요.','Take the elevator. 계단 is stairs; 비상구 is the emergency exit.'],
-  ['🍙','가게 앞에 이 말이 붙어 있으면 오늘은 살 수 없어요.','If this is posted on a shop, you can’t buy it today.','food-012','shopping-016','shopping-014','매진은 다 팔렸다는 뜻이에요. 무료는 free, 세일은 sale이에요.','매진 means sold out. 무료 is free; 세일 is a sale.'],
-  ['💸','현금을 뽑아야 해요.','You need to withdraw cash.','facilities-017','shopping-007','transport-010','현금(cash) + 인출(withdrawal) + 기(machine) = ATM이에요.','현금 cash + 인출 withdrawal + 기 machine = ATM.'],
-  ['🚌','버스를 타려고 기다려요.','You are waiting to catch a bus.','transport-003','transport-004','facilities-016','버스는 버스 정류장에서 타요. 주차장은 차를 세우는 곳이에요.','Buses stop at 버스 정류장. 주차장 is a parking lot.'],
-  ['🎫','박물관 입장권을 사야 해요.','You need to buy a museum ticket.','sightseeing-002','sightseeing-001','shopping-006','매표소는 표(ticket)를 파는 곳이에요. 관광안내소는 지도와 안내를 받는 곳이에요.','매표소 sells tickets. 관광안내소 gives maps and information.'],
-  ['🗺️','영어 지도를 받고 길을 물어보고 싶어요.','You want an English map and directions.','sightseeing-001','sightseeing-002','facilities-002','관광안내소에서 무료 지도와 영어 안내를 받을 수 있어요.','관광안내소 has free maps and English help.'],
-  ['🦷','이가 너무 아파요.','You have a bad toothache.','health-005','health-004','health-007','치과의 ‘치’는 tooth예요. 내과는 감기 같은 병, 소아과는 아이를 봐요.','치 in 치과 means tooth. 내과 is internal medicine; 소아과 is for children.'],
-  ['🚭','담배를 피우면 안 되는 곳을 알려 주는 간판은?','Which sign tells you smoking is not allowed?','facilities-012','facilities-013','shopping-016','금연의 ‘금’은 forbid, ‘연’은 smoke예요.','금 means forbid and 연 means smoke.'],
-  ['🚪','문을 밀어서 열어야 해요. 문에 뭐라고 쓰여 있을까요?','The door opens by pushing. What does it say?','facilities-010','facilities-009','facilities-015','미세요는 push, 당기세요는 pull이에요.','미세요 means push; 당기세요 means pull.'],
-  ['🧺','숙소에서 빨래를 하고 싶어요.','You want to do laundry at your hotel.','stay-009','stay-006','facilities-001','세탁(laundry) + 실(room) = 세탁실이에요.','세탁 laundry + 실 room = laundry room.'],
-  ['🍳','호텔에서 아침을 먹고 싶어요.','You want breakfast at the hotel.','stay-007','stay-013','stay-011','조식의 ‘조’는 morning, ‘식’은 meal이에요. 숙박은 묵는 것, 온수는 따뜻한 물이에요.','조 morning + 식 meal = breakfast.'],
-  ['🏷️','산 물건을 돌려주고 돈을 다시 받고 싶어요.','You want to return an item and get your money back.','shopping-010','shopping-011','shopping-007','돈을 돌려받는 건 환불이에요. 교환은 다른 물건으로 바꾸는 거예요.','환불 is a refund. 교환 is swapping for another item.'],
-  ['🚑','밤에 크게 다쳤어요.','You got badly hurt at night.','health-003','health-004','health-001','밤에도 여는 응급실로 가요. 응급 상황에는 119에 전화해요.','Go to the 24-hour emergency room (응급실). Call 119 in an emergency.'],
-];
-const QUIZ_N = {listen:4, situ:3, piece:3};
-let QZ = null;   // {from, items:[{type, card, opts:[id…], ans, picked, …}], idx}
+const QUIZ_N = {mean:4, pron:3, enko:3};
+let QZ = null;   // {from, items:[{type, card, opts:[…], ans, picked}], idx}
 
 function quizPool(from){
-  const seen = CARDS.filter(c => P(c.id));
   if(from === 'result' && lastResult && lastResult.ids) return lastResult.ids.map(id => byId[id]).filter(Boolean);
-  const today_ = seen.filter(c => P(c.id).last === today());
+  const seen = CARDS.filter(c => P(c.id)), today_ = seen.filter(c => P(c.id).last === today());
   return today_.length >= 4 ? today_ : seen.length >= 4 ? seen : CARDS;
 }
 const pickN = (arr, n) => shuffle(arr).slice(0, n);
-function listenQ(c){
-  const same = CARDS.filter(x => x !== c && x.cat === c.cat), other = CARDS.filter(x => x !== c && x.cat !== c.cat);
-  const opts = shuffle([c, ...pickN(same, 2), ...pickN(other, 1)]);
-  return {type:'listen', card:c, ans:c.id, opts:opts.map(x => x.id)};
+const sylls = w => [...w].filter(isSyl);
+/* Wrong answers that look alike: words sharing a syllable first (출구 → 입구, 비상구, 출입금지), then the same category */
+function lookAlike(c, n, ok = () => true){
+  const mine = new Set(sylls(c.ko)), out = [];
+  const add = list => shuffle(list).forEach(x => { if(out.length < n && x !== c && !out.includes(x) && ok(x)) out.push(x); });
+  const shared = x => sylls(x.ko).filter(ch => mine.has(ch)).length;   // more shared syllables = harder trap (소화기 → 소화제 first)
+  for(let k = 4; k >= 1; k--) add(CARDS.filter(x => shared(x) === k || (k === 4 && shared(x) > 4)));
+  add(CARDS.filter(x => x.cat === c.cat));
+  add(CARDS);
+  return out;
 }
-function situQ(row){
-  const [emo, ko, en, ans, w1, w2, wk, we] = row;
-  return {type:'situ', card:byId[ans], ans, opts:shuffle([ans, w1, w2]), emo, ko, en, wk, we};
-}
-/* Word piece: "which sign uses ‘원’ to mean garden?" — distractors prefer the same letter with another meaning (병원) */
-function pieceQ(pool){
-  const groups = {};
-  CARDS.forEach(c => c.parts.forEach(p => { if(p[0].length === 1) (groups[pieceKey(p)] = groups[pieceKey(p)] || {p, cards:[]}).cards.push(c); }));
-  let keys = Object.keys(groups).filter(k => groups[k].cards.length >= 2 || lookalikesOf(groups[k].p, null).length);
-  const inPool = keys.filter(k => groups[k].cards.some(c => pool.includes(c)));
-  const k = shuffle(inPool.length ? inPool : keys)[0], g = groups[k];
-  const ans = shuffle(g.cards.filter(c => pool.includes(c)).length ? g.cards.filter(c => pool.includes(c)) : g.cards)[0];
-  const look = lookalikesOf(g.p, null).map(x => x.card).filter(x => !g.cards.includes(x));
-  if(look.length){   // same letter, other meaning exists (원: 공원 garden ↔ 병원 institution) → "which sign" really tests meaning
-    const plain = CARDS.filter(x => !x.ko.includes(g.p[0]));
-    const wrong = [...pickN(look, 2), ...pickN(plain, 3)].slice(0, 3);
-    return {type:'piece', mode:'which', card:ans, ans:ans.id, opts:shuffle([ans, ...wrong]).map(x => x.id), piece:g.p[0], gloss:g.p[2]};
+const heardForm = w => w.replace(/[0-9]/g, d => DIGIT_KO[d]);
+/* A believable wrong pronunciation: swap one sound for a near one (ㄱ↔ㄲ↔ㅋ, ㄴ↔ㄹ, final ㄱ↔ㅇ …) */
+const NEAR_L = [['ㄱ','ㄲ','ㅋ'],['ㄷ','ㄸ','ㅌ'],['ㅂ','ㅃ','ㅍ'],['ㅈ','ㅉ','ㅊ'],['ㅅ','ㅆ'],['ㄴ','ㄹ'],['ㅁ','ㅂ']];
+const NEAR_T = [['ㄱ','ㅇ'],['ㄴ','ㄹ'],['ㅂ','ㅁ'],['ㄷ','ㄴ'],['ㄴ','ㅇ']];
+function nearSound(w){
+  const ch = [...w], idx = ch.map((x, i) => isSyl(x) ? i : -1).filter(i => i >= 0);
+  for(let tries = 0; tries < 20; tries++){
+    const i = idx[Math.floor(Math.random()*idx.length)], d = dec(ch[i]);
+    if(Math.random() < .5 || d.t === ' '){
+      const g = NEAR_L.find(x => x.includes(d.l)); if(!g) continue;
+      d.l = shuffle(g.filter(x => x !== d.l))[0];
+    } else {
+      const g = NEAR_T.find(x => x.includes(d.t)); if(!g) continue;
+      d.t = shuffle(g.filter(x => x !== d.t))[0];
+    }
+    const out = [...ch]; out[i] = com(d); return out.join('');
   }
-  // otherwise only one option would contain the letter, so ask for the meaning instead
-  const norm = gl => GLOSS_SAME[gl] || gl, right = norm(g.p[2]);
-  const others = [...new Set(Object.values(groups).map(x => norm(x.p[2])))].filter(gl => gl !== right && !/[()]/.test(gl) && gl.length <= 14);
-  return {type:'piece', mode:'mean', card:ans, ans:g.p[2], opts:shuffle([g.p[2], ...pickN(others, 3)]), piece:g.p[0], gloss:g.p[2], words:g.cards.slice(0, 3)};
+  return null;
+}
+function meanQ(c){
+  const wrong = lookAlike(c, 3, x => x.en !== c.en);
+  return {type:'mean', card:c, ans:c.en, opts:shuffle([c, ...wrong]).map(x => x.en), src:Object.fromEntries([c, ...wrong].map(x => [x.en, x.id]))};
+}
+function pronQ(c){
+  const right = pronounce(c.ko).pron, written = heardForm(c.ko), opts = [right];
+  if(written !== right) opts.push(written);
+  for(let tries = 0; opts.length < 3 && tries < 30; tries++){ const w = nearSound(tries % 2 ? right : written); if(w && !opts.includes(w)) opts.push(w); }
+  return {type:'pron', card:c, ans:right, opts:shuffle(opts)};
+}
+function enkoQ(c){
+  const wrong = lookAlike(c, 3, x => x.en !== c.en && x.ko !== c.ko);
+  return {type:'enko', card:c, ans:c.id, opts:shuffle([c, ...wrong]).map(x => x.id)};
 }
 function buildQuiz(from){
-  const pool = quizPool(from), items = [];
-  pickN(pool, QUIZ_N.listen).forEach(c => items.push(listenQ(c)));
-  if(items.length < QUIZ_N.listen) pickN(CARDS.filter(c => !pool.includes(c)), QUIZ_N.listen - items.length).forEach(c => items.push(listenQ(c)));
-  const situIn = SITU.filter(r => pool.some(c => c.id === r[3])), situOut = SITU.filter(r => !situIn.includes(r));
-  [...shuffle(situIn), ...shuffle(situOut)].slice(0, QUIZ_N.situ).forEach(r => items.push(situQ(r)));
-  const used = new Set();
-  for(let i = 0, tries = 0; i < QUIZ_N.piece && tries < 30; tries++){ const q = pieceQ(pool); if(used.has(q.piece)) continue; used.add(q.piece); items.push(q); i++; }
-  // spread the types out: listen, situ, piece, listen, …
-  const by = t => items.filter(x => x.type === t), L = by('listen'), Si = by('situ'), Pc = by('piece'), out = [];
-  while(L.length || Si.length || Pc.length){ [L, Si, Pc].forEach(a => { if(a.length) out.push(a.shift()); }); }
+  const pool = quizPool(from), used = new Set(), items = [];
+  const take = (list, n) => shuffle(list).filter(c => !used.has(c.id)).slice(0, n).map(c => (used.add(c.id), c));
+  const fill = (list, n, all) => { const a = take(list, n); return a.length < n ? a.concat(take(all, n - a.length)) : a; };
+  // pronunciation questions favour words whose sound differs from the spelling (약국 → [약꾹])
+  const changes = c => pronounce(c.ko).pron !== heardForm(c.ko);
+  fill(pool.filter(changes), QUIZ_N.pron, CARDS.filter(changes)).forEach(c => items.push(pronQ(c)));
+  fill(pool, QUIZ_N.mean, CARDS).forEach(c => items.push(meanQ(c)));
+  fill(pool, QUIZ_N.enko, CARDS).forEach(c => items.push(enkoQ(c)));
+  const by = ty => items.filter(x => x.type === ty), M = by('mean'), Pr = by('pron'), E = by('enko'), out = [];
+  while(M.length || Pr.length || E.length){ [M, Pr, E].forEach(a => { if(a.length) out.push(a.shift()); }); }
   return out;
 }
 function startQuiz(from){
-  QZ = {from, items:buildQuiz(from), idx:0, t0:Date.now()};
+  QZ = {from, items:buildQuiz(from), idx:0};
   route = 'quiz'; closeLayer(); render();
 }
 function viewQuiz(){
-  const it = QZ.items[QZ.idx], n = QZ.items.length, done = it.picked != null;
+  const it = QZ.items[QZ.idx], n = QZ.items.length, done = it.picked != null, c = it.card;
   const ok = done && it.opts[it.picked] === it.ans;
-  const badge = id => !done ? '' : id === it.ans ? `<span class="qz-badge ok">${ico('check',18)}</span>` : id === it.opts[it.picked] ? `<span class="qz-badge no">${ico('x',18)}</span>` : '';
-  const cls = id => !done ? '' : id === it.ans ? ' ok' : id === it.opts[it.picked] ? ' no' : ' dim';
-  const kind = {listen:['🔊', t('quiz.kListen')], situ:['🧭', t('quiz.kSitu')], piece:['🧩', t('quiz.kPiece')]}[it.type];
+  const badge = o => !done ? '' : o === it.ans ? `<span class="qz-badge ok">${ico('check',18)}</span>` : o === it.opts[it.picked] ? `<span class="qz-badge no">${ico('x',18)}</span>` : '';
+  const cls = o => !done ? '' : o === it.ans ? ' ok' : o === it.opts[it.picked] ? ' no' : ' dim';
+  const kind = {mean:['📖', t('quiz.kMean')], pron:['🔊', t('quiz.kPron')], enko:['🔤', t('quiz.kEnKo')]}[it.type];
   let body = `<span class="qz-kind">${kind[0]} ${kind[1]}</span>`;
-  if(it.type === 'listen'){
-    body += `<h1 class="qz-q">${t('quiz.qListen')}</h1>
-      <button class="qz-card qz-play" data-act="q-play" aria-label="${t('quiz.replay')}"><span class="pb">${ico('volume',26)}</span>
-        <span class="qz-wave" aria-hidden="true">${[8,16,26,14,30,20,10,24,32,18,12,22,28,14,8,18].map(h => `<i style="height:${h}px"></i>`).join('')}</span><small>${t('quiz.replay')}</small></button>
-      <div class="qz-grid">${it.opts.map((id, i) => `<button class="qz-opt ph${cls(id)}" data-act="q-pick" data-arg="${i}" ${done?'disabled':''} aria-label="${i+1}"><div class="tb">${scene(byId[id],'thumb')}</div>${badge(id)}</button>`).join('')}</div>`;
-  } else if(it.type === 'situ'){
-    body += `<div class="qz-card qz-situ"><span class="emo" aria-hidden="true">${it.emo}</span><div><p lang="${lang()}">${lang()==='ko' ? it.ko : it.en}</p><b>${t('quiz.qSitu')}</b></div></div>
-      <div class="qz-list">${it.opts.map((id, i) => `<button class="qz-opt row3${cls(id)}" data-act="q-pick" data-arg="${i}" ${done?'disabled':''}><div class="tb">${scene(byId[id],'thumb')}</div><b lang="ko">${byId[id].ko}</b>${badge(id)}</button>`).join('')}</div>`;
-  } else if(it.mode === 'mean'){
-    body += `<div class="qz-card qz-hint"><span class="big" lang="ko">${it.piece}</span><p>${t('quiz.seenIn')}<br><b lang="ko">${it.words.map(c => markPiece(c.ko, it.piece)).join(' · ')}</b></p></div>
-      <h1 class="qz-q">${t('quiz.qMean',{p:it.piece})}</h1>
-      <div class="qz-grid">${it.opts.map((gl, i) => `<button class="qz-opt word${cls(gl)}" data-act="q-pick" data-arg="${i}" ${done?'disabled':''}><b>${gl}</b>${badge(gl)}</button>`).join('')}</div>`;
+  if(it.type === 'mean'){
+    body += `<h1 class="qz-q">${t('quiz.qMean')}</h1>
+      <div class="qz-card qz-sign"><div class="tb">${scene(c,'wide')}</div><b lang="ko">${c.ko}</b></div>
+      <div class="qz-list">${it.opts.map((o, i) => `<button class="qz-opt line${cls(o)}" data-act="q-pick" data-arg="${i}" ${done?'disabled':''}><span class="qz-n">${i+1}</span><b>${o}</b>${badge(o)}</button>`).join('')}</div>`;
+  } else if(it.type === 'pron'){
+    body += `<h1 class="qz-q">${t('quiz.qPron')}</h1>
+      <div class="qz-card qz-big"><b lang="ko">${c.ko}</b><small>${c.en}</small></div>
+      <div class="qz-list">${it.opts.map((o, i) => `<button class="qz-opt line${cls(o)}" data-act="q-pick" data-arg="${i}" ${done?'disabled':''}><span class="qz-n">${i+1}</span><b lang="ko" class="pr">[${o}]</b>${badge(o)}</button>`).join('')}</div>`;
   } else {
-    body += `<div class="qz-card qz-hint"><span class="big" lang="ko">${it.piece}</span><p>${t('quiz.hintWhich')}</p></div>
-      <h1 class="qz-q">${t('quiz.qPiece',{p:it.piece, g:it.gloss})}</h1>
-      <div class="qz-grid">${it.opts.map((id, i) => { const c = byId[id]; return `<button class="qz-opt word${cls(id)}" data-act="q-pick" data-arg="${i}" ${done?'disabled':''}><b lang="ko">${done ? markPiece(c.ko, it.piece) : escH(c.ko)}</b><small>${c.rom}</small>${badge(id)}</button>`; }).join('')}</div>`;
+    body += `<h1 class="qz-q">${t('quiz.qEnKo',{en:c.en})}</h1>
+      <div class="qz-grid">${it.opts.map((id, i) => { const x = byId[id]; return `<button class="qz-opt word${cls(id)}" data-act="q-pick" data-arg="${i}" ${done?'disabled':''}><b lang="ko">${x.ko}</b>${done ? `<small>${x.en}</small>` : ''}${badge(id)}</button>`; }).join('')}</div>`;
   }
   let sheet = '';
   if(done){
-    const c = it.card, last = QZ.idx === n - 1;
-    let why;
-    if(it.type === 'listen'){ const pr = pronounce(c.ko).pron; why = t('quiz.answer',{ko:c.ko, en:c.en}) + (pr !== c.ko.replace(/[0-9]/g, d => DIGIT_KO[d]) ? '<br>' + t('quiz.sounds',{w:c.ko, p:pr}) : ''); }
-    else if(it.type === 'situ') why = (ok ? '' : t('quiz.answer',{ko:c.ko, en:c.en}) + '<br>') + (lang()==='ko' ? it.wk : it.we);
-    else if(it.mode === 'mean') why = t('quiz.meanWhy',{p:it.piece, g:it.gloss, w:it.words.map(x => x.ko).join(', ')});
-    else {
-      const chosen = byId[it.opts[it.picked]], cp = chosen.parts.find(q => q[0] === it.piece);
-      why = ok || !cp ? t('quiz.pieceOk',{ko:c.ko, p:it.piece, g:it.gloss}) + (ok ? '' : '<br>' + t('quiz.answer',{ko:c.ko, en:c.en}))
-                      : t('quiz.pieceNo',{ko:chosen.ko, p:it.piece, g:it.gloss, g2:cp[2]}) + '<br>' + t('quiz.answer',{ko:c.ko, en:c.en});
+    const last = QZ.idx === n - 1, pr = pronounce(c.ko);
+    const head = `<b lang="ko">${c.ko}</b> [${pr.pron}] · ${c.en}`;
+    let why = head;
+    if(it.type === 'pron'){
+      const r = pr.rules[0];
+      why += '<br>' + (r ? `<b>${t('rule.'+r.id)}</b> ${escH(r.from)} → [${escH(r.to)}] · ${t('ruleD.'+r.id)}` : t('tu.same'));
+    } else if(!ok){
+      const chosen = it.type === 'mean' ? byId[it.src[it.opts[it.picked]]] : byId[it.opts[it.picked]];
+      if(chosen) why += '<br>' + t('quiz.chosenIs',{ko:chosen.ko, en:chosen.en});
     }
-    sheet = `<div class="qz-sheet ${ok?'ok':'no'}" role="status"><div class="st"><span>${ico(ok?'check':'x',20)}</span>${ok?t('quiz.ok'):t('quiz.no')}</div><p>${why}</p>
+    sheet = `<div class="qz-sheet ${ok?'ok':'no'}" role="status"><div class="st"><span>${ico(ok?'check':'x',20)}</span>${ok?t('quiz.ok'):t('quiz.no')}
+        <button class="tts sm" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',18)}</button></div><p>${why}</p>
       <div class="two">${ok ? '' : `<button class="btn ai-soft" data-act="q-ai" data-arg="${c.id}">${ico('sparkle',18)} ${t('quiz.ai')}</button>`}
       <button class="btn primary" data-act="q-next">${last ? t('quiz.finish') : t('quiz.next')}</button></div></div>`;
   }
@@ -1988,10 +1965,6 @@ function viewQuiz(){
     <div class="qz-top"><button class="icon-btn" data-act="q-exit" aria-label="${t('quiz.leave')}">${ico('x',26)}</button>
       <div class="qz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${QZ.idx + (done?1:0)}"><i style="width:${(QZ.idx + (done?1:0))/n*100}%"></i></div><span class="qz-num">${QZ.idx+1}/${n}</span></div>
     <div class="qz-body">${body}</div>${sheet}</section>`;
-}
-function quizPlay(btn){
-  const it = QZ && QZ.items[QZ.idx]; if(!it) return;
-  speak(it.card.ko, btn && btn.classList.contains('pb') ? btn : btn ? $('.pb', btn) : null);
 }
 function quizPick(i){
   const it = QZ.items[QZ.idx]; if(it.picked != null) return;
@@ -2006,7 +1979,7 @@ function quizPick(i){
   const nx = $('.qz-sheet .btn.primary'); if(nx) nx.focus({preventScroll:true});
 }
 function quizNext(){
-  if(QZ.idx < QZ.items.length - 1){ QZ.idx++; render(); const b = $('.qz-body'); if(b) b.scrollTop = 0; if(QZ.items[QZ.idx].type === 'listen') quizPlay($('.qz-play .pb')); return; }
+  if(QZ.idx < QZ.items.length - 1){ QZ.idx++; render(); const b = $('.qz-body'); if(b) b.scrollTop = 0; return; }
   route = 'quizResult'; render();
 }
 async function quizExit(){
@@ -2021,7 +1994,7 @@ function viewQuizResult(){
   const items = QZ.items, n = items.length, k = items.filter(x => x.opts[x.picked] === x.ans).length;
   const wrong = [...new Set(items.filter(x => x.opts[x.picked] !== x.ans).map(x => x.card.id))];
   const head = k === n ? '🏆' : k >= n*.8 ? '🎉' : k >= n*.5 ? '💪' : '🌱';
-  const types = [['listen','🔊',t('quiz.kListen')],['situ','🧭',t('quiz.kSitu')],['piece','🧩',t('quiz.kPiece')]].map(([ty, e, name]) => {
+  const types = [['mean','📖',t('quiz.kMean')],['pron','🔊',t('quiz.kPron')],['enko','🔤',t('quiz.kEnKo')]].map(([ty, e, name]) => {
     const xs = items.filter(x => x.type === ty), r = xs.filter(x => x.opts[x.picked] === x.ans).length;
     return `<div class="tile"><b>${r}/${xs.length}</b><span>${e} ${name}</span></div>`; }).join('');
   return `<div class="page result">
@@ -2320,7 +2293,6 @@ $('#screen').addEventListener('click', async e=>{
     case 'quiz': startQuiz(arg); break;
     case 'q-pick': quizPick(+arg); break;
     case 'q-next': quizNext(); break;
-    case 'q-play': quizPlay(b); break;
     case 'q-exit': quizExit(); break;
     case 'q-ai': openTutor({cardId:arg, from:'quiz', instant:true}); break;
     case 'q-wrong': startSession('retry', arg.split(',')); break;
@@ -2331,11 +2303,11 @@ $('#screen').addEventListener('click', async e=>{
 
 document.addEventListener('keydown', e=>{
   if(layer.innerHTML){ if(e.key==='Escape'){ if(TU) tutorBack(); else closeLayer(); } return; }
-  if(route==='quiz' && QZ){   // 1-4 pick an answer, Enter/Space next, P replay, Esc leave
+  if(route==='quiz' && QZ){   // 1-4 pick an answer, Enter/Space next, P hear the word (after answering), Esc leave
     const k = e.key, it = QZ.items[QZ.idx];
     if(/^[1-4]$/.test(k) && it.picked==null && +k <= it.opts.length){ e.preventDefault(); quizPick(+k-1); }
     else if((k==='Enter' || k===' ') && it.picked!=null){ e.preventDefault(); quizNext(); }
-    else if((k==='p' || k==='P') && it.type==='listen'){ quizPlay($('.qz-play .pb')); }
+    else if((k==='p' || k==='P') && it.picked!=null){ speak(it.card.ko, $('.qz-sheet .tts')); }
     else if(k==='Escape'){ quizExit(); }
     return;
   }
