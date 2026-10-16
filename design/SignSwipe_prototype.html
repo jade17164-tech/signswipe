@@ -11,9 +11,10 @@
 <style>
 /* ===== Design tokens (PRD §5.7) ===== */
 :root{
-  --bg:#F5F6F8; --surface:#FFFFFF; --ink:#111827; --ink2:#4B5563; --ink3:#9CA3AF; --line:#E5E7EB;
+  --bg:#EEF8F1; --surface:#FFFFFF; --ink:#191F28; --ink2:#6B7684; --ink3:#8B95A1; --line:#E3EEE7;
+  --mint-top:#DDF2E4; --mint-end:#F6FBF7; --tone:#1A8A4B; --tone-bg:#D7F0DF; --shadow:0 2px 8px rgba(23,88,58,.07);
   --know:#22A04B; --know-bg:#E8F6EC; --learn:#E5572B; --learn-bg:#FDEEE8; --save:#2F6BFF; --save-bg:#EAF0FF;
-  --danger:#DC2626; --brand:#111827;
+  --danger:#DC2626; --brand:#1F9D55;
   --r-sm:12px; --r-md:16px; --r-lg:24px;
   --st:47px; --sb:34px;
   --font:Pretendard,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",system-ui,sans-serif;
@@ -102,7 +103,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 .card.under.promote{transform:scale(1);filter:none}
 .photo,.photo svg{position:absolute;inset:0;width:100%;height:100%;display:block}
 /* real / AI photo files (card.photo) fill the same boxes as the drawn illustrations */
-.photo img,.tb img,.hero-bg img,.bs-photo img,.mini img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
+.photo img,.tb img,.hero-bg img,.bs-photo img,.mini img,.rc img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;pointer-events:none;-webkit-user-drag:none;user-select:none}
 img.ph-bg{object-fit:cover!important;filter:blur(18px) brightness(.65);transform:scale(1.15)}
 img.ph-main{object-fit:contain!important}
 /* Key word highlight: yellow marker box. The rest of the photo stays fully visible so other Korean text can be read too */
@@ -392,6 +393,53 @@ img.ph-main{object-fit:contain!important}
 .tts.ai{background:var(--ai)}
 .ans-head .btns{display:flex;gap:8px}
 .ans-head .btns .tts{width:44px;height:44px}
+
+/* ===== v1.9 app theme (design option B-1-③): mint ground, white cards, green actions ===== */
+.page{background:linear-gradient(var(--mint-top) 0,var(--bg) 300px,var(--mint-end) 760px);background-attachment:local}
+.h1{font-size:26px;line-height:34px}
+.rows,.ring-card,.tile,.res-card,.grid-item .tb,.banner{box-shadow:var(--shadow)}
+.rows{border-radius:18px}.ring-card,.res-card{border-radius:22px}.tile{border-radius:16px}
+.btn.secondary{background:var(--surface);border-color:var(--line)}
+.tabbar{background:#fff;backdrop-filter:none;-webkit-backdrop-filter:none;border-top:1px solid var(--line)}
+.tab{color:#B0B8C1}.tab.on{color:var(--brand)}
+.ci{display:grid;place-items:center;width:44px;height:44px;border-radius:14px;background:var(--tone-bg);color:var(--tone);flex:none}
+.ci.sm{width:32px;height:32px;border-radius:10px}
+.ci.learn{background:var(--learn-bg);color:var(--learn)}.ci.save{background:var(--save-bg);color:var(--save)}.ci.ai{background:var(--ai);color:#fff;border-radius:50%}
+/* home */
+.home-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:4px}
+.home-top .hi{font-size:15px;line-height:20px;font-weight:600;color:var(--ink2)}
+.home-top h1{font-size:26px;line-height:34px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
+mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;padding:0 2px}
+.spill{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:16px;background:#FFF1E6;color:#F06A00;font-weight:800;font-size:14px;flex:none;font-variant-numeric:tabular-nums}
+.spill.off{background:#EEF1F0;color:var(--ink3)}
+.goal{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px;border-radius:24px;background:var(--surface);box-shadow:0 6px 18px rgba(23,88,58,.1)}
+.goal .gtx{flex:1;min-width:0;display:flex;flex-direction:column}
+.goal small{font-size:14px;font-weight:600;color:var(--ink2)}
+.goal b{font-size:22px;line-height:30px;font-variant-numeric:tabular-nums}
+.goal .btn{height:44px;font-size:15px;border-radius:12px;margin-top:10px}
+.goal svg text{font-family:var(--font)}
+.wide-row{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:18px;background:var(--surface);text-align:left;box-shadow:var(--shadow);transition:transform .15s}
+.wide-row:active,.ctile:active,.rc:active,.goal .btn:active{transform:scale(.98)}
+.wide-row .b-tx{flex:1;min-width:0;display:flex;flex-direction:column}
+.wide-row b{font-size:16px}.wide-row small{font-size:13px;color:var(--ink2)}
+.wide-row>svg{color:#B0B8C1}
+.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 12px}
+.sec-h h2{font-size:19px;font-weight:800}
+.sec-h span{font-size:14px;font-weight:600;color:var(--ink3)}
+.rail3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rc{position:relative;height:112px;border-radius:14px;overflow:hidden;background:#cfd8d2;text-align:left;transition:transform .15s}
+.rc>.tb{position:absolute;inset:0}
+.rc>.tb svg{position:absolute;inset:0;width:100%;height:100%}
+.rc::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 50%,rgba(0,0,0,.6));pointer-events:none}
+.rc span{position:absolute;left:8px;right:6px;bottom:6px;color:#fff;font-weight:800;font-size:14px;z-index:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rc .word-box{border-width:2.5px;border-radius:6px;box-shadow:0 0 8px rgba(255,225,77,.7)}
+.ctiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.ctile{display:flex;flex-direction:column;align-items:center;gap:8px;padding:14px 6px 12px;border-radius:18px;background:var(--surface);box-shadow:var(--shadow);font-weight:700;font-size:14px;transition:transform .15s}
+.ctile small{font-size:12px;font-weight:600;color:var(--ink3);margin-top:-5px;font-variant-numeric:tabular-nums}
+/* scan tab is a normal tab in this design */
+.tab.scan .scan-ic{width:auto;height:auto;margin:0;border:0;border-radius:0;background:none;color:inherit;box-shadow:none}
+.tab.scan.on{color:var(--brand)}
+.row .emo{width:32px;display:grid;place-items:center}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important}
@@ -1024,7 +1072,16 @@ const IC = {
   camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/>',
   sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   back:'<path d="m15 18-6-6 6-6"/>',
+  food:'<path d="M3 11h18a8 8 0 0 1-16 0"/><path d="M7 21h10M9 7c0-2 2-2 2-4M13 7c0-2 2-2 2-4"/>',
+  train:'<rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M9 21l-2-4M15 21l2-4"/>',
+  bag:'<path d="M6 7h12l1 14H5z"/><path d="M9 7a3 3 0 0 1 6 0"/>',
+  cross:'<path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z"/>',
+  wc:'<circle cx="7" cy="5" r="2"/><circle cx="17" cy="5" r="2"/><path d="M5 22v-7H4l1-6h4l1 6H9v7M15 22v-6h-2l2-7h4l2 7h-2v6"/>',
+  pin:'<path d="M12 22s7-6.5 7-12a7 7 0 0 0-14 0c0 5.5 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/>',
+  bed:'<path d="M3 18V6M3 13h18v5M21 13a3 3 0 0 0-3-3h-7v3"/><circle cx="7" cy="10.5" r="1.5"/>',
 };
+const CAT_IC = {food:'food', transport:'train', shopping:'bag', health:'cross', facilities:'wc', sightseeing:'pin', stay:'bed'};
+const catIcon = (cat, cls='') => `<span class="ci ${cls}" aria-hidden="true">${ico(CAT_IC[cat.id]||'pin', cls==='sm'?18:22)}</span>`;
 const ico = (n,s=24,f=false)=>`<svg width="${s}" height="${s}" viewBox="0 0 24 24" fill="${f?'currentColor':'none'}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${IC[n]}</svg>`;
 const LOGO = `<svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="6" width="17" height="22" rx="4" fill="#E5572B" transform="rotate(-12 11 17)"/><rect x="10" y="3" width="17" height="22" rx="4" fill="#22A04B" transform="rotate(10 18 14)"/><text x="18.5" y="15" font-size="11" font-weight="800" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Pretendard" transform="rotate(10 18 14)">가</text></svg>`;
 const HAND = `<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"><path d="M27 40V16a5 5 0 0 1 10 0v18-22a5 5 0 0 1 10 0v22-18a5 5 0 0 1 10 0v22-14a5 5 0 0 1 10 0v24c0 14-10 24-23 24h-3c-8 0-13-4-17-10l-10-15a5 5 0 0 1 8-6Z" fill="#141414" stroke="#FFE14D" stroke-width="3.5" stroke-linejoin="round"/></svg>`;
@@ -1060,6 +1117,9 @@ const I18N = {
     'home.streak':v=>`${v.n} day streak`,'home.title':'Ready to read<br>Korean words in Korea?','home.sub':'Signs, menus, labels and notices \u2014 3 minutes at a time.',
     'home.today':'Today’s cards','home.meta':v=>`${v.size} cards · about ${v.min} min`,'home.start':'Start',
     'home.review':v=>`Review ${plural(v.n,'card')}`,'home.reviewSub':'Ones you’re still learning','home.cats':'Categories','home.known':v=>`${v.k} / ${v.n} known`,
+    'home.hi':'Hello!','home.h':v=>`Ready to read<br>${v.n} <mark class="hl">signs</mark> today?`,'home.goal':'Today’s goal','home.goalN':v=>`${v.k} / ${v.n} cards`,
+    'home.go':'Start learning','home.continue':'Keep going','home.done':'Goal done! One more round','home.todaySigns':'Signs you learned today','home.preview':'Signs you’ll learn',
+    'home.cnt':v=>plural(v.n,'card'),'home.reviewTile':'Review','home.savedTile':'Saved',
     'res.perfect':'Perfect round!','res.great':'Great job!','res.nice':'Nice progress!','res.every':'Every card counts!',
     'res.sorted':v=>`You sorted ${plural(v.n,'card')} in ${v.time}`,'res.time':'⏱ Time','res.acc':'🎯 Accuracy','res.streak':'🔥 Day streak',
     'res.toPractice':'Cards to practice','res.practice':v=>`Practice ${plural(v.n,'missed card')}`,'res.again':'Start another round','res.home':'Back to Home',
@@ -1129,6 +1189,9 @@ const I18N = {
     'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국 곳곳의 한국어 단어,<br>읽어 볼까요?','home.sub':'간판, 메뉴판, 라벨, 안내문까지 하루 3분이면 돼요.',
     'home.today':'오늘의 카드','home.meta':v=>`${v.size}장 · 약 ${v.min}분`,'home.start':'시작',
     'home.review':v=>`복습할 카드 ${v.n}개`,'home.reviewSub':'아직 익히는 중인 카드','home.cats':'카테고리','home.known':v=>`${v.n}개 중 ${v.k}개 알아요`,
+    'home.hi':'안녕하세요','home.h':v=>`오늘도 <mark class="hl">간판</mark><br>${v.n}장 읽어 볼까요?`,'home.goal':'오늘의 목표','home.goalN':v=>`${v.k} / ${v.n}장`,
+    'home.go':'학습 시작','home.continue':'이어서 학습하기','home.done':'목표 달성! 한 번 더','home.todaySigns':'오늘 배운 간판','home.preview':'이런 간판을 배워요',
+    'home.cnt':v=>`${v.n}장`,'home.reviewTile':'복습','home.savedTile':'저장한 카드',
     'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
     'res.sorted':v=>`${v.time} 동안 카드 ${v.n}장을 넘겼어요`,'res.time':'⏱ 걸린 시간','res.acc':'🎯 정답률','res.streak':'🔥 연속 학습',
     'res.toPractice':'다시 볼 카드','res.practice':v=>`모르는 카드 ${v.n}장 다시 하기`,'res.again':'한 번 더 하기','res.home':'홈으로',
@@ -1257,7 +1320,7 @@ function render(){
 function tabbar(on){
   const n = store.bookmarks.length;
   const tb = (id,label,icon,badge='') => `<button class="tab ${on===id?'on':''}" data-act="tab" data-arg="${id}" aria-current="${on===id?'page':'false'}">${ico(icon,24,on===id&&icon==='bookmark')}${badge}<span>${label}</span></button>`;
-  const scan = `<button class="tab scan ${on==='scan'?'on':''}" data-act="tab" data-arg="scan" aria-current="${on==='scan'?'page':'false'}"><span class="scan-ic">${ico('camera',22)}</span><span>${t('tab.scan')}</span></button>`;
+  const scan = `<button class="tab scan ${on==='scan'?'on':''}" data-act="tab" data-arg="scan" aria-current="${on==='scan'?'page':'false'}"><span class="scan-ic">${ico('camera',24)}</span><span>${t('tab.scan')}</span></button>`;
   return `<nav class="tabbar">${tb('home',t('tab.home'),'home')}${tb('saved',t('tab.saved'),'bookmark', n?`<span class="badge">${n}</span>`:'')}${scan}${tb('progress',t('tab.progress'),'chart')}${tb('settings',t('tab.settings'),'sliders')}</nav>`;
 }
 function toast(msg){ const el=document.createElement('div'); el.className='toast'; el.textContent=msg; $('#screen').appendChild(el); setTimeout(()=>el.remove(),2000); $('#live').textContent=msg; }
@@ -1333,21 +1396,32 @@ function viewOnboarding(){
 /* ---------- S1 Home ---------- */
 function viewHome(){
   const due = dueCards().length, st = streakNow(), size = sessionSize();
+  const learned = CARDS.filter(c => P(c.id) && P(c.id).last === today());
+  const k = learned.length, pct = Math.min(1, k/size);
+  const R = 36, C = 2*Math.PI*R;
+  const ring = `<svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="${Math.round(pct*100)}%" style="flex:none">
+    <circle cx="44" cy="44" r="${R}" fill="none" stroke="var(--tone-bg)" stroke-width="10"/>
+    ${pct>0?`<circle cx="44" cy="44" r="${R}" fill="none" stroke="var(--brand)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 44 44)"/>`:''}
+    <text x="44" y="44" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="var(--ink)">${Math.round(pct*100)}%</text></svg>`;
+  const go = k>=size ? t('home.done') : k ? t('home.continue') : t('home.go');
+  // signs learned today; before the first session, a preview of real-photo cards
+  const shown = (learned.length ? learned.slice(-3).reverse() : ['health-001','transport-002','shopping-001'].map(id=>byId[id]));
+  const tile = (act, arg, icon, name, sub) => `<button class="ctile" data-act="${act}" data-arg="${arg}">${icon}<span>${name}</span><small>${sub}</small></button>`;
   return `<div class="page">
-    <header class="topbar"><div class="logo">${LOGO}<span>SignSwipe</span></div><div class="chip ${st?'':'off'}" aria-label="${t('home.streak',{n:st})}">🔥 ${st}</div></header>
-    <h1 class="h1">${t('home.title')}</h1>
-    <p class="sub">${t('home.sub')}</p>
-    <button class="hero" data-act="start" data-arg="today">
-      <div class="hero-bg">${scene(byId['health-001'],'hero')}</div>
-      <div class="hero-in"><span class="eyebrow">${t('home.today')}</span><strong>${t('home.meta',{size, min:Math.max(1,Math.round(size*9/60))})}</strong><span class="hero-btn">${ico('play',14)} ${t('home.start')}</span></div>
-    </button>
-    ${due?`<button class="banner" data-act="start" data-arg="review"><span class="b-ic">${ico('undo',20)}</span><span class="b-tx"><b>${t('home.review',{n:due})}</b><small>${t('home.reviewSub')}</small></span>${ico('chev',20)}</button>`:''}
-    <button class="banner ai" data-act="tab" data-arg="scan"><span class="b-ic">${ico('camera',20)}</span><span class="b-tx"><b>${t('home.scanT')}</b><small>${t('home.scanS')}</small></span>${ico('chev',20)}</button>
-    <h2 class="h2">${t('home.cats')}</h2>
-    <div class="cats">${CATS.map(cat=>{
-      const cs=CARDS.filter(c=>c.cat===cat.id), k=cs.filter(c=>isKnown(c.id)).length;
-      return `<button class="cat" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="cat-emo">${cat.emoji}</span><b>${catName(cat)}</b><small>${t('home.known',{k,n:cs.length})}</small><span class="bar"><i style="width:${k/cs.length*100}%"></i></span></button>`;
-    }).join('')}</div>
+    <div class="home-top"><div><div class="hi">${t('home.hi')}</div><h1>${t('home.h',{n:size})}</h1></div>
+      <div class="spill ${st?'':'off'}" aria-label="${t('home.streak',{n:st})}">🔥 ${st}</div></div>
+    <section class="goal">${ring}<div class="gtx"><small>${t('home.goal')}</small><b>${t('home.goalN',{k,n:size})}</b>
+      <button class="btn primary" data-act="start" data-arg="today">${ico('play',14)} ${go}</button></div></section>
+    <button class="wide-row" data-act="tab" data-arg="scan"><span class="ci ai">${ico('camera',22)}</span><span class="b-tx"><b>${t('home.scanT')}</b><small>${t('home.scanS')}</small></span>${ico('chev',20)}</button>
+    <div class="sec-h"><h2>${learned.length?t('home.todaySigns'):t('home.preview')}</h2>${learned.length?`<span>${t('home.cnt',{n:learned.length})}</span>`:''}</div>
+    <div class="rail3">${shown.map(c=>`<button class="rc" data-act="detail" data-arg="${c.id}"><div class="tb">${scene(c,'thumb')}</div><span lang="ko">${c.ko}</span></button>`).join('')}</div>
+    <div class="sec-h"><h2>${t('home.cats')}</h2></div>
+    <div class="ctiles">${CATS.map(cat=>{
+      const cs=CARDS.filter(c=>c.cat===cat.id), kn=cs.filter(c=>isKnown(c.id)).length;
+      return tile('start', 'cat:'+cat.id, catIcon(cat), catName(cat), kn+'/'+cs.length);
+    }).join('')}
+      ${tile('start', 'review', `<span class="ci learn" aria-hidden="true">${ico('undo',22)}</span>`, t('home.reviewTile'), t('home.cnt',{n:due}))}
+      ${tile('tab', 'saved', `<span class="ci save" aria-hidden="true">${ico('bookmark',22)}</span>`, t('home.savedTile'), t('home.cnt',{n:store.bookmarks.length}))}</div>
   </div>${tabbar('home')}`;
 }
 
@@ -1414,7 +1488,7 @@ function viewProgress(){
     <div class="legend">${stg.map(s=>`<span><i style="background:${s[2]}"></i>${s[0]} · ${s[1]}</span>`).join('')}</div>
     <h2 class="h2">${t('prog.byCat')}</h2>
     <div class="rows">${CATS.map(cat=>{const cs=CARDS.filter(c=>c.cat===cat.id), k=cs.filter(c=>isKnown(c.id)).length;
-      return `<button class="row" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="emo">${cat.emoji}</span><span class="mid"><b>${catName(cat)}</b><span class="bar"><i style="width:${k/cs.length*100}%"></i></span></span><span class="num">${k}/${cs.length}</span></button>`}).join('')}</div>
+      return `<button class="row" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="emo">${catIcon(cat,'sm')}</span><span class="mid"><b>${catName(cat)}</b><span class="bar"><i style="width:${k/cs.length*100}%"></i></span></span><span class="num">${k}/${cs.length}</span></button>`}).join('')}</div>
   </div>${tabbar('progress')}`;
 }
 
@@ -1449,7 +1523,7 @@ function openDetail(id){
   layer.innerHTML = `<div class="scrim bottom" role="dialog" aria-modal="true" aria-label="${t('detail.aria',{ko:c.ko})}"><div class="bsheet">
     <div class="bs-photo">${scene(c,'wide')}<button class="icon-btn bs-close" data-act="close-layer" aria-label="${t('common.close')}">${ico('x',22)}</button></div>
     <div class="bs-body">${answerHTML(c)}
-      <div class="tags"><span class="tag">${catOf(c).emoji} ${catName(catOf(c))}</span></div>
+      <div class="tags"><span class="tag">${catName(catOf(c))}</span></div>
       <div class="bs-actions"><button class="btn ${bm?'secondary':'primary'}" data-act="bm-detail" data-arg="${id}">${ico('bookmark',18,bm)} ${bm?t('detail.remove'):t('detail.save')}</button></div>
     </div></div></div>`;
   const sc=$('.scrim',layer); sc.addEventListener('click',e=>{ if(e.target===sc) closeLayer(); });
