@@ -835,6 +835,45 @@ const PHOTO_CREDITS = {
   'transport-007':{src:'https://thumb.wikimedia.org/wikipedia/commons/thumb/2/28/%EC%9D%B8%EC%B2%9C%EC%A7%80%ED%95%98%EC%B2%A0_%EA%B0%88%EC%82%B0%EC%97%AD_%EA%B2%80%EB%8B%A8%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%B0%A9%ED%96%A5_%ED%83%80%EB%8A%94%EA%B3%B3_%EC%95%88%EB%82%B4%ED%8C%90.jpg/960px-%EC%9D%B8%EC%B2%9C%EC%A7%80%ED%95%98%EC%B2%A0_%EA%B0%88%EC%82%B0%EC%97%AD_%EA%B2%80%EB%8B%A8%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%B0%A9%ED%96%A5_%ED%83%80%EB%8A%94%EA%B3%B3_%EC%95%88%EB%82%B4%ED%8C%90.jpg',
     page:'https://commons.wikimedia.org/wiki/File:%EC%9D%B8%EC%B2%9C%EC%A7%80%ED%95%98%EC%B2%A0_%EA%B0%88%EC%82%B0%EC%97%AD_%EA%B2%80%EB%8B%A8%ED%98%B8%EC%88%98%EA%B3%B5%EC%9B%90_%EB%B0%A9%ED%96%A5_%ED%83%80%EB%8A%94%EA%B3%B3_%EC%95%88%EB%82%B4%ED%8C%90.jpg', author:'Narubaru7', license:'CC BY 4.0', box:[27.3,37.6,13.6,4.2]},
 };
+/* Word position in your own photos (design/photos/<id>.jpg): [x, y, w, h, skew] in % of the photo, like PHOTO_CREDITS.box.
+   These are the AI-generated sign photos made with docs/gemini-batches; replace the numbers if you swap a photo. */
+const PHOTO_BOX = {
+  'food-001':[19,31,54,14], 'food-002':[27,26,39,14], 'food-003':[27,24,45,15], 'food-004':[38,28,30,12],
+  'food-008':[38,12,20,33], 'food-009':[33,33,39,14], 'food-010':[27,21,36,22], 'food-011':[50,32,30,21],
+  'food-012':[33,40,35,11], 'food-013':[39,33,29,11], 'food-014':[37,26,36,12,-5], 'food-015':[37,28,40,20,-10],
+  'food-016':[21,42,52,9], 'food-017':[49,31,33,15,-6], 'food-018':[44,24,31,13,-5],
+  'transport-003':[30,23,42,7], 'transport-008':[33,18,55,11], 'transport-009':[25,32,50,12], 'transport-010':[28,25,32,11],
+  'transport-011':[28,33,34,12], 'transport-012':[32,36,36,13], 'transport-013':[37,23,45,13,-3], 'transport-014':[34,24,44,12],
+  'transport-015':[33,31,42,10,-4], 'transport-017':[32,31,46,17], 'shopping-006':[33,30,43,12],
+  'facilities-001':[33,29,43,7], 'facilities-002':[33,27,38,12], 'facilities-003':[40,21,30,23], 'facilities-004':[38,27,43,13],
+  'facilities-005':[32,32,45,15], 'facilities-007':[32,21,42,15], 'facilities-008':[27,27,26,10], 'facilities-009':[43,28,20,38],
+  'facilities-010':[30,40,46,10], 'facilities-012':[45,27,33,13,8], 'facilities-013':[41,43,46,12,-5], 'facilities-014':[35,33,42,13,-8],
+  'facilities-016':[29,28,52,18,-20], 'facilities-017':[31,31,55,10,-6], 'food-005':[37,28,40,8], 'food-006':[36,26,37,9],
+  'food-007':[34,30,33,10], 'health-002':[33,24,34,10], 'health-003':[32,37,39,9], 'health-004':[46,18,24,23],
+  'health-005':[30,24,40,11], 'health-006':[33,24,53,11], 'health-007':[35,12,23,36], 'health-008':[21,21,35,14],
+  'health-009':[17,39,40,10], 'health-010':[34,37,46,9], 'health-011':[36,38,28,8], 'health-012':[27,26,42,11],
+  'health-013':[38,33,50,8], 'health-014':[27,26,51,11], 'health-015':[21,45,50,10], 'health-016':[44,42,54,9],
+  'health-017':[33,43,47,10], 'shopping-004':[40,45,35,8], 'shopping-005':[39,37,42,12], 'shopping-007':[31,23,39,9],
+  'shopping-008':[46,42,25,8], 'shopping-009':[27,25,39,12], 'shopping-010':[37,33,41,13], 'shopping-011':[44,26,42,11],
+  'shopping-012':[36,29,38,14], 'shopping-013':[24,29,37,17,-15], 'shopping-014':[30,22,39,27], 'shopping-015':[43,36,31,10],
+  'shopping-016':[42,42,29,12], 'shopping-017':[32,25,51,14,-10],
+  'sightseeing-001':[26,10,49,10,-5], 'sightseeing-002':[38,25,36,10], 'sightseeing-003':[38,22,33,8], 'sightseeing-004':[18,30,63,14],
+  'sightseeing-005':[48,26,37,12,-10], 'sightseeing-006':[48,33,32,10], 'sightseeing-007':[47,32,42,14], 'sightseeing-009':[33,31,49,10],
+  'sightseeing-010':[39,38,40,9], 'sightseeing-011':[39,36,36,10], 'sightseeing-013':[30,29,50,11], 'sightseeing-014':[38,29,44,9],
+  'sightseeing-015':[37,19,45,10], 'sightseeing-016':[29,30,35,8], 'sightseeing-017':[26,31,40,8],
+  'stay-001':[27,30,37,11], 'stay-003':[28,35,55,13], 'stay-004':[31,38,32,7], 'stay-005':[38,38,43,8],
+  'stay-006':[34,34,32,10], 'stay-007':[37,34,33,10], 'stay-008':[27,34,56,9], 'stay-009':[29,33,53,10],
+  'stay-010':[46,40,32,10], 'stay-011':[43,38,27,10],
+  'stay-012':[39,41,25,8], 'stay-013':[40,23,27,24], 'stay-014':[39,20,23,24], 'stay-015':[33,25,52,14], 'stay-016':[35,43,60,11,-6],
+  'transport-001':[27,28,43,9], 'transport-004':[30,35,41,7], 'transport-016':[32,24,29,10],
+};
+/* The box that matches the picture on screen: the Commons box for a Commons photo, PHOTO_BOX for your own file */
+function wordBoxOf(img){
+  const id = img.dataset.id, cr = PHOTO_CREDITS[id];
+  if(cr && cr.box && img.src === cr.src) return cr.box;
+  if(PHOTO_BOX[id] && !(cr && img.src === cr.src)) return PHOTO_BOX[id];
+  return null;
+}
 const byId = Object.fromEntries(CARDS.map(c => [c.id, c]));
 const catOf = c => CATS.find(x => x.id === c.cat);
 
@@ -1042,19 +1081,18 @@ function scene(c, mode='full'){
 const boxObserver = 'ResizeObserver' in window ? new ResizeObserver(es => es.forEach(e => placeWordBox(e.target))) : null;
 function photoLoaded(img){
   const id = img.dataset.id; photoFound.set(id, img.src);
-  const cr = PHOTO_CREDITS[id];
-  if(!cr || !cr.box || img.src !== cr.src) return;
+  if(!wordBoxOf(img)) return;
   placeWordBox(img);
   if(boxObserver) boxObserver.observe(img);   // the frame can change size later (window resize, phone/desktop layout)
 }
 function placeWordBox(img){
-  const cr = PHOTO_CREDITS[img.dataset.id];
-  if(!img.isConnected || !cr || !cr.box || img.src !== cr.src || !img.naturalWidth){ if(boxObserver && !img.isConnected) boxObserver.unobserve(img); return; }
+  const wb = wordBoxOf(img);
+  if(!img.isConnected || !wb || !img.naturalWidth){ if(boxObserver && !img.isConnected) boxObserver.unobserve(img); return; }
   img.style.objectPosition = '50% 50%';   // the math below assumes the photo is centred (object-fit: contain)
   const W = img.clientWidth, H = img.clientHeight, nw = img.naturalWidth, nh = img.naturalHeight;
   if(!W || !H || !nw) return;
   const a = nw/nh, cw = a > W/H ? W : H*a, ch = a > W/H ? W/a : H, ox = (W-cw)/2, oy = (H-ch)/2;   // object-fit: contain
-  const [x,y,w,h] = cr.box.slice(0,4).map(v => v/100), skew = cr.box[4] || 0;
+  const [x,y,w,h] = wb.slice(0,4).map(v => v/100), skew = wb[4] || 0;
   const bx = ox + x*cw, by = oy + y*ch, bw = w*cw, bh = h*ch, cx = bx + bw/2, cy = by + bh/2;
   const full = img.dataset.mode === 'full';
   const tall = bh + bw*Math.abs(Math.tan(skew*Math.PI/180));   // vertical extent of a skewed box
