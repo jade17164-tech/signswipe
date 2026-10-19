@@ -407,6 +407,8 @@ img.ph-main{object-fit:contain!important}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-weight:800;font-size:14px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shot i{position:absolute;top:6px;right:6px;padding:2px 7px;border-radius:9px;background:#FFE14D;color:#000;font-style:normal;font-size:11px;font-weight:800}
+.tu-words{margin:4px 0 12px}.tu-words b{display:block;font-size:14px;color:var(--ink2);margin-bottom:8px}
+.tu-words div{display:flex;flex-wrap:wrap;gap:8px}
 .tu-cats{flex-direction:column;gap:10px}.tu-cats b,.my-move b{font-size:15px}
 .tu-cats div,.my-move div{display:flex;flex-wrap:wrap;gap:8px}
 .my-move{display:flex;flex-direction:column;gap:10px;margin-top:16px}
@@ -1182,7 +1184,7 @@ function placeWordBox(img){
   const full = img.dataset.mode === 'full';
   const tall = bh + bw*Math.abs(Math.tan(skew*Math.PI/180));   // vertical extent of a skewed box
   const whole = full && !!img.closest('#deck,.ob-zoom,.ob-card');   // study cards open on the whole photo; the learner zooms by hand
-  const z = whole ? 1 : Math.max(1, Math.min(2.4, (full?.7:.85)*W/bw, (full?.26:.6)*H/tall));
+  const z = whole ? 1 : Math.max(1, Math.min(img.dataset.box ? 1.5 : 2.4, (full?.7:.85)*W/bw, (full?.26:.6)*H/tall));
   const tx = whole ? cx : W/2, ty = whole ? cy : H*(full ? .33 : .5);
   img.style.transformOrigin = cx+'px '+cy+'px';
   img.style.transform = 'translate('+(tx-cx)+'px,'+(ty-cy)+'px) scale('+z+')';
@@ -1357,7 +1359,7 @@ const I18N = {
     'tu.opp':'Opposite','tu.notInDeck':'not in cards yet','tu.use':'Use it',
     'tu.save':'Save to my cards','tu.saved':'Saved','tu.study':v=>`Study ${v.n} related words`,'tu.unknownEn':'Not in the cards yet',
     'tu.guess':'Word pieces','tu.offNote':'It isn’t one of the 120 cards yet.','tu.sameChar':'Cards with the same letters','tu.sameCharTip':'The same letter can mean different things in different words, so use these as hints only.','tu.note':'Prototype: explanations come from prepared card data. The real app reads your photo with a vision AI model.',
-    'tu.askT':'Which word do you want to learn?','tu.askD':'Type the Korean you see in the photo. On the shared app link, the AI tutor reads it for you.','tu.fix':'Wrong word?','scan.mine':'My sign photos','scan.mineSub':'Photos the AI tutor read are kept here, on this phone.','my.add':'Add to my cards','my.added':v=>`Added to ${v.cat}`,'my.moved':v=>`Moved to ${v.cat}`,'my.pick':'Which category should it go in?','my.moveT':'Move to another category','my.isCard':'Card','my.full':'Storage is full, so the photo was not kept.',
+    'tu.askT':'Which word do you want to learn?','tu.askD':'Type the Korean you see in the photo. On the shared app link, the AI tutor reads it for you.','tu.fix':'Wrong word?','tu.otherWords':'Other words on this photo','scan.mine':'My sign photos','scan.mineSub':'Photos the AI tutor read are kept here, on this phone.','my.add':'Add to my cards','my.added':v=>`Added to ${v.cat}`,'my.moved':v=>`Moved to ${v.cat}`,'my.pick':'Which category should it go in?','my.moveT':'Move to another category','my.isCard':'Card','my.full':'Storage is full, so the photo was not kept.',
     'tu.ask':'Explain','tu.askPh':'e.g. 약국','tu.needKo':'Type a Korean word (Hangul)','tu.aria':'AI tutor explanation','tu.open':v=>`Ask the AI tutor about ${v.ko}`,
     'tu.back':'Back',
     'rule.tense':'Tensing','rule.liaison':'Linking','rule.nasal':'Nasal sound','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'L + L','rule.aspirate':'Aspiration',
@@ -1441,7 +1443,7 @@ const I18N = {
     'tu.opp':'반대말','tu.notInDeck':'카드에 없음','tu.use':'이렇게 써요',
     'tu.save':'내 카드에 저장','tu.saved':'저장됨','tu.study':v=>`가족 단어 ${v.n}개 학습`,'tu.unknownEn':'아직 카드에 없는 단어',
     'tu.guess':'글자 풀이','tu.offNote':'아직 120장 카드에는 없는 단어예요.','tu.sameChar':'같은 글자가 들어간 카드','tu.sameCharTip':'같은 글자라도 단어마다 뜻이 다를 수 있어요. 힌트로만 봐 주세요.','tu.note':'프로토타입: 미리 준비한 카드 데이터로 설명해요. 실제 앱에서는 비전 AI 모델이 사진을 읽어요.',
-    'tu.askT':'어떤 단어가 궁금하세요?','tu.askD':'사진 속 한국어를 입력해 주세요. 공유 링크로 열면 AI 선생님이 직접 읽어 줘요.','tu.fix':'잘못 읽었나요?','scan.mine':'내가 찍은 간판','scan.mineSub':'AI 선생님이 읽은 사진이 이 휴대폰에 모여요.','my.add':'내 카드에 추가','my.added':v=>`‘${v.cat}’에 추가했어요`,'my.moved':v=>`‘${v.cat}’(으)로 옮겼어요`,'my.pick':'어느 카테고리에 넣을까요?','my.moveT':'다른 카테고리로 옮기기','my.isCard':'카드','my.full':'저장 공간이 꽉 차서 사진을 보관하지 못했어요.',
+    'tu.askT':'어떤 단어가 궁금하세요?','tu.askD':'사진 속 한국어를 입력해 주세요. 공유 링크로 열면 AI 선생님이 직접 읽어 줘요.','tu.fix':'잘못 읽었나요?','tu.otherWords':'사진 속 다른 단어','scan.mine':'내가 찍은 간판','scan.mineSub':'AI 선생님이 읽은 사진이 이 휴대폰에 모여요.','my.add':'내 카드에 추가','my.added':v=>`‘${v.cat}’에 추가했어요`,'my.moved':v=>`‘${v.cat}’(으)로 옮겼어요`,'my.pick':'어느 카테고리에 넣을까요?','my.moveT':'다른 카테고리로 옮기기','my.isCard':'카드','my.full':'저장 공간이 꽉 차서 사진을 보관하지 못했어요.',
     'tu.ask':'설명','tu.askPh':'예: 약국','tu.needKo':'한글 단어를 입력해 주세요','tu.aria':'AI 선생님 설명','tu.open':v=>`${v.ko}, AI 선생님에게 묻기`,
     'tu.back':'뒤로',
     'rule.tense':'된소리되기','rule.liaison':'연음','rule.nasal':'비음화','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'유음화','rule.aspirate':'거센소리되기',
@@ -1876,19 +1878,50 @@ async function readSign(file){
   if(!sample || !file) return null;
   const caps = await sample.limits().catch(() => null);
   if(!caps || !caps.images) return null;
-  const r = await sample.json('This photo was taken by a tourist in South Korea. Find the main Korean word or phrase on the sign: the largest Korean lettering. '
-    + 'Reply with only JSON like {"word":"약국","en":"Pharmacy","box":[30,22,40,12]}. '
-    + '"word" is the Korean exactly as written (Hangul, keep spaces, no other characters). "en" is a short English meaning. '
-    + '"box" is the bounding box of that word as [left, top, width, height] in percent of the image width and height. '
-    + '"cat" is where this sign belongs, one of: food, transport, shopping, health, facilities, sightseeing, stay. '
-    + 'Read each Hangul syllable carefully; similar letters are easy to confuse (ㅎ/ㅇ, ㅂ/ㅍ, ㄱ/ㅋ, ㅓ/ㅏ). '
-    + 'These are common Korean sign words; if the sign shows one of them, use its exact spelling: ' + CARDS.map(c => c.ko).join(', ') + '. '
-    + 'If there is no Korean text, reply {"word":null}.', {images:file, modelTier:'quick'});
-  const word = r && typeof r.word === 'string' ? (r.word.match(/[가-힣 ]/g) || []).join('').trim().slice(0, 20) : '';
-  if(!word) return null;
-  const box = Array.isArray(r.box) && r.box.length === 4 && r.box.every(v => Number.isFinite(+v)) ? r.box.map(v => Math.max(0, Math.min(100, +v))) : null;
+  // send a copy of known size so the box can come back in pixels, which Claude places far better than percentages
+  const url = URL.createObjectURL(file);
+  let blob, W, H;
+  try{
+    const im = await new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = url; });
+    const k = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight)), cv = document.createElement('canvas');
+    W = cv.width = Math.round(im.naturalWidth*k); H = cv.height = Math.round(im.naturalHeight*k);
+    cv.getContext('2d').drawImage(im, 0, 0, W, H);
+    blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .88));
+  } finally { URL.revokeObjectURL(url); }
+  if(!blob) return null;
+  const r = await sample.json(`This photo (${W}×${H} pixels) was taken by a tourist in South Korea. Read every Korean word or short phrase on it (up to 8), largest lettering first. `
+    + 'Reply with only JSON like {"cat":"health","items":[{"word":"약국","en":"Pharmacy","box":[410,300,820,470],"desc_ko":"약을 파는 곳이에요. 초록 십자가 표시를 찾으세요.","desc_en":"A shop that sells medicine; look for the green cross.","ex_ko":"약국이 어디예요?","ex_en":"Where is the pharmacy?"}]}. '
+    + '"word": the Korean exactly as written (Hangul, keep spaces, no other characters); one item per word or phrase, no duplicates, skip single loose syllables. Read each syllable carefully; similar letters are easy to confuse (ㅎ/ㅇ, ㅂ/ㅍ, ㄱ/ㅋ, ㅓ/ㅏ). '
+    + `"box": [left, top, right, bottom] in pixels of this ${W}×${H} image, tight around only the letters of that word. `
+    + '"en": a short English meaning. "desc_ko" / "desc_en": one short sentence each on what it is and where a traveller meets it. "ex_ko" / "ex_en": one short everyday Korean sentence using the word, and its English. '
+    + '"cat": where the main sign belongs, one of food, transport, shopping, health, facilities, sightseeing, stay. '
+    + 'These are common sign words; if the photo shows one of them, use its exact spelling: ' + CARDS.slice(0, 120).map(c => c.ko).join(', ') + '. '
+    + 'If there is no Korean text, reply {"items":[]}.', {images:blob, modelTier:'default', effort:'low'});
+  const str = (v, n) => typeof v === 'string' ? v.trim().slice(0, n) : '';
+  const items = [];
+  for(const it of (r && Array.isArray(r.items) ? r.items : []).slice(0, 8)){
+    const word = it && typeof it.word === 'string' ? (it.word.match(/[가-힣 ]/g) || []).join('').trim().slice(0, 20) : '';
+    if(!word || items.some(x => x.word === word)) continue;
+    let box = null;
+    if(Array.isArray(it.box) && it.box.length === 4 && it.box.every(v => Number.isFinite(+v))){
+      let [x1, y1, x2, y2] = it.box.map(Number); if(x2 < x1) [x1, x2] = [x2, x1]; if(y2 < y1) [y1, y2] = [y2, y1];
+      const px = (x2 - x1) * .08, py = (y2 - y1) * .15;   // a little room around the letters
+      x1 = Math.max(0, x1 - px); y1 = Math.max(0, y1 - py); x2 = Math.min(W, x2 + px); y2 = Math.min(H, y2 + py);
+      if(x2 - x1 > 4 && y2 - y1 > 4) box = [x1/W*100, y1/H*100, (x2-x1)/W*100, (y2-y1)/H*100].map(v => Math.round(v*10)/10);
+    }
+    const desc = str(it.desc_ko, 120) || str(it.desc_en, 160) ? {ko:str(it.desc_ko, 120), en:str(it.desc_en, 160)} : null;
+    const phrase = str(it.ex_ko, 60) ? [str(it.ex_ko, 60), str(it.ex_en, 100)] : null;
+    items.push({word, en:str(it.en, 60), box, desc, phrase});
+  }
+  if(!items.length) return null;
   const cat = CATS.some(c => c.id === r.cat) ? r.cat : null;
-  return {word, en: typeof r.en === 'string' ? r.en.slice(0, 60) : '', box, cat};
+  return {...items[0], cat, items};
+}
+/* Show one of the words read from the learner's photo */
+function useItem(cur, it){
+  const c = byKo(it.word);
+  if(!c && it.en) OFF_WORDS[it.word] = {en:it.en, piece:null, desc:it.desc, phrase:it.phrase};   // what Claude said about a word outside the cards
+  Object.assign(cur, {word:c ? c.ko : it.word, cardId:c ? c.id : null, box:it.box, en:it.en, desc:it.desc, phrase:it.phrase});
 }
 function showOwnBox(){   // draw the found word's box on the learner's photo and offer a correction
   const img = $('.tu-photo img.ph-main', layer); if(!img || !TU.cur.box) return;
@@ -1913,9 +1946,7 @@ function openTutor(o){
     readSign(cur.file).catch(() => null).then(async found => {
       if(!alive()) return;
       if(found){
-        const c = byKo(found.word);
-        if(!c && found.en && !OFF_WORDS[found.word]) OFF_WORDS[found.word] = {en:found.en, piece:null};   // meaning for words outside the 120 cards
-        Object.assign(cur, {word:c ? c.ko : found.word, cardId:c ? c.id : null, box:found.box, en:found.en, sug:found.cat, ocr:true});
+        useItem(cur, found); Object.assign(cur, {sug:found.cat, items:found.items, ocr:true});
         await keepShot(cur);   // into "My sign photos" before the footer is drawn, so it can offer "Add to my cards"
         if(!alive()) return;
       }
@@ -2019,11 +2050,12 @@ function tutorBody(cur){
   const bubble = c ? (cur.photo ? t('tu.found',{ko:c.ko, en:c.en}) : t('tu.about',{ko:c.ko, en:c.en})) + say
     : ow ? t('tu.about',{ko:escH(w), en:ow.en}) + say + ' ' + t('tu.offNote') : t('tu.unknown',{ko:escH(w)});
   let h = `<div class="tu-bubble tu-in"><span class="tu-av" aria-hidden="true">AI</span><p>${bubble}</p></div>`;
+  if(cur.items && cur.items.length > 1) h += `<div class="tu-words tu-in"><b>${t('tu.otherWords')}</b><div>${cur.items.map((it, i) => `<button class="cat-chip ${it.word === w ? 'on' : ''}" data-act="tu-item" data-arg="${i}" lang="ko">${escH(it.word)}</button>`).join('')}</div></div>`;
   // 1. the word
   const kind = c ? (KIND[c.kind||'sign'] || KIND.sign) : null;
   h += `<section class="tu-card tu-in" style="animation-delay:${(++n)*90}ms">${c ? `<div class="ans-kind">${lang()==='ko' ? kind[0] : kind[1].toUpperCase()}</div>` : ''}
     <div class="ans-head"><div><div class="ans-ko" lang="ko">${escH(w)}</div>${c && r ? `<div class="ans-rom">${c.rom}</div>` : ''}</div>${tts(w, 24)}</div>
-    <div class="ans-en">${c ? c.en : ow ? ow.en : t('tu.unknownEn')}</div>${c ? `<p class="ans-desc">${descOf(c)}</p>` : ''}</section>`;
+    <div class="ans-en">${c ? c.en : ow ? ow.en : t('tu.unknownEn')}</div>${c ? `<p class="ans-desc">${descOf(c)}</p>` : ow && ow.desc ? `<p class="ans-desc">${escH(lang()==='ko' ? ow.desc.ko || ow.desc.en : ow.desc.en || ow.desc.ko)}</p>` : ''}</section>`;
   // 2. real pronunciation and the rules behind it
   h += sec('🔊', t('tu.pron'), `<div class="pron"><b lang="ko">[${escH(pron)}]</b><span>${escH(romanizeSound(pron))}</span></div>`
     + (rules.length ? rules.map(x => `<div class="rule"><div class="rule-h"><span>${t('rule.'+x.id)}</span><span lang="ko">${escH(x.from)} → [${escH(x.to)}]</span></div><p>${t('ruleD.'+x.id)}</p></div>`).join('')
@@ -2054,7 +2086,8 @@ function tutorBody(cur){
     h += sec('↔️', t('tu.opp'), `<div class="fam-list">${oc ? `<button class="wchip" data-act="tu-word" data-arg="${oc.id}"><b lang="ko">${oc.ko}</b><small>${oc.en}</small></button>`
       : `<div class="wchip out"><b lang="ko">${op}</b><small>${OFF_DECK[op] || ''} · ${t('tu.notInDeck')}</small></div>`}</div>`); }
   // 7. a sentence to use it in
-  if(c && c.phrase) h += sec('💬', t('tu.use'), `<div class="phrase"><span><span class="ph-ko" lang="ko">${c.phrase[0]}</span><span class="ph-en">${c.phrase[1]}</span></span>${tts(c.phrase[0], 20)}</div>`);
+  const ph = c ? c.phrase : ow && ow.phrase;
+  if(ph) h += sec('💬', t('tu.use'), `<div class="phrase"><span><span class="ph-ko" lang="ko">${escH(ph[0])}</span><span class="ph-en">${escH(ph[1] || '')}</span></span>${tts(ph[0], 20)}</div>`);
   return h + `<p class="tu-note">${t('tu.note')}</p>${c ? photoCredit(c).replace('ans-credit', 'ans-credit tu-note') : ''}`;
 }
 
@@ -2563,6 +2596,9 @@ $('#screen').addEventListener('click', async e=>{
     case 'tu-word': openTutor({cardId:arg, from:TU?TU.from:route, instant:true, push:true}); break;
     case 'tu-back': tutorBack(); break;
     case 'tu-pick': tutorAnswer(arg); break;
+    case 'tu-item': {   // switch the explanation to another word read on the photo
+      const it = TU && TU.cur.items && TU.cur.items[+arg]; if(!it) break;
+      useItem(TU.cur, it); TU.cur.picking = false; tutorRender(false); $('.tu-scroll', layer).scrollTop = 0; break; }
     case 'my-add': { if(TU){ TU.cur.picking = true; const ft = $('.tu-foot', layer); if(ft) ft.outerHTML = tutorFoot(TU.cur); } break; }
     case 'my-cat': { const [id, cat] = arg.split('|'); if(TU) TU.cur.picking = false; addMyCard(id, cat); break; }
     case 'my-shot': openShot(arg); break;
@@ -2628,7 +2664,7 @@ async function keepShot(cur){
   if(!cur.file || !cur.word) return;
   const id = 'my-' + Date.now().toString(36);
   try{ shotPhotos[id] = await shrinkPhoto(cur.file); }catch(e){ return; }
-  store.shots = [{id, w:cur.word, en:cur.en || '', box:cur.box || null, sug:cur.sug || null, card:false}, ...(store.shots || [])];
+  store.shots = [{id, w:cur.word, en:cur.en || '', box:cur.box || null, sug:cur.sug || null, desc:cur.desc || null, phrase:cur.phrase || null, items:cur.items || null, card:false}, ...(store.shots || [])];
   const extra = store.shots.filter(x => !x.card).slice(24);   // keep the 24 newest plain photos; card photos stay
   extra.forEach(x => delete shotPhotos[x.id]);
   store.shots = store.shots.filter(x => !extra.includes(x));
@@ -2639,8 +2675,8 @@ const MY_CAT = {id:'mine', name:'My signs', ko:'내가 찍은 간판', emoji:'',
 CAT_IC.mine = 'camera';
 function registerMyCard(x){
   if(byId[x.id] || !shotPhotos[x.id]) return;
-  const c = {id:x.id, cat:x.cat || 'mine', ko:x.w, rom:romanizeSound(pronounce(x.w).pron), en:x.en || x.w, desc:'A sign you photographed yourself.', parts:[], phrase:null, photo:shotPhotos[x.id]};
-  CARDS.push(c); byId[c.id] = c; DESC_KO[c.id] = '내가 직접 찍은 간판이에요.';
+  const c = {id:x.id, cat:x.cat || 'mine', ko:x.w, rom:romanizeSound(pronounce(x.w).pron), en:x.en || x.w, desc:(x.desc && x.desc.en) || 'A sign you photographed yourself.', parts:[], phrase:x.phrase || null, photo:shotPhotos[x.id]};
+  CARDS.push(c); byId[c.id] = c; DESC_KO[c.id] = (x.desc && x.desc.ko) || '내가 직접 찍은 간판이에요.';
   if(x.box) PHOTO_BOX[c.id] = x.box;
   syncMyCat();
 }
@@ -2652,6 +2688,7 @@ const catChips = (id, cur) => [...CATS.filter(c => c !== MY_CAT), MY_CAT].map(c 
 function addMyCard(id, cat){
   const x = (store.shots || []).find(y => y.id === id); if(!x) return;
   if(x.card){ moveMyCard(id, cat); return; }
+  if(TU && TU.cur.shotId === id) Object.assign(x, {w:TU.cur.word, en:TU.cur.en || x.en, box:TU.cur.box, desc:TU.cur.desc || null, phrase:TU.cur.phrase || null});   // the word on screen, if another one was chosen
   x.card = true; x.cat = cat || 'mine'; registerMyCard(x); save(); toast(t('my.added', {cat:catName(CATS.find(c => c.id === x.cat))}));
   if(TU && TU.cur.shotId === id){ TU.cur.cardId = id; const ft = $('.tu-foot', layer); if(ft) ft.outerHTML = tutorFoot(TU.cur); }
 }
@@ -2663,8 +2700,10 @@ function moveMyCard(id, cat){   // put an own card into another category
 }
 function openShot(id){
   const x = (store.shots || []).find(y => y.id === id); if(!x || !shotPhotos[id]) return;
-  if(!x.card && x.en && !byKo(x.w) && !OFF_WORDS[x.w]) OFF_WORDS[x.w] = {en:x.en, piece:null};
+  if(!x.card && x.en && !byKo(x.w)) OFF_WORDS[x.w] = {en:x.en, piece:null, desc:x.desc, phrase:x.phrase};
+  if(x.items) x.items.forEach(it => { if(!byKo(it.word) && it.en && !OFF_WORDS[it.word]) OFF_WORDS[it.word] = {en:it.en, piece:null, desc:it.desc, phrase:it.phrase}; });
   openTutor({img:shotPhotos[id], word:x.card ? null : x.w, cardId:x.card ? id : null, box:x.box, shotId:id, photo:true, instant:true, from:'scan'});
+  if(TU && x.items && !x.card){ TU.cur.items = x.items; tutorRender(false); }
 }
 
 $('#nReset').onclick = ()=>{ try{localStorage.removeItem(KEY);}catch(e){} store=DEFAULTS(); obStep=0; go('onboarding'); };
