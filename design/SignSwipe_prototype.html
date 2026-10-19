@@ -259,9 +259,11 @@ img.ph-main{object-fit:contain!important}
 
 /* ===== Onboarding ===== */
 .ob{position:absolute;inset:0;background:var(--surface);display:flex;flex-direction:column;padding:calc(var(--st) + 8px) 24px calc(var(--sb) + 16px)}
-.ob-top{display:flex;justify-content:flex-end;height:44px}
+.ob-top{display:flex;justify-content:space-between;align-items:center;height:44px}
+.ob-back{display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;color:var(--ink)}
 .ob-skip{font-weight:600;color:var(--ink2);padding:0 8px;height:44px}
 .ob-vis{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.ob-vis>.mini,.ob-card{height:min(460px,94%);width:auto;aspect-ratio:11/16;max-width:100%}   /* tutorial photo fills the free space, like the real study card */
 .mini{position:relative;width:220px;height:320px;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(17,24,39,.25);background:#222}
 .mini svg{position:absolute;inset:0;width:100%;height:100%}
 .mini-ans{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:16px;padding:12px 14px}
@@ -269,8 +271,18 @@ img.ph-main{object-fit:contain!important}
 .mini-ans span{font-size:13px;color:var(--ink2)}
 .mini-ans strong{display:block;font-size:16px;margin-top:2px}
 .mini-pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.92);border-radius:16px;padding:6px 12px;font-size:12px;font-weight:600}
-.ob-swipe{display:flex;flex-direction:column;align-items:center;gap:14px}
-.ob-row{display:flex;align-items:center;gap:6px}   /* arrows sit beside the card, not on it */
+.ob-card{position:relative}
+.ob-card>.mini{width:100%!important;height:100%!important}
+.ob-card{margin-top:14px}
+/* arrows sit on the photo's edges, pointing the way the card goes; labels stay outside the photo */
+.ob-card .ob-arrow{position:absolute;width:auto}
+.ob-card .ob-arrow i{width:46px;height:46px;font-size:24px}
+.ob-card .ob-arrow span{max-width:72px;text-align:center}
+.ob-card .ob-arrow.u span{max-width:none;white-space:nowrap}
+.ob-card .ob-arrow.l{left:0;top:50%;transform:translate(-50%,-23px)}
+.ob-card .ob-arrow.r{right:0;top:50%;transform:translate(50%,-23px)}
+.ob-card .ob-arrow.u{top:0;left:50%;flex-direction:row;transform:translate(-23px,-50%)}
+.ob-card .ob-arrow.u span{transform:translateY(-14px)}
 .ob-arrow{position:relative;z-index:2;width:84px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:14px;text-align:center;line-height:1.25}
 .ob-arrow i{display:grid;place-items:center;width:58px;height:58px;border-radius:29px;color:#fff;font-style:normal;font-size:28px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .ob-arrow span{padding:3px 8px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
@@ -1112,7 +1124,7 @@ function placeWordBox(img){
   const bx = ox + x*cw, by = oy + y*ch, bw = w*cw, bh = h*ch, cx = bx + bw/2, cy = by + bh/2;
   const full = img.dataset.mode === 'full';
   const tall = bh + bw*Math.abs(Math.tan(skew*Math.PI/180));   // vertical extent of a skewed box
-  const whole = full && !!img.closest('#deck,.ob-zoom');   // study cards open on the whole photo; the learner zooms by hand
+  const whole = full && !!img.closest('#deck,.ob-zoom,.ob-card');   // study cards open on the whole photo; the learner zooms by hand
   const z = whole ? 1 : Math.max(1, Math.min(2.4, (full?.7:.85)*W/bw, (full?.26:.6)*H/tall));
   const tx = whole ? cx : W/2, ty = whole ? cy : H*(full ? .33 : .5);
   img.style.transformOrigin = cx+'px '+cy+'px';
@@ -1227,7 +1239,7 @@ const I18N = {
     'hint.back':'<span class="k">← Know it</span>&nbsp;·&nbsp;<span class="l">Still learning →</span>',
     'ob.t4':'Zoom with two fingers','ob.d4':'Spread to zoom in, pinch to zoom out. Drag to move a zoomed photo; to go on, zoom out or tap ✓ / ✗.','ob.pinch':'Two-finger zoom',
     'ob.t3':'Swipe to sort','ob.d3':'Left if you know it, right if you’re still learning. Cards you miss come back for review.',
-    'ob.still':'Still learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.next':'Next','ob.start':'Start learning',
+    'ob.still':'Still learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.back':'Back','ob.next':'Next','ob.start':'Start learning',
     'ob.aria':v=>`Tutorial step ${v.i} of 3`,
     'home.streak':v=>`${v.n} day streak`,'home.title':'Ready to read<br>Korean words in Korea?','home.sub':'Signs, menus, labels and notices \u2014 3 minutes at a time.',
     'home.today':'Today’s cards','home.meta':v=>`${v.size} cards · about ${v.min} min`,'home.start':'Start',
@@ -1310,7 +1322,7 @@ const I18N = {
     'hint.back':'<span class="k">← 알아요</span>&nbsp;·&nbsp;<span class="l">아직 몰라요 →</span>',
     'ob.t4':'두 손가락으로 확대·축소','ob.d4':'벌리면 확대, 오므리면 축소돼요. 확대한 사진은 끌어서 움직이고, 다음 카드로 가려면 축소하거나 ✓ / ✗ 버튼을 눌러요.','ob.pinch':'두 손가락으로 확대',
     'ob.t3':'스와이프로 분류하기','ob.d3':'알면 왼쪽, 아직 모르면 오른쪽으로 넘기세요. 모르는 카드는 나중에 다시 나와요.',
-    'ob.still':'아직 몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.next':'다음','ob.start':'학습 시작',
+    'ob.still':'아직 몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.back':'이전','ob.next':'다음','ob.start':'학습 시작',
     'ob.aria':v=>`튜토리얼 ${v.i} / 3단계`,
     'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국 곳곳의 한국어 단어,<br>읽어 볼까요?','home.sub':'간판, 메뉴판, 라벨, 안내문까지 하루 3분이면 돼요.',
     'home.today':'오늘의 카드','home.meta':v=>`${v.size}장 · 약 ${v.min}분`,'home.start':'시작',
@@ -1532,17 +1544,17 @@ function viewOnboarding(){
      t:t('ob.t1'), d:t('ob.d1')},
     {vis:`<div class="mini">${scene(pharm,'full')}<div class="dim" style="opacity:1"></div><div class="mini-ans"><b lang="ko">약국</b><span>yakguk</span><strong>Pharmacy</strong></div></div>`,
      t:t('ob.t2'), d:t('ob.d2')},
-    {vis:`<div class="ob-swipe"><div class="ob-arrow u"><i>↑</i><span>${t('ob.save')}</span></div>
-        <div class="ob-row"><div class="ob-arrow l"><i>←</i><span>${t('ob.know')}</span></div>
-        <div class="mini ob-mini-move" style="width:150px;height:220px">${scene(byId['food-001'],'full')}</div>
-        <div class="ob-arrow r"><i>→</i><span>${t('ob.still')}</span></div></div></div>`,
+    {vis:`<div class="ob-card"><div class="mini ob-mini-move">${scene(byId['food-001'],'full')}<div class="dim" style="opacity:.35"></div></div>
+        <div class="ob-arrow u"><i>↑</i><span>${t('ob.save')}</span></div>
+        <div class="ob-arrow l"><i>←</i><span>${t('ob.know')}</span></div>
+        <div class="ob-arrow r"><i>→</i><span>${t('ob.still')}</span></div></div>`,
      t:t('ob.t3'), d:t('ob.d3')},
     {vis:`<div class="mini ob-zoom"><div class="photo">${scene(byId['food-001'],'full')}</div><i class="ob-finger a"></i><i class="ob-finger b"></i><div class="mini-pill">${t('ob.pinch')}</div></div>`,
      t:t('ob.t4'), d:t('ob.d4')},
   ];
   const s = steps[obStep], last = obStep===steps.length-1;
   return `<section class="ob" aria-label="${t('ob.aria',{i:obStep+1})}">
-    <div class="ob-top">${last?'':`<button class="ob-skip" data-act="ob-done">${t('ob.skip')}</button>`}</div>
+    <div class="ob-top">${obStep>0?`<button class="ob-back" data-act="ob-back" aria-label="${t('ob.back')}">${ico('back',26)}</button>`:'<span></span>'}${last?'':`<button class="ob-skip" data-act="ob-done">${t('ob.skip')}</button>`}</div>
     <div class="ob-vis">${s.vis}</div>
     <div class="ob-text"><h1 class="h1">${s.t}</h1><p class="sub">${s.d}</p></div>
     <div class="dots">${steps.map((_,i)=>`<i class="${i===obStep?'on':''}"></i>`).join('')}</div>
@@ -2433,6 +2445,7 @@ $('#screen').addEventListener('click', async e=>{
     case 'q-ai': openTutor({cardId:arg, from:'quiz', instant:true}); break;
     case 'q-wrong': startSession('retry', arg.split(',')); break;
     case 'ob-next': obStep++; render(); break;
+    case 'ob-back': obStep = Math.max(0, obStep-1); render(); break;
     case 'ob-done': store.onboardingDone=true; save(); obStep=0; go('home'); break;
   }
 });
