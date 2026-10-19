@@ -30,7 +30,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 /* ===== Stage & device frame ===== */
 #stage{height:100%;display:flex;align-items:center;justify-content:center;gap:48px;padding:16px}
 .device{position:relative;width:414px;height:868px;flex:none;border-radius:58px;background:#0c0d10;padding:12px;
-  box-shadow:0 0 0 2px #2a2c31 inset,0 30px 80px rgba(17,24,39,.28);transform-origin:center center}
+  box-shadow:0 0 0 2px #2a2c31 inset;transform-origin:center center}
 .screen{position:relative;width:390px;height:844px;border-radius:46px;overflow:hidden;background:var(--bg);isolation:isolate}
 .island{position:absolute;top:11px;left:50%;width:120px;height:34px;margin-left:-60px;background:#000;border-radius:20px;z-index:60}
 .statusbar{position:absolute;top:0;left:0;right:0;height:47px;display:flex;align-items:center;justify-content:space-between;
@@ -43,9 +43,9 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 .bare .statusbar,.bare .island,.bare #notes{display:none}
 
 /* ===== Notes panel (desktop only) ===== */
-#notes{width:300px;flex:none;font-size:14px;line-height:1.55;color:var(--ink2)}
+#notes{width:300px;flex:none;font-size:14px;line-height:1.55;color:#4a5260}
 #notes h2{font-size:20px;color:var(--ink);margin-bottom:4px}
-#notes h3{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--ink3);margin:22px 0 8px}
+#notes h3{font-size:15px;color:#3d4450;margin:22px 0 8px}
 #notes kbd{display:inline-block;min-width:26px;padding:2px 7px;border:1px solid #cfd4dc;border-bottom-width:2px;border-radius:6px;background:#fff;font:600 12px var(--font);text-align:center;color:var(--ink)}
 #notes li{list-style:none;display:flex;justify-content:space-between;padding:4px 0;border-bottom:1px dashed #d8dce3}
 #notes .nbtn{margin-top:10px;margin-right:6px;padding:8px 12px;border-radius:10px;background:#fff;border:1px solid #d8dce3;font-weight:600;font-size:13px;color:var(--ink)}
@@ -448,6 +448,35 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
 .sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 12px}
 .sec-h h2{font-size:19px;font-weight:800}
 .sec-h span{font-size:14px;font-weight:600;color:var(--ink3)}
+/* Home, direction C: warm near-black, lightness steps instead of borders, sign yellow only on today's figure */
+.page.hc{background:#0e0d0c;color:#fff;--hue:#FFE14D;--card:#181716;--raised:#2a2928;--muted:#b4b4b4;--faint:#949494}
+.hc + .tabbar{background:#0e0d0c;border-top-color:#1f1e1d}
+.hc + .tabbar .tab{color:#8a8a8a}.hc + .tabbar .tab.on{color:#fff}
+.hc-top{display:flex;justify-content:space-between;align-items:center;height:44px}
+.hc-top h1{font-size:22px;font-weight:800;letter-spacing:-.02em;margin:0}
+.hc-top span{font-size:14px;color:var(--muted)}
+.hc-deck{position:relative;display:block;width:100%;height:min(52vh,420px);margin-top:8px;text-align:left}
+.hc-back{position:absolute;inset:14px 18px -10px;border-radius:22px;background:var(--raised)}
+.hc-front{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:#000}
+.hc-cap{position:absolute;left:0;right:0;bottom:0;padding:14px 16px;background:rgba(0,0,0,.62);display:flex;justify-content:space-between;align-items:center;gap:8px;z-index:2}
+.hc-cap b{font-size:15px;font-weight:700}.hc-cap small{font-size:13px;color:var(--muted)}
+.hc-start{display:block;width:100%;height:52px;margin-top:24px;border-radius:999px;background:#fff;color:#000;font-size:16px;font-weight:800}
+.hc-start:active,.hc-row:active,.hc-deck:active{transform:scale(.98)}
+.hc-stats{margin-top:12px;background:var(--card);border-radius:20px;display:grid;grid-template-columns:repeat(3,1fr)}
+.hc-stats div{padding:14px 14px 12px}.hc-stats div+div{border-left:1px solid #242322}
+.hc-stats b{display:block;font-size:24px;font-weight:600;font-variant-numeric:tabular-nums}
+.hc-stats small{font-size:12px;color:var(--faint)}
+.hc-stats .hl b{color:var(--hue)}
+.hc-list{margin-top:12px;background:var(--card);border-radius:20px;padding:0 16px}
+.hc-row{display:flex;align-items:center;gap:10px;width:100%;min-height:54px;color:#fff;font-size:15px;font-weight:600;text-align:left}
+.hc-row+.hc-row{border-top:1px solid #242322}
+.hc-row span{flex:1}.hc-row small{color:var(--faint);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
+.hc-row>svg{color:#6b6b6b;flex:none}
+.hc-meter{display:block;width:44px;height:4px;border-radius:2px;background:#2e2d2c;overflow:hidden}
+.hc-meter i{display:block;height:100%;background:#d8d8d8}
+.hc-h{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:700;margin:26px 0 10px}
+.hc-h small{font-size:13px;color:var(--faint);font-weight:500}
+.hc .rc{background:#222}
 .rail3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .rc{position:relative;height:112px;border-radius:14px;overflow:hidden;background:#cfd8d2;text-align:left;transition:transform .15s}
 .rc>.tb{position:absolute;inset:0}
@@ -523,6 +552,25 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
   .coach{display:none}
   .reading .tu-scan{display:none}
 }
+/* ===== Direction C on every screen: warm near-black, lightness steps, white primary, sign yellow on data only ===== */
+.screen{--bg:#0e0d0c;--surface:#181716;--ink:#fff;--ink2:#b4b4b4;--ink3:#949494;--line:#2a2928;--mint-top:#0e0d0c;--mint-end:#0e0d0c;
+  --tone:#FFE14D;--tone-bg:#2a2928;--shadow:none;--brand:#fff;--know-bg:#1c2a20;--learn-bg:#2e1d16;--save-bg:#1a2238}
+.screen{color:var(--ink)}   /* body sets ink outside the screen; re-inherit the dark-theme ink inside it */
+.statusbar{color:#fff}
+.ob{background:var(--bg)}
+.btn.primary{color:#000}
+.tabbar{background:var(--bg);border-top-color:#1f1e1d}
+.tab{color:#8a8a8a}.tab.on{color:#fff}
+.bar,.split,.stages,.seg,.part,.tag,.rule,.wchip,.sugg button,.qz-n,.empty-ic{background:#2a2928}
+.wchip.out{background:var(--surface)}
+.wchip mark{color:#000}
+.switch{background:#3a3938}.switch[aria-checked=true]{background:#fff}.switch[aria-checked=true]::after{background:#0e0d0c}
+.mini-ans{background:var(--surface)}
+.mini-pill,.qz-sign>b{background:rgba(0,0,0,.72);color:#fff}
+.tu-ask input{background:#2a2928}
+.qz-sheet.ok{background:var(--know-bg)}
+.tts:not(.ai){color:#000}
+.qz-opt.ok{border-color:var(--know);box-shadow:none}.qz-badge.ok,.qz-sheet.ok .st span{background:var(--know)}.qz-sheet.ok .st{color:var(--know)}
 </style>
 </head>
 <body>
@@ -557,11 +605,11 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
       <li><span>되돌리기</span><span><kbd>Z</kbd></span></li>
       <li><span>발음 듣기</span><span><kbd>P</kbd></span></li>
       <li><span>학습 그만하기</span><span><kbd>Esc</kbd></span></li>
-      <li><span>사진 확대·축소</span><span>두 손가락 · 마우스 휠 · 🔍</span></li>
+      <li><span>사진 확대·축소</span><span>두 손가락 · 마우스 휠 · 돋보기 버튼</span></li>
       <li><span>확대 중 사진 이동</span><span>한 손가락으로 끌기</span></li>
     </ul>
     <h3>AI 간판 선생님 (v1.8)</h3>
-    <div>하단 가운데 📷 <b>찍기</b> 탭에서 간판 사진을 찍거나 거리 사진 예시를 누르면, AI 선생님이 뜻·실제 발음(규칙)·단어 가족·헷갈리는 단어·반대말을 알려 줘요. 학습 중 정답 패널의 ✨ 버튼으로도 열 수 있어요. 시연용이라 설명은 카드 데이터와 발음 규칙 엔진으로 만들어요.</div>
+    <div>하단 가운데 <b>찍기</b> 탭에서 간판 사진을 찍거나 거리 사진 예시를 누르면, AI 선생님이 뜻·실제 발음(규칙)·단어 가족·헷갈리는 단어·반대말을 알려 줘요. 학습 중 정답 패널의 AI 버튼으로도 열 수 있어요. 시연용이라 설명은 카드 데이터와 발음 규칙 엔진으로 만들어요.</div>
     <h3>데모</h3>
     <div>학습 기록은 이 브라우저에 저장돼요. 지금은 AI 이미지·그림을 쓰고, 카드에 <code>photo</code> 경로를 적으면 실사진으로 바뀌어요 (docs/photo-guide.md).</div>
     <button class="nbtn" id="nReset">데모 데이터 초기화</button><button class="nbtn" id="nOnb">튜토리얼 보기</button>
@@ -1247,7 +1295,7 @@ const I18N = {
     'home.hi':'Hello!','home.h':v=>`Ready to read<br>${v.n} <mark class="hl">signs</mark> today?`,'home.goal':'Today’s goal','home.goalN':v=>`${v.k} / ${v.n} cards`,
     'home.go':'Start learning','home.continue':'Keep going','home.done':'Goal done! One more round','home.todaySigns':'Signs you learned today','home.preview':'Signs you’ll learn',
     'home.cnt':v=>plural(v.n,'card'),'home.reviewTile':'Review','home.savedTile':'Saved',
-    'home.quizT':'Sign quiz','home.quizS':v=>v.n?`Check the ${plural(v.n,'card')} you learned today`:'10 questions to check what you really know','res.quiz':'Check with a quiz',
+    'home.quizT':'Sign quiz','home.brand':'SignSwipe','home.next':'Next card · Can you read it?','home.dueOf':v=>`${v.n} to review`,'home.left':v=>`${v.n} left`,'home.todayOf':v=>`Today / ${v.n}`,'home.knownLbl':'Known words','home.dueLbl':'To review','home.quizShort':'10 questions','home.aiT':'AI sign tutor','home.aiShort':'Snap and ask','home.quizS':v=>v.n?`Check the ${plural(v.n,'card')} you learned today`:'10 questions to check what you really know','res.quiz':'Check with a quiz',
     'quiz.aria':'Sign quiz','quiz.leave':'Leave quiz','quiz.kMean':'Meaning','quiz.kPron':'Pronunciation','quiz.kEnKo':'English → Korean',
     'quiz.qMean':'What does this sign mean?','quiz.qPron':'Listen, then pick<br>how it really sounds','quiz.qEnKo':v=>`How is <mark class="hl">${v.en}</mark><br>written on Korean signs?`,
     'quiz.chosenIs':v=>`The one you picked, <b lang="ko">${v.ko}</b>, means ${v.en}.`,
@@ -1330,7 +1378,7 @@ const I18N = {
     'home.hi':'안녕하세요','home.h':v=>`오늘도 <mark class="hl">간판</mark><br>${v.n}장 읽어 볼까요?`,'home.goal':'오늘의 목표','home.goalN':v=>`${v.k} / ${v.n}장`,
     'home.go':'학습 시작','home.continue':'이어서 학습하기','home.done':'목표 달성! 한 번 더','home.todaySigns':'오늘 배운 간판','home.preview':'이런 간판을 배워요',
     'home.cnt':v=>`${v.n}장`,'home.reviewTile':'복습','home.savedTile':'저장한 카드',
-    'home.quizT':'간판 퀴즈','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'10문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
+    'home.quizT':'간판 퀴즈','home.brand':'간판스와이프','home.next':'다음 카드 · 읽을 수 있나요?','home.dueOf':v=>`복습 ${v.n}장`,'home.left':v=>`${v.n}장 남음`,'home.todayOf':v=>`오늘 / ${v.n}장`,'home.knownLbl':'아는 단어','home.dueLbl':'복습할 카드','home.quizShort':'10문제','home.aiT':'AI 간판 선생님','home.aiShort':'찍어서 물어보기','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'10문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
     'quiz.aria':'간판 퀴즈','quiz.leave':'퀴즈 그만하기','quiz.kMean':'뜻','quiz.kPron':'발음','quiz.kEnKo':'영어 → 한국어',
     'quiz.qMean':'이 간판은 무슨 뜻일까요?','quiz.qPron':'잘 들어 보고, 실제로<br>어떻게 소리 나는지 고르세요','quiz.qEnKo':v=>`<mark class="hl">${v.en}</mark>,<br>한국어 간판에는 어떻게 쓰여 있을까요?`,
     'quiz.chosenIs':v=>`고른 <b lang="ko">${v.ko}</b>${josa(v.ko,'은','는')} ${v.en}라는 뜻이에요.`,
@@ -1457,7 +1505,7 @@ let scale = 1;
 
 function go(r){ route=r; closeLayer(); render(); }
 function render(){
-  $('#statusbar').classList.toggle('light', route==='study');
+  $('#statusbar').classList.toggle('light', route==='study' || route==='home');
   if(route==='study'){ renderStudy(); return; }
   S = null;
   const v = {onboarding:viewOnboarding, home:viewHome, saved:viewSaved, progress:viewProgress, settings:viewSettings, result:viewResult, scan:viewScan, quiz:viewQuiz, quizResult:viewQuizResult}[route];
@@ -1474,7 +1522,7 @@ function toast(msg){ const el=document.createElement('div'); el.className='toast
 function closeLayer(){
   layer.innerHTML='';
   if(TU){ if(TU.img) URL.revokeObjectURL(TU.img); TU=null; }
-  $('#statusbar').classList.toggle('light', route==='study');
+  $('#statusbar').classList.toggle('light', route==='study' || route==='home');
 }
 function confirmDialog({title, body, ok, danger}){
   return new Promise(res=>{
@@ -1563,31 +1611,27 @@ function viewOnboarding(){
 }
 
 /* ---------- S1 Home ---------- */
-function viewHome(){
+function viewHome(){   // design direction C "true-black flat": the next sign photo leads, one sign-yellow hue on today's figure
   const due = dueCards().length, st = streakNow(), size = sessionSize();
   const learned = CARDS.filter(c => P(c.id) && P(c.id).last === today());
-  const k = learned.length, pct = Math.min(1, k/size);
-  const R = 36, C = 2*Math.PI*R;
-  const ring = `<svg width="88" height="88" viewBox="0 0 88 88" role="img" aria-label="${Math.round(pct*100)}%" style="flex:none">
-    <circle cx="44" cy="44" r="${R}" fill="none" stroke="var(--tone-bg)" stroke-width="10"/>
-    ${pct>0?`<circle cx="44" cy="44" r="${R}" fill="none" stroke="var(--brand)" stroke-width="10" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 44 44)"/>`:''}
-    <text x="44" y="44" text-anchor="middle" dominant-baseline="central" font-size="19" font-weight="800" fill="var(--ink)">${Math.round(pct*100)}%</text></svg>`;
+  const k = learned.length, known = CARDS.filter(c => isKnown(c.id)).length;
   const go = k>=size ? t('home.done') : k ? t('home.continue') : t('home.go');
-  // signs learned today; before the first session, a preview of real-photo cards
-  const shown = (learned.length ? learned.slice(-3).reverse() : ['health-001','transport-002','shopping-001'].map(id=>byId[id]));
+  const next = [...dueCards()].sort(byDue)[0] || CARDS.find(c => !P(c.id)) || CARDS[0];   // what the session most likely opens with
   const tile = (act, arg, icon, name, sub) => `<button class="ctile" data-act="${act}" data-arg="${arg}">${icon}<span>${name}</span><small>${sub}</small></button>`;
-  return `<div class="page">
-    <div class="home-top"><div><div class="hi">${t('home.hi')}</div><h1>${t('home.h',{n:size})}</h1></div>
-      <div class="spill ${st?'':'off'}" aria-label="${t('home.streak',{n:st})}">🔥 ${st}</div></div>
-    <section class="goal">${ring}<div class="gtx"><small>${t('home.goal')}</small><b>${t('home.goalN',{k,n:size})}</b>
-      <button class="btn primary" data-act="start" data-arg="today">${ico('play',14)} ${go}</button></div></section>
-    <button class="wide-row" data-act="quiz" data-arg="home"><span class="ci quiz">${ico('quiz',22)}</span><span class="b-tx"><b>${t('home.quizT')}<span class="new-tag">NEW</span></b><small>${t('home.quizS',{n:learned.length})}</small></span>${ico('chev',20)}</button>
-    <button class="wide-row" data-act="tab" data-arg="scan"><span class="ci ai">${ico('camera',22)}</span><span class="b-tx"><b>${t('home.scanT')}</b><small>${t('home.scanS')}</small></span>${ico('chev',20)}</button>
-    <div class="sec-h"><h2>${learned.length?t('home.todaySigns'):t('home.preview')}</h2>${learned.length?`<span>${t('home.cnt',{n:learned.length})}</span>`:''}</div>
-    <div class="rail3">${shown.map(c=>`<button class="rc" data-act="detail" data-arg="${c.id}"><div class="tb">${scene(c,'thumb')}</div><span lang="ko">${c.ko}</span></button>`).join('')}</div>
-    <div class="sec-h"><h2>${t('home.cats')}</h2></div>
-    <div class="ctiles">${CATS.map(cat=>{
-      const cs=CARDS.filter(c=>c.cat===cat.id), kn=cs.filter(c=>isKnown(c.id)).length;
+  const row = (act, arg, name, sub) => `<button class="hc-row" data-act="${act}" data-arg="${arg}"><span>${name}</span><small>${sub}</small>${ico('chev',18)}</button>`;
+  return `<div class="page hc">
+    <div class="hc-top"><h1>${t('home.brand')}</h1><span>${st ? t('home.streak',{n:st}) : ''}</span></div>
+    <button class="hc-deck" data-act="start" data-arg="today" aria-label="${go}"><span class="hc-back"></span>
+      <span class="hc-front"><span class="photo">${scene(next,'wide')}</span><span class="hc-cap"><b>${t('home.next')}</b><small>${due ? t('home.dueOf',{n:due}) : catName(CATS.find(x => x.id === next.cat))}</small></span></span></button>
+    <button class="hc-start" data-act="start" data-arg="today">${go}${k < size ? ' · ' + t('home.left',{n:size-k}) : ''}</button>
+    <div class="hc-stats"><div class="hl"><b>${k}</b><small>${t('home.todayOf',{n:size})}</small></div>
+      <div><b>${known}</b><small>${t('home.knownLbl')}</small></div><div><b>${due}</b><small>${t('home.dueLbl')}</small></div></div>
+    <div class="hc-list">${row('quiz','home',t('home.quizT'),t('home.quizShort'))}${row('tab','scan',t('home.aiT'),t('home.aiShort'))}</div>
+    ${learned.length ? `<h2 class="hc-h">${t('home.todaySigns')}<small>${t('home.cnt',{n:learned.length})}</small></h2>
+    <div class="rail3">${learned.slice(-3).reverse().map(c=>`<button class="rc" data-act="detail" data-arg="${c.id}"><div class="tb">${scene(c,'thumb')}</div><span lang="ko">${c.ko}</span></button>`).join('')}</div>` : ''}
+    <h2 class="hc-h">${t('home.cats')}</h2>
+    <div class="ctiles">${CATS.map(cat => {   // category tiles kept from the earlier home: icons make the 9 doors easy to scan
+      const cs = CARDS.filter(c => c.cat === cat.id), kn = cs.filter(c => isKnown(c.id)).length;
       return tile('start', 'cat:'+cat.id, catIcon(cat), catName(cat), kn+'/'+cs.length);
     }).join('')}
       ${tile('start', 'review', `<span class="ci learn" aria-hidden="true">${ico('undo',22)}</span>`, t('home.reviewTile'), t('home.cnt',{n:due}))}
@@ -1647,10 +1691,10 @@ function viewProgress(){
   const n=CARDS.length, seen=CARDS.filter(c=>P(c.id)).length, known=CARDS.filter(c=>isKnown(c.id)).length, mast=CARDS.filter(c=>isMastered(c.id)).length;
   const learning=CARDS.filter(c=>P(c.id)&&P(c.id).box===1).length, review=known-mast, fresh=n-seen;
   const R=48, C=2*Math.PI*R, pct=known/n;
-  const ring = `<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#EEF0F3" stroke-width="12"/>
+  const ring = `<svg width="120" height="120" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="${R}" fill="none" stroke="#2a2928" stroke-width="12"/>
     <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--know)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C*pct} ${C}" transform="rotate(-90 60 60)"/>
     <text x="60" y="60" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="var(--ink)" font-family="Pretendard">${Math.round(pct*100)}%</text></svg>`;
-  const stg = [[t('prog.new'),fresh,'#D1D5DB'],[t('study.learn'),learning,'var(--learn)'],[t('study.know'),review,'#86D19C'],[t('prog.mastered'),mast,'var(--know)']];
+  const stg = [[t('prog.new'),fresh,'#4a4948'],[t('study.learn'),learning,'var(--learn)'],[t('study.know'),review,'#86D19C'],[t('prog.mastered'),mast,'var(--know)']];
   return `<div class="page"><header class="topbar"><h1 class="h1">${t('prog.title')}</h1></header>
     <div class="ring-card">${ring}<div><b>${t('prog.known',{k:known,n})}</b><p>${seen?t('prog.left',{n:n-known}):t('prog.empty')}</p></div></div>
     <div class="tiles"><div class="tile"><b>${seen}</b><span>${t('prog.studied')}</span></div><div class="tile"><b>${mast}</b><span>${t('prog.mastered')}</span></div><div class="tile"><b>🔥 ${streakNow()}</b><span>${t('prog.streak')}</span></div></div>
