@@ -160,7 +160,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ transport-002 · 출구 — Exit
-- 종류: 간판 · 저장할 파일명: transport-002.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: transport-002.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "출구" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a subway corridor where people walk towards stairs leading up to the street, with an exit number. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a yellow subway exit sign with a number. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -181,21 +181,21 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ transport-005 · 역 — Station
-- 종류: 간판 · 저장할 파일명: transport-005.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: transport-005.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "역" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a railway station building with trains and a platform. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a subway station entrance sign on a Seoul sidewalk. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
 ```
 
 ### ✅ transport-006 · 갈아타는 곳 — Transfer (change lines)
-- 종류: 간판 · 저장할 파일명: transport-006.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: transport-006.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "갈아타는 곳" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a subway transfer corridor with coloured line arrows on the floor and walls. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a ceiling-hung transfer sign in a Seoul subway corridor. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
 ```
 
 ### ✅ transport-007 · 타는 곳 — Boarding area / Platform
-- 종류: 간판 · 저장할 파일명: transport-007.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: transport-007.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "타는 곳" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a subway platform with glass screen doors and a train arriving. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a subway platform sign with line colors in Seoul. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -274,21 +274,21 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ## 🛍️ 쇼핑 (Shopping)
 
 ### ✅ shopping-001 · 편의점 — Convenience store
-- 종류: 간판 · 저장할 파일명: shopping-001.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: shopping-001.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "편의점" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a convenience store front with snacks and drinks behind the glass and plastic tables outside. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a convenience store storefront sign at night. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
 ```
 
 ### ✅ shopping-002 · 시장 — Market
-- 종류: 간판 · 저장할 파일명: shopping-002.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: shopping-002.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "시장" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a traditional market alley with fruit and vegetable stalls. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a traditional market entrance gate sign. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
 ```
 
 ### ✅ shopping-003 · 할인 — Discount / Sale
-- 종류: 간판 · 저장할 파일명: shopping-003.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: shopping-003.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "할인" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a shop window full of sale tags with percent numbers. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a red discount poster in a clothing shop window. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -395,7 +395,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ## 🏥 의료·응급 (Health & Emergency)
 
 ### ✅ health-001 · 약국 — Pharmacy
-- 종류: 간판 · 저장할 파일명: health-001.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: health-001.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "약국" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a pharmacy with a big green cross and shelves of medicine boxes behind the counter. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a green-cross pharmacy lightbox sign projecting from a building. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -551,7 +551,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ facilities-006 · 엘리베이터 — Elevator
-- 종류: 간판 · 저장할 파일명: facilities-006.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: facilities-006.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "엘리베이터" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show elevator doors with call buttons. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: an elevator sign next to the doors in a subway station. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -586,7 +586,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ facilities-011 · 와이파이 — Wi-Fi
-- 종류: 안내문 · 저장할 파일명: facilities-011.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 안내문 · 저장할 파일명: facilities-011.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean notice sign: an acrylic plate or laminated printed notice fixed to a wall, door or post. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "와이파이" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a Wi-Fi fan symbol on a café window. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a small Wi-Fi notice card on a café table. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -614,7 +614,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ facilities-015 · 출입금지 — No entry
-- 종류: 간판 · 저장할 파일명: facilities-015.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: facilities-015.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "출입금지" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a rope barrier and caution tape with a no-entry symbol. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a barrier with a warning sign at a construction site. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -686,7 +686,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ sightseeing-008 · 전망대 — Observatory
-- 종류: 간판 · 저장할 파일명: sightseeing-008.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: sightseeing-008.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "전망대" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show an observation deck with a wide city view and coin binoculars. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a direction sign at an observation deck overlooking Seoul. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -714,7 +714,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ sightseeing-012 · 공원 — Park
-- 종류: 간판 · 저장할 파일명: sightseeing-012.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: sightseeing-012.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "공원" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a city park with trees, benches and a lawn. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a park entrance sign by the Han River. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -765,7 +765,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ stay-002 · 게스트하우스 — Guesthouse
-- 종류: 간판 · 저장할 파일명: stay-002.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: stay-002.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "게스트하우스" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show a small guesthouse entrance with backpackers and their bags. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a small guesthouse sign by a door in a Seoul alley. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
@@ -870,7 +870,7 @@ A casual snapshot taken with a smartphone by a tourist walking in South Korea, v
 ```
 
 ### ✅ stay-017 · 보관함 — Lockers (storage)
-- 종류: 간판 · 저장할 파일명: stay-017.jpg 또는 .png (design/photos 폴더) · **커먼즈 실사진 있음** (직접 찍은 사진으로 바꿀 때만 필요)
+- 종류: 간판 · 저장할 파일명: stay-017.jpg 또는 .png (design/photos 폴더) · **이미지 있음**
 
 ```text
 A casual snapshot taken with a smartphone by a tourist walking in South Korea, vertical 9:16, not a professional photo. Subject: a real Korean shop or facility sign: a backlit acrylic lightbox or projecting sign with a metal frame, mounted on the building. It fills about 60% of the frame, seen from below at a slight tilt. The Korean text "보관함" is the largest text: bold, perfectly spelled Hangul, in the upper half of the frame. Anyone, even a foreigner who cannot read Korean, must recognise the place at a glance: in the lower part of the frame show rows of coin lockers in a station. Add the usual symbol for this kind of place on or next to the sign if there is one (for example a red cross for a hospital, a green cross for a pharmacy, a cup for a cafe, a coloured line-number circle for the subway). Setting: a row of coin lockers with a sign in a bus terminal. Make it look like a real Korean street: other shop signs crowd the building around it, stacked floor by floor and vertical, but they are out of focus so their text cannot be read; small numbers such as a floor number or a phone number are fine. Everyday imperfection: uneven sunlight, faded colours, dust and stains on the sign, electric wires or pipes, a slightly crooked framing. No English words, no brand logos, no recognizable faces.
