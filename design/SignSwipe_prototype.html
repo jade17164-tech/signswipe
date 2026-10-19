@@ -273,6 +273,26 @@ img.ph-main{object-fit:contain!important}
 .ob-finger.a{animation:obfa 3s ease-in-out infinite}.ob-finger.b{animation:obfb 3s ease-in-out infinite}
 @keyframes obfa{0%,15%,100%{transform:translate(-22px,22px)}45%,70%{transform:translate(-62px,62px)}}
 @keyframes obfb{0%,15%,100%{transform:translate(22px,-22px)}45%,70%{transform:translate(62px,-62px)}}
+/* tutorial 5: one 6 s loop that acts out the tutor (scan, answer, tap add, the card flies into My signs); the last frame is the still for reduced motion */
+.ob-aicard .ob-scan{position:absolute;left:0;right:0;top:0;height:3px;background:#FFE14D;box-shadow:0 0 12px #FFE14D;z-index:2;animation:obScan 6s linear infinite}
+.ob-aicard .ob-ai{animation:obAi 6s ease-out infinite}
+.ob-add{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:2;height:34px;padding:0 14px;border-radius:17px;background:#fff;color:#000;font-size:13px;font-weight:800;display:grid;place-items:center;white-space:nowrap;animation:obAdd 6s ease-out infinite}
+.ob-add span{grid-area:1/1;display:flex;align-items:center;gap:4px}
+.ob-add .a1{animation:obA1 6s linear infinite}.ob-add .a2{animation:obA2 6s linear infinite}
+.ob-tap{position:absolute;left:50%;bottom:16px;width:30px;height:30px;margin-left:10px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;z-index:3;animation:obTap 6s ease-out infinite}
+.ob-fly{position:absolute;left:50%;bottom:60px;z-index:3;padding:6px 12px;border-radius:10px;background:#FFE14D;color:#000;font-weight:800;font-size:16px;animation:obFly 6s ease-in-out infinite}
+.ob-deck{position:absolute;top:12px;right:12px;z-index:3;padding:6px 12px;border-radius:14px;background:rgba(24,23,22,.92);color:#fff;font-size:13px;font-weight:700;animation:obDeck 6s ease-out infinite}
+.ob-deck b{color:#FFE14D}
+@keyframes obScan{0%{top:0;opacity:1}18%{top:100%;opacity:1}20%,100%{top:100%;opacity:0}}
+@keyframes obAi{0%,18%{opacity:0;transform:translateY(10px)}26%,100%{opacity:1;transform:none}}
+@keyframes obAdd{0%,28%{opacity:0}34%,100%{opacity:1}48%{transform:translateX(-50%) scale(.92)}52%{transform:translateX(-50%)}}
+@keyframes obA1{0%,50%{opacity:1}51%,100%{opacity:0}}
+@keyframes obA2{0%,50%{opacity:0}51%,100%{opacity:1}}
+@keyframes obTap{0%,38%{opacity:0;transform:translate(30px,30px)}46%{opacity:1;transform:none}50%{opacity:1;transform:scale(.8)}58%,100%{opacity:0;transform:scale(.8)}}
+@keyframes obFly{0%,54%{opacity:0;left:50%;bottom:60px;transform:translateX(-50%) scale(1)}58%{opacity:1;left:50%;bottom:60px;transform:translateX(-50%) scale(1)}80%{opacity:1;left:calc(100% - 64px);bottom:calc(100% - 44px);transform:translateX(-50%) scale(.45)}84%,100%{opacity:0;left:calc(100% - 64px);bottom:calc(100% - 44px);transform:translateX(-50%) scale(.45)}}
+@keyframes obDeck{0%,80%{opacity:0;transform:scale(.8)}86%{opacity:1;transform:scale(1.12)}90%,100%{opacity:1;transform:none}}
+.ob-ai{position:absolute;left:12px;right:12px;bottom:58px;z-index:2;display:flex;align-items:center;gap:10px;padding:12px;border-radius:16px;background:rgba(24,23,22,.92);color:#fff;font-size:14px;text-align:left}
+.ob-ai b{font-size:18px}.ob-ai small{display:block;color:#b4b4b4;font-size:13px;margin-top:2px}
 .ob-text{text-align:center;padding:24px 4px 0;min-height:150px}
 .ob-text .h1{font-size:26px}
 .dots{display:flex;gap:8px;justify-content:center;margin:12px 0 20px}
@@ -387,6 +407,11 @@ img.ph-main{object-fit:contain!important}
 .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .shot span{position:absolute;left:0;right:0;bottom:0;padding:18px 8px 6px;background:linear-gradient(transparent,rgba(0,0,0,.7));color:#fff;font-weight:800;font-size:14px;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .shot i{position:absolute;top:6px;right:6px;padding:2px 7px;border-radius:9px;background:#FFE14D;color:#000;font-style:normal;font-size:11px;font-weight:800}
+.tu-cats{flex-direction:column;gap:10px}.tu-cats b,.my-move b{font-size:15px}
+.tu-cats div,.my-move div{display:flex;flex-wrap:wrap;gap:8px}
+.my-move{display:flex;flex-direction:column;gap:10px;margin-top:16px}
+.cat-chip{height:38px;padding:0 14px;border-radius:19px;background:#2a2928;color:#fff;font-weight:700;font-size:14px}
+.cat-chip.on{background:#FFE14D;color:#000}
 .tu-ask{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 12px);padding:18px;border-radius:var(--r-lg);background:var(--surface);box-shadow:0 12px 40px rgba(0,0,0,.35);animation:up .3s cubic-bezier(.2,.8,.2,1)}
 .tu-ask b{font-size:18px;display:block}
 .tu-ask p{font-size:13px;color:var(--ink2);margin:4px 0 12px;line-height:19px}
@@ -1269,6 +1294,7 @@ const I18N = {
     'ob.read':'Can you read it?','ob.t1':'Read the Korean','ob.d1':'Each card shows a Korean word you\u2019ll see in Korea \u2014 on signs, menus, labels and notices. Sound it out before you check the answer.',
     'ob.t2':'Tap to reveal','ob.d2':'Tap the card to see the reading, meaning and pronunciation. Tap again to hide it.',
     'hint.back':'<span class="k">← Know it</span>&nbsp;·&nbsp;<span class="l">Still learning →</span>',
+    'ob.t5':'Ask the AI sign tutor','ob.d5':'Snap a sign or pick one from your album: the AI reads it and tells you the meaning and real pronunciation. Signs the app doesn’t have can become your own cards.','ob.aiAdd':'+ Add to my cards','ob.aiAdded':'Added','ob.aiDeck':'My signs',
     'ob.t4':'Zoom with two fingers','ob.d4':'Spread to zoom in, pinch to zoom out. Drag to move a zoomed photo; to go on, zoom out or tap ✓ / ✗.','ob.pinch':'Two-finger zoom',
     'ob.t3':'Swipe to sort','ob.d3':'Left if you know it, right if you’re still learning. Cards you miss come back for review.',
     'ob.still':'Still learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.back':'Back','ob.next':'Next','ob.start':'Start learning',
@@ -1331,7 +1357,7 @@ const I18N = {
     'tu.opp':'Opposite','tu.notInDeck':'not in cards yet','tu.use':'Use it',
     'tu.save':'Save to my cards','tu.saved':'Saved','tu.study':v=>`Study ${v.n} related words`,'tu.unknownEn':'Not in the cards yet',
     'tu.guess':'Word pieces','tu.offNote':'It isn’t one of the 120 cards yet.','tu.sameChar':'Cards with the same letters','tu.sameCharTip':'The same letter can mean different things in different words, so use these as hints only.','tu.note':'Prototype: explanations come from prepared card data. The real app reads your photo with a vision AI model.',
-    'tu.askT':'Which word do you want to learn?','tu.askD':'Type the Korean you see in the photo. On the shared app link, the AI tutor reads it for you.','tu.fix':'Wrong word?','scan.mine':'My sign photos','scan.mineSub':'Photos the AI tutor read are kept here, on this phone.','my.add':'Add to my cards','my.added':'Added to My signs','my.isCard':'Card','my.full':'Storage is full, so the photo was not kept.',
+    'tu.askT':'Which word do you want to learn?','tu.askD':'Type the Korean you see in the photo. On the shared app link, the AI tutor reads it for you.','tu.fix':'Wrong word?','scan.mine':'My sign photos','scan.mineSub':'Photos the AI tutor read are kept here, on this phone.','my.add':'Add to my cards','my.added':v=>`Added to ${v.cat}`,'my.moved':v=>`Moved to ${v.cat}`,'my.pick':'Which category should it go in?','my.moveT':'Move to another category','my.isCard':'Card','my.full':'Storage is full, so the photo was not kept.',
     'tu.ask':'Explain','tu.askPh':'e.g. 약국','tu.needKo':'Type a Korean word (Hangul)','tu.aria':'AI tutor explanation','tu.open':v=>`Ask the AI tutor about ${v.ko}`,
     'tu.back':'Back',
     'rule.tense':'Tensing','rule.liaison':'Linking','rule.nasal':'Nasal sound','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'L + L','rule.aspirate':'Aspiration',
@@ -1352,6 +1378,7 @@ const I18N = {
     'ob.read':'읽을 수 있나요?','ob.t1':'한국어를 읽어 보세요','ob.d1':'카드마다 한국에서 실제로 보게 되는 한국어 단어가 나와요. 간판, 메뉴판, 상품 라벨, 안내문까지요. 정답을 보기 전에 소리 내어 읽어 보세요.',
     'ob.t2':'탭해서 정답 보기','ob.d2':'카드를 탭하면 읽는 법, 뜻, 발음이 나와요. 한 번 더 탭하면 닫혀요.',
     'hint.back':'<span class="k">← 알아요</span>&nbsp;·&nbsp;<span class="l">아직 몰라요 →</span>',
+    'ob.t5':'AI 간판 선생님에게 묻기','ob.d5':'간판을 찍거나 앨범에서 고르면 AI가 읽고 뜻과 실제 발음을 알려 줘요. 앱에 없는 간판은 내 카드로 추가해서 같이 외울 수 있어요.','ob.aiAdd':'+ 내 카드에 추가','ob.aiAdded':'추가했어요','ob.aiDeck':'내가 찍은 간판',
     'ob.t4':'두 손가락으로 확대·축소','ob.d4':'벌리면 확대, 오므리면 축소돼요. 확대한 사진은 끌어서 움직이고, 다음 카드로 가려면 축소하거나 ✓ / ✗ 버튼을 눌러요.','ob.pinch':'두 손가락으로 확대',
     'ob.t3':'스와이프로 분류하기','ob.d3':'알면 왼쪽, 아직 모르면 오른쪽으로 넘기세요. 모르는 카드는 나중에 다시 나와요.',
     'ob.still':'아직 몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.back':'이전','ob.next':'다음','ob.start':'학습 시작',
@@ -1414,7 +1441,7 @@ const I18N = {
     'tu.opp':'반대말','tu.notInDeck':'카드에 없음','tu.use':'이렇게 써요',
     'tu.save':'내 카드에 저장','tu.saved':'저장됨','tu.study':v=>`가족 단어 ${v.n}개 학습`,'tu.unknownEn':'아직 카드에 없는 단어',
     'tu.guess':'글자 풀이','tu.offNote':'아직 120장 카드에는 없는 단어예요.','tu.sameChar':'같은 글자가 들어간 카드','tu.sameCharTip':'같은 글자라도 단어마다 뜻이 다를 수 있어요. 힌트로만 봐 주세요.','tu.note':'프로토타입: 미리 준비한 카드 데이터로 설명해요. 실제 앱에서는 비전 AI 모델이 사진을 읽어요.',
-    'tu.askT':'어떤 단어가 궁금하세요?','tu.askD':'사진 속 한국어를 입력해 주세요. 공유 링크로 열면 AI 선생님이 직접 읽어 줘요.','tu.fix':'잘못 읽었나요?','scan.mine':'내가 찍은 간판','scan.mineSub':'AI 선생님이 읽은 사진이 이 휴대폰에 모여요.','my.add':'내 카드에 추가','my.added':'‘내가 찍은 간판’에 추가했어요','my.isCard':'카드','my.full':'저장 공간이 꽉 차서 사진을 보관하지 못했어요.',
+    'tu.askT':'어떤 단어가 궁금하세요?','tu.askD':'사진 속 한국어를 입력해 주세요. 공유 링크로 열면 AI 선생님이 직접 읽어 줘요.','tu.fix':'잘못 읽었나요?','scan.mine':'내가 찍은 간판','scan.mineSub':'AI 선생님이 읽은 사진이 이 휴대폰에 모여요.','my.add':'내 카드에 추가','my.added':v=>`‘${v.cat}’에 추가했어요`,'my.moved':v=>`‘${v.cat}’(으)로 옮겼어요`,'my.pick':'어느 카테고리에 넣을까요?','my.moveT':'다른 카테고리로 옮기기','my.isCard':'카드','my.full':'저장 공간이 꽉 차서 사진을 보관하지 못했어요.',
     'tu.ask':'설명','tu.askPh':'예: 약국','tu.needKo':'한글 단어를 입력해 주세요','tu.aria':'AI 선생님 설명','tu.open':v=>`${v.ko}, AI 선생님에게 묻기`,
     'tu.back':'뒤로',
     'rule.tense':'된소리되기','rule.liaison':'연음','rule.nasal':'비음화','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'유음화','rule.aspirate':'거센소리되기',
@@ -1583,6 +1610,11 @@ function viewOnboarding(){
      t:t('ob.t3'), d:t('ob.d3')},
     {vis:`<div class="mini ob-zoom"><div class="photo">${scene(byId['food-001'],'full')}</div><i class="ob-finger a"></i><i class="ob-finger b"></i><div class="mini-pill">${t('ob.pinch')}</div></div>`,
      t:t('ob.t4'), d:t('ob.d4')},
+    {vis:`<div class="mini ob-aicard"><div class="photo">${scene(byId['transport-002'],'full')}</div><i class="ob-scan"></i>
+        <div class="ob-ai"><span class="tu-av">AI</span><span><b lang="ko">출구</b> · Exit<small>[출구] chul-gu</small></span></div>
+        <div class="ob-add"><span class="a1">${t('ob.aiAdd')}</span><span class="a2">${ico('check',14)} ${t('ob.aiAdded')}</span></div><i class="ob-tap"></i>
+        <span class="ob-fly" lang="ko">출구</span><div class="ob-deck">${t('ob.aiDeck')} <b>+1</b></div></div>`,
+     t:t('ob.t5'), d:t('ob.d5')},
   ];
   const s = steps[obStep], last = obStep===steps.length-1;
   return `<section class="ob" aria-label="${t('ob.aria',{i:obStep+1})}">
@@ -1689,7 +1721,7 @@ function viewProgress(){
     <div class="legend">${stg.map(s=>`<span><i style="background:${s[2]}"></i>${s[0]} · ${s[1]}</span>`).join('')}</div>
     <h2 class="h2">${t('prog.byCat')}</h2>
     <div class="rows">${CATS.map(cat=>{const cs=CARDS.filter(c=>c.cat===cat.id), k=cs.filter(c=>isKnown(c.id)).length;
-      return `<button class="row" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="emo">${catIcon(cat,'sm')}</span><span class="mid"><b>${catName(cat)}</b><span class="bar"><i style="width:${k/cs.length*100}%"></i></span></span><span class="num">${k}/${cs.length}</span></button>`}).join('')}</div>
+      return `<button class="row" data-act="start" data-arg="cat:${cat.id}" style="--c:${cat.color}"><span class="emo">${catIcon(cat,'sm')}</span><span class="mid"><b>${catName(cat)}</b><span class="bar"><i style="width:${(cs.length ? k/cs.length*100 : 0)}%"></i></span></span><span class="num">${k}/${cs.length}</span></button>`}).join('')}</div>
   </div>${tabbar('progress')}`;
 }
 
@@ -1726,6 +1758,7 @@ function openDetail(id){
     <div class="bs-photo">${scene(c,'wide')}<button class="icon-btn bs-close" data-act="close-layer" aria-label="${t('common.close')}">${ico('x',22)}</button></div>
     <div class="bs-body">${answerHTML(c)}
       <div class="tags"><span class="tag">${catName(catOf(c))}</span></div>
+      ${id.startsWith('my-') ? `<div class="my-move"><b>${t('my.moveT')}</b><div>${catChips(id, c.cat)}</div></div>` : ''}
       <div class="bs-actions"><button class="btn ${bm?'secondary':'primary'}" data-act="bm-detail" data-arg="${id}">${ico('bookmark',18,bm)} ${bm?t('detail.remove'):t('detail.save')}</button></div>
     </div></div></div>`;
   const sc=$('.scrim',layer); sc.addEventListener('click',e=>{ if(e.target===sc) closeLayer(); });
@@ -1847,13 +1880,15 @@ async function readSign(file){
     + 'Reply with only JSON like {"word":"약국","en":"Pharmacy","box":[30,22,40,12]}. '
     + '"word" is the Korean exactly as written (Hangul, keep spaces, no other characters). "en" is a short English meaning. '
     + '"box" is the bounding box of that word as [left, top, width, height] in percent of the image width and height. '
+    + '"cat" is where this sign belongs, one of: food, transport, shopping, health, facilities, sightseeing, stay. '
     + 'Read each Hangul syllable carefully; similar letters are easy to confuse (ㅎ/ㅇ, ㅂ/ㅍ, ㄱ/ㅋ, ㅓ/ㅏ). '
     + 'These are common Korean sign words; if the sign shows one of them, use its exact spelling: ' + CARDS.map(c => c.ko).join(', ') + '. '
     + 'If there is no Korean text, reply {"word":null}.', {images:file, modelTier:'quick'});
   const word = r && typeof r.word === 'string' ? (r.word.match(/[가-힣 ]/g) || []).join('').trim().slice(0, 20) : '';
   if(!word) return null;
   const box = Array.isArray(r.box) && r.box.length === 4 && r.box.every(v => Number.isFinite(+v)) ? r.box.map(v => Math.max(0, Math.min(100, +v))) : null;
-  return {word, en: typeof r.en === 'string' ? r.en.slice(0, 60) : '', box};
+  const cat = CATS.some(c => c.id === r.cat) ? r.cat : null;
+  return {word, en: typeof r.en === 'string' ? r.en.slice(0, 60) : '', box, cat};
 }
 function showOwnBox(){   // draw the found word's box on the learner's photo and offer a correction
   const img = $('.tu-photo img.ph-main', layer); if(!img || !TU.cur.box) return;
@@ -1880,7 +1915,7 @@ function openTutor(o){
       if(found){
         const c = byKo(found.word);
         if(!c && found.en && !OFF_WORDS[found.word]) OFF_WORDS[found.word] = {en:found.en, piece:null};   // meaning for words outside the 120 cards
-        Object.assign(cur, {word:c ? c.ko : found.word, cardId:c ? c.id : null, box:found.box, en:found.en, ocr:true});
+        Object.assign(cur, {word:c ? c.ko : found.word, cardId:c ? c.id : null, box:found.box, en:found.en, sug:found.cat, ocr:true});
         await keepShot(cur);   // into "My sign photos" before the footer is drawn, so it can offer "Add to my cards"
         if(!alive()) return;
       }
@@ -1971,6 +2006,7 @@ function tutorFoot(cur){
   const study = ids.length >= 2 && TU.from !== 'study' && TU.from !== 'quiz' ? `<button class="btn ai" data-act="tu-study" data-arg="${ids.join(',')}">${ico('play',14)} ${t('tu.study',{n:ids.length})}</button>` : '';
   const shot = cur.shotId && (store.shots || []).find(x => x.id === cur.shotId);
   const add = shot && !shot.card && !c ? `<button class="btn primary" data-act="my-add" data-arg="${shot.id}">${ico('bookmark',18)} ${t('my.add')}</button>` : '';
+  if(shot && cur.picking) return `<div class="tu-foot tu-cats"><b>${t('my.pick')}</b><div>${catChips(shot.id, shot.sug || 'mine')}</div></div>`;
   return save || study || add ? `<div class="tu-foot">${add}${save}${study}</div>` : '';
 }
 function tutorBody(cur){
@@ -2527,7 +2563,8 @@ $('#screen').addEventListener('click', async e=>{
     case 'tu-word': openTutor({cardId:arg, from:TU?TU.from:route, instant:true, push:true}); break;
     case 'tu-back': tutorBack(); break;
     case 'tu-pick': tutorAnswer(arg); break;
-    case 'my-add': addMyCard(arg); break;
+    case 'my-add': { if(TU){ TU.cur.picking = true; const ft = $('.tu-foot', layer); if(ft) ft.outerHTML = tutorFoot(TU.cur); } break; }
+    case 'my-cat': { const [id, cat] = arg.split('|'); if(TU) TU.cur.picking = false; addMyCard(id, cat); break; }
     case 'my-shot': openShot(arg); break;
     case 'tu-fix': {   // Claude read the wrong word: clear it and let the learner type it
       ['.tu-fix','.tu-foot','.tu-photo .word-box'].forEach(q => { const n = $(q, layer); if(n) n.remove(); });
@@ -2591,7 +2628,7 @@ async function keepShot(cur){
   if(!cur.file || !cur.word) return;
   const id = 'my-' + Date.now().toString(36);
   try{ shotPhotos[id] = await shrinkPhoto(cur.file); }catch(e){ return; }
-  store.shots = [{id, w:cur.word, en:cur.en || '', box:cur.box || null, card:false}, ...(store.shots || [])];
+  store.shots = [{id, w:cur.word, en:cur.en || '', box:cur.box || null, sug:cur.sug || null, card:false}, ...(store.shots || [])];
   const extra = store.shots.filter(x => !x.card).slice(24);   // keep the 24 newest plain photos; card photos stay
   extra.forEach(x => delete shotPhotos[x.id]);
   store.shots = store.shots.filter(x => !extra.includes(x));
@@ -2602,16 +2639,27 @@ const MY_CAT = {id:'mine', name:'My signs', ko:'내가 찍은 간판', emoji:'',
 CAT_IC.mine = 'camera';
 function registerMyCard(x){
   if(byId[x.id] || !shotPhotos[x.id]) return;
-  const c = {id:x.id, cat:'mine', ko:x.w, rom:romanizeSound(pronounce(x.w).pron), en:x.en || x.w, desc:'A sign you photographed yourself.', parts:[], phrase:null, photo:shotPhotos[x.id]};
+  const c = {id:x.id, cat:x.cat || 'mine', ko:x.w, rom:romanizeSound(pronounce(x.w).pron), en:x.en || x.w, desc:'A sign you photographed yourself.', parts:[], phrase:null, photo:shotPhotos[x.id]};
   CARDS.push(c); byId[c.id] = c; DESC_KO[c.id] = '내가 직접 찍은 간판이에요.';
   if(x.box) PHOTO_BOX[c.id] = x.box;
-  if(!CATS.includes(MY_CAT)) CATS.push(MY_CAT);
+  syncMyCat();
 }
-(store.shots || []).filter(x => x.card).forEach(registerMyCard);
-function addMyCard(id){
-  const x = (store.shots || []).find(y => y.id === id); if(!x || x.card) return;
-  x.card = true; registerMyCard(x); save(); toast(t('my.added'));
+function syncMyCat(){
+  if(!CATS.includes(MY_CAT)) CATS.push(MY_CAT);   // always shown, so learners find where their own signs go
+}
+const catChips = (id, cur) => [...CATS.filter(c => c !== MY_CAT), MY_CAT].map(c => `<button class="cat-chip ${c.id === cur ? 'on' : ''}" data-act="my-cat" data-arg="${id}|${c.id}">${catName(c)}</button>`).join('');
+(store.shots || []).filter(x => x.card).forEach(registerMyCard); syncMyCat();
+function addMyCard(id, cat){
+  const x = (store.shots || []).find(y => y.id === id); if(!x) return;
+  if(x.card){ moveMyCard(id, cat); return; }
+  x.card = true; x.cat = cat || 'mine'; registerMyCard(x); save(); toast(t('my.added', {cat:catName(CATS.find(c => c.id === x.cat))}));
   if(TU && TU.cur.shotId === id){ TU.cur.cardId = id; const ft = $('.tu-foot', layer); if(ft) ft.outerHTML = tutorFoot(TU.cur); }
+}
+function moveMyCard(id, cat){   // put an own card into another category
+  const x = (store.shots || []).find(y => y.id === id), c = byId[id]; if(!x || !c || !cat) return;
+  x.cat = c.cat = cat; syncMyCat(); save();
+  toast(t('my.moved', {cat:catName(CATS.find(k => k.id === cat) || MY_CAT)}));
+  if($('.bsheet', layer)) openDetail(id);
 }
 function openShot(id){
   const x = (store.shots || []).find(y => y.id === id); if(!x || !shotPhotos[id]) return;
