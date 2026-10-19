@@ -115,6 +115,11 @@ img.ph-main{object-fit:contain!important}
 .answer{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 132px);padding:20px;border-radius:var(--r-lg);background:var(--surface);color:var(--ink);
   opacity:0;transform:translateY(28px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .card.revealed .answer{opacity:1;transform:none;pointer-events:auto}
+.ans-size{position:absolute;top:10px;right:10px;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:17px;background:#2a2928;color:#fff}
+.answer.big{top:calc(var(--st) + 56px);overflow-y:auto;display:flex;flex-direction:column;justify-content:center;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
+.answer.big .ans-ko{font-size:64px!important;line-height:72px!important}
+.answer.big .ans-rom{font-size:22px}.answer.big .ans-en{font-size:30px;line-height:38px}.answer.big .ans-desc{font-size:18px;line-height:1.5}
+.answer.big .part b{font-size:26px}.answer.big .ph-ko{font-size:20px}.answer.big .ph-en{font-size:16px}
 .ans-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
 /* the word never shrinks under the buttons: on narrow screens the buttons drop to their own line */
 .ans-head .ans-ko{white-space:nowrap}
@@ -1253,6 +1258,8 @@ const IC = {
   camera:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3.5"/>',
   sparkle:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/>',
   back:'<path d="m15 18-6-6 6-6"/>',
+  expand:'<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  shrink:'<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
   zin:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M11 8v6M8 11h6"/>',
   zout:'<circle cx="11" cy="11" r="7"/><path d="m20 20-4-4M8 11h6"/>',
   quiz:'<circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 0 1 5.8 1c0 2-3 3-3 3M12 17h.01"/>',
@@ -1334,7 +1341,7 @@ const I18N = {
     'set.help':'Help','set.replay':'Replay tutorial','set.data':'Data','set.reset':'Reset all progress','set.resetSub':'Clears history, saved cards and streak',
     'set.about':'About','set.ver':'SignSwipe 0.1 (prototype)','set.aboutSub':'Pictures in this prototype are AI images and illustrations. They will be replaced with 100+ real photos.',
     'detail.remove':'Remove from saved','detail.save':'Save card','detail.aria':v=>`${v.ko} details`,'common.close':'Close','common.cancel':'Cancel',
-    'study.aria':'Study session','study.leave':'Leave session','study.zoomOut':'Show the whole photo','study.zoomIn':'Zoom in on the word','study.progress':'Session progress','study.undo':'Undo last card',
+    'study.aria':'Study session','study.leave':'Leave session','study.ansBig':'Show the answer bigger','study.ansSmall':'Show the answer smaller','study.zoomOut':'Show the whole photo','study.zoomIn':'Zoom in on the word','study.progress':'Session progress','study.undo':'Undo last card',
     'study.learn':'Still learning','study.save':'Save this card','study.know':'Know it','study.photo':'Photo with Korean text',
     'stamp.know':'KNOW IT','stamp.learn':'STILL<br>LEARNING','stamp.save':'SAVED',
     'hint.front':'Tap the photo to reveal the answer',
@@ -1418,7 +1425,7 @@ const I18N = {
     'set.help':'도움말','set.replay':'튜토리얼 다시 보기','set.data':'데이터','set.reset':'학습 기록 초기화','set.resetSub':'학습 기록, 저장한 카드, 연속 학습일을 지워요',
     'set.about':'정보','set.ver':'SignSwipe 0.1 (프로토타입)','set.aboutSub':'지금은 AI 이미지와 그림을 쓰고, 나중에 직접 찍은 실사진 100장 이상으로 바꿀 예정이에요.',
     'detail.remove':'저장 해제','detail.save':'카드 저장','detail.aria':v=>`${v.ko} 자세히 보기`,'common.close':'닫기','common.cancel':'취소',
-    'study.aria':'학습 세션','study.leave':'학습 그만하기','study.zoomOut':'사진 전체 보기','study.zoomIn':'글자 확대해서 보기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
+    'study.aria':'학습 세션','study.leave':'학습 그만하기','study.ansBig':'정답 크게 보기','study.ansSmall':'정답 작게 보기','study.zoomOut':'사진 전체 보기','study.zoomIn':'글자 확대해서 보기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
     'study.learn':'아직 몰라요','study.save':'이 카드 저장','study.know':'알아요','study.photo':'한국어가 쓰인 사진',
     'stamp.know':'알아요','stamp.learn':'아직<br>몰라요','stamp.save':'저장',
     'hint.front':'사진을 탭하면 정답이 나와요',
@@ -1688,7 +1695,7 @@ function viewResult(){
     ${missed.length?`<h2 class="h2">${t('res.toPractice')}</h2><div class="thumbs">${missed.map(id=>{const c=byId[id];return `<button class="thumb" data-act="detail" data-arg="${id}"><div class="tb">${scene(c,'thumb')}</div><b lang="ko">${c.ko}</b></button>`}).join('')}</div>`:''}
   </div>
   <div class="footer-actions">
-    ${missed.length?`<button class="btn primary" data-act="retry">${ico('refresh',20)} ${t('res.practice',{n:missed.length})}</button>`:`<button class="btn primary" data-act="start" data-arg="today">${ico('play',16)} ${t('res.again')}</button>`}
+    ${missed.length?`<button class="btn primary" data-act="retry">${ico('refresh',20)} ${t('res.practice',{n:missed.length})}</button>`:`<button class="btn primary" data-act="start" data-arg="${lastResult.again || 'today'}">${ico('play',16)} ${t('res.again')}</button>`}
     <button class="btn secondary" data-act="quiz" data-arg="result">${ico('quiz',18)} ${t('res.quiz')}</button>
     <button class="btn secondary" data-act="tab" data-arg="home">${t('res.home')}</button>
   </div>`;
@@ -2156,9 +2163,12 @@ function buildQuiz(from){
   const fill = (list, n, all) => { const a = take(list, n); return a.length < n ? a.concat(take(all, n - a.length)) : a; };
   // pronunciation questions favour words whose sound differs from the spelling (약국 → [약꾹])
   const changes = c => pronounce(c.ko).pron !== heardForm(c.ko);
-  fill(pool.filter(changes), QUIZ_N.pron, CARDS.filter(changes)).forEach(c => items.push(pronQ(c)));
-  fill(pool, QUIZ_N.mean, CARDS).forEach(c => items.push(meanQ(c)));
-  fill(pool, QUIZ_N.enko, CARDS).forEach(c => items.push(enkoQ(c)));
+  const all = from === 'result' ? pool : CARDS;   // after a session, ask only about the cards just studied (fewer questions if the session was short)
+  fill(pool.filter(changes), QUIZ_N.pron, all.filter(changes)).forEach(c => items.push(pronQ(c)));
+  fill(pool, QUIZ_N.mean, all).forEach(c => items.push(meanQ(c)));
+  fill(pool, QUIZ_N.enko, all).forEach(c => items.push(enkoQ(c)));
+  const total = QUIZ_N.pron + QUIZ_N.mean + QUIZ_N.enko;
+  take(pool, total - items.length).forEach((c, i) => items.push(i % 2 ? enkoQ(c) : meanQ(c)));   // too few sound-change words: ask the rest another way
   const by = ty => items.filter(x => x.type === ty), M = by('mean'), Pr = by('pron'), E = by('enko'), out = [];
   while(M.length || Pr.length || E.length){ [M, Pr, E].forEach(a => { if(a.length) out.push(a.shift()); }); }
   return out;
@@ -2245,6 +2255,7 @@ function viewQuizResult(){
   const head = '';
   const types = [['mean','📖',t('quiz.kMean')],['pron','🔊',t('quiz.kPron')],['enko','🔤',t('quiz.kEnKo')]].map(([ty, e, name]) => {
     const xs = items.filter(x => x.type === ty), r = xs.filter(x => x.opts[x.picked] === x.ans).length;
+    if(!xs.length) return '';   // a short quiz may skip a question type
     return `<div class="tile"><b>${r}/${xs.length}</b><span>${name}</span></div>`; }).join('');
   return `<div class="page result">
     
@@ -2330,6 +2341,8 @@ function renderStudy(){
   mountCards();
 }
 
+// the answer panel can grow to fill the card (bigger type) and shrink back; the choice is remembered
+const ansSizeBtn = () => `<button class="ans-size" data-act="ans-size" aria-label="${t(store.settings.bigAnswer ? 'study.ansSmall' : 'study.ansBig')}">${ico(store.settings.bigAnswer ? 'shrink' : 'expand', 18)}</button>`;
 function cardEl(id, under){
   const c = byId[id], el = document.createElement('div');
   el.className = 'card' + (under?' under':'');
@@ -2337,7 +2350,7 @@ function cardEl(id, under){
   el.innerHTML = `<div class="photo" role="img" aria-label="${t('study.photo')}">${scene(c,'full')}</div>
     <div class="scrim-top"></div><div class="scrim-bot"></div><div class="dim"></div>
     <div class="stamp stamp-know">${t('stamp.know')}</div><div class="stamp stamp-learn">${t('stamp.learn')}</div><div class="stamp stamp-save">${t('stamp.save')}</div>
-    ${under?'':`<div class="answer" aria-live="polite">${answerHTML(c)}</div>`}`;
+    ${under?'':`<div class="answer ${store.settings.bigAnswer ? 'big' : ''}" aria-live="polite">${ansSizeBtn()}${answerHTML(c)}</div>`}`;
   return el;
 }
 
@@ -2540,7 +2553,7 @@ function toggleBookmarkCurrent(){
 }
 
 function finish(){
-  lastResult = {know:S.know, learn:S.learn, missed:S.missed, ms:Date.now()-S.t0, ids:[...S.queue]};
+  lastResult = {know:S.know, learn:S.learn, missed:S.missed, ms:Date.now()-S.t0, ids:[...S.queue], again:S.mode==='cat' ? 'cat:'+S.arg : ['review','saved'].includes(S.mode) ? S.mode : 'today'};   // "one more round" repeats the same kind of session
   const firstToday = S.streakLast!==today() && store.streak.last===today();
   route='result'; render();
   if(firstToday) setTimeout(()=>showStreakCelebration(store.streak.count), 450);
@@ -2580,6 +2593,10 @@ $('#screen').addEventListener('click', async e=>{
     case 'judge': commit(arg); break;
     case 'undo': undo(); break;
     case 'bm-current': toggleBookmarkCurrent(); break;
+    case 'ans-size': {
+      store.settings.bigAnswer = !store.settings.bigAnswer; save();
+      document.querySelectorAll('#deck .answer').forEach(a => { a.classList.toggle('big', store.settings.bigAnswer); const b = $('.ans-size', a); if(b) b.outerHTML = ansSizeBtn(); });
+      break; }
     case 'zoom': { const el = topCard(); if(el) el.zoomToWord(); break; }
     case 'exit': exitStudy(); break;
     case 'toggle': store.settings[arg]=!store.settings[arg]; save(); render(); break;
