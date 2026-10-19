@@ -379,6 +379,7 @@ img.ph-main{object-fit:contain!important}
 .tu-foot{display:flex;gap:10px;padding:12px 16px calc(var(--sb) + 8px);background:var(--surface);border-top:1px solid var(--line)}
 .tu-foot .btn{height:50px;font-size:15px;white-space:nowrap;padding:0 10px}
 .btn.ai{background:var(--ai);color:#fff}
+.tu-fix{position:absolute;right:12px;bottom:12px;z-index:3;height:34px;padding:0 14px;border-radius:17px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:700}
 .tu-ask{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 12px);padding:18px;border-radius:var(--r-lg);background:var(--surface);box-shadow:0 12px 40px rgba(0,0,0,.35);animation:up .3s cubic-bezier(.2,.8,.2,1)}
 .tu-ask b{font-size:18px;display:block}
 .tu-ask p{font-size:13px;color:var(--ink2);margin:4px 0 12px;line-height:19px}
@@ -532,6 +533,9 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
 .bar,.split,.stages,.seg,.part,.tag,.rule,.wchip,.sugg button,.qz-n,.empty-ic{background:#2a2928}
 .wchip.out{background:var(--surface)}
 .wchip mark{color:#000}
+mark.hl{background:none;color:var(--tone);padding:0}
+.ob-arrow span{background:var(--surface);color:#fff;box-shadow:none}
+.tab .badge{background:#1f56d8}   /* dark theme: a yellow word instead of a highlighter stroke under white text */
 .switch{background:#3a3938}.switch[aria-checked=true]{background:#fff}.switch[aria-checked=true]::after{background:#0e0d0c}
 .mini-ans{background:var(--surface)}
 .mini-pill,.qz-sign>b{background:rgba(0,0,0,.72);color:#fff}
@@ -917,6 +921,7 @@ const PHOTO_BOX = {
 };
 /* The box that matches the picture on screen: the Commons box for a Commons photo, PHOTO_BOX for your own file */
 function wordBoxOf(img){
+  if(img.dataset.box) return JSON.parse(img.dataset.box);   // box Claude found on the learner's own photo
   const id = img.dataset.id, cr = PHOTO_CREDITS[id];
   if(cr && cr.box && img.src === cr.src) return cr.box;
   if(PHOTO_BOX[id] && !(cr && img.src === cr.src)) return PHOTO_BOX[id];
@@ -1319,7 +1324,7 @@ const I18N = {
     'tu.opp':'Opposite','tu.notInDeck':'not in cards yet','tu.use':'Use it',
     'tu.save':'Save to my cards','tu.saved':'Saved','tu.study':v=>`Study ${v.n} related words`,'tu.unknownEn':'Not in the cards yet',
     'tu.guess':'Word pieces','tu.offNote':'It isn’t one of the 120 cards yet.','tu.sameChar':'Cards with the same letters','tu.sameCharTip':'The same letter can mean different things in different words, so use these as hints only.','tu.note':'Prototype: explanations come from prepared card data. The real app reads your photo with a vision AI model.',
-    'tu.askT':'Which word do you want to learn?','tu.askD':'Type the Korean you see in the photo. (In the real app, the AI reads it for you.)',
+    'tu.askT':'Which word do you want to learn?','tu.askD':'Type the Korean you see in the photo. On the shared app link, the AI tutor reads it for you.','tu.fix':'Wrong word?',
     'tu.ask':'Explain','tu.askPh':'e.g. 약국','tu.needKo':'Type a Korean word (Hangul)','tu.aria':'AI tutor explanation','tu.open':v=>`Ask the AI tutor about ${v.ko}`,
     'tu.back':'Back',
     'rule.tense':'Tensing','rule.liaison':'Linking','rule.nasal':'Nasal sound','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'L + L','rule.aspirate':'Aspiration',
@@ -1402,7 +1407,7 @@ const I18N = {
     'tu.opp':'반대말','tu.notInDeck':'카드에 없음','tu.use':'이렇게 써요',
     'tu.save':'내 카드에 저장','tu.saved':'저장됨','tu.study':v=>`가족 단어 ${v.n}개 학습`,'tu.unknownEn':'아직 카드에 없는 단어',
     'tu.guess':'글자 풀이','tu.offNote':'아직 120장 카드에는 없는 단어예요.','tu.sameChar':'같은 글자가 들어간 카드','tu.sameCharTip':'같은 글자라도 단어마다 뜻이 다를 수 있어요. 힌트로만 봐 주세요.','tu.note':'프로토타입: 미리 준비한 카드 데이터로 설명해요. 실제 앱에서는 비전 AI 모델이 사진을 읽어요.',
-    'tu.askT':'어떤 단어가 궁금하세요?','tu.askD':'사진 속 한국어를 입력해 주세요. (실제 앱에서는 AI가 자동으로 읽어요.)',
+    'tu.askT':'어떤 단어가 궁금하세요?','tu.askD':'사진 속 한국어를 입력해 주세요. 공유 링크로 열면 AI 선생님이 직접 읽어 줘요.','tu.fix':'잘못 읽었나요?',
     'tu.ask':'설명','tu.askPh':'예: 약국','tu.needKo':'한글 단어를 입력해 주세요','tu.aria':'AI 선생님 설명','tu.open':v=>`${v.ko}, AI 선생님에게 묻기`,
     'tu.back':'뒤로',
     'rule.tense':'된소리되기','rule.liaison':'연음','rule.nasal':'비음화','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'유음화','rule.aspirate':'거센소리되기',
@@ -1824,17 +1829,55 @@ Object.entries(OFF_DECK).forEach(([ko, en]) => { if(!OFF_WORDS[ko]) OFF_WORDS[ko
 const oppositeOf = w => { const p = OPP.find(x => x.includes(w)); return p ? (p[0] === w ? p[1] : p[0]) : null; };
 const markPiece = (w, p) => escH(w).replace(escH(p), `<mark>${escH(p)}</mark>`);
 
+/* Reading the learner's own photo: on the published artifact the page asks Claude (sample capability, the viewer's own
+   Claude usage) to read the sign. Opened as a plain file there is no Claude to ask, so the learner types the word instead. */
+async function readSign(file){
+  const sample = window.claude ? await claude.use('sample') : null;
+  if(!sample || !file) return null;
+  const caps = await sample.limits().catch(() => null);
+  if(!caps || !caps.images) return null;
+  const r = await sample.json('This photo was taken by a tourist in South Korea. Find the main Korean word or phrase on the sign: the largest Korean lettering. '
+    + 'Reply with only JSON like {"word":"약국","en":"Pharmacy","box":[30,22,40,12]}. '
+    + '"word" is the Korean exactly as written (Hangul, keep spaces, no other characters). "en" is a short English meaning. '
+    + '"box" is the bounding box of that word as [left, top, width, height] in percent of the image width and height. '
+    + 'If there is no Korean text, reply {"word":null}.', {images:file, modelTier:'quick'});
+  const word = r && typeof r.word === 'string' ? (r.word.match(/[가-힣 ]/g) || []).join('').trim().slice(0, 20) : '';
+  if(!word) return null;
+  const box = Array.isArray(r.box) && r.box.length === 4 && r.box.every(v => Number.isFinite(+v)) ? r.box.map(v => Math.max(0, Math.min(100, +v))) : null;
+  return {word, en: typeof r.en === 'string' ? r.en.slice(0, 60) : '', box};
+}
+function showOwnBox(){   // draw the found word's box on the learner's photo and offer a correction
+  const img = $('.tu-photo img.ph-main', layer); if(!img || !TU.cur.box) return;
+  img.dataset.box = JSON.stringify(TU.cur.box); img.dataset.mode = 'wide';
+  if(img.complete) placeWordBox(img); else img.onload = () => placeWordBox(img);
+  if(boxObserver) boxObserver.observe(img);
+  if(TU.cur.ocr && !$('.tu-fix', layer)) $('.tu-photo', layer).insertAdjacentHTML('beforeend', `<button class="tu-fix" data-act="tu-fix">${t('tu.fix')}</button>`);
+}
+
 let TU = null;   // tutor state: {from, cur:{cardId, word, img, photo}, stack:[…], img, tok}
 function openTutor(o){
   if(o.push && TU){ TU.stack.push(TU.cur); }
   else { if(TU && TU.img) URL.revokeObjectURL(TU.img); TU = {from:o.from, stack:[], img:o.img || null, tok:0}; }
   const card = o.cardId ? byId[o.cardId] : o.word ? byKo(o.word) : null;
-  TU.cur = {cardId:card ? card.id : null, word:card ? card.ko : (o.word || null), img:o.img || null, photo:!!(o.photo || o.img)};
+  TU.cur = {cardId:card ? card.id : null, word:card ? card.ko : (o.word || null), img:o.img || null, file:o.file || null, photo:!!(o.photo || o.img)};
   const reading = TU.cur.photo && !o.instant;
   tutorRender(reading);
   if(!reading) return;
-  const tok = ++TU.tok;
-  setTimeout(() => { if(TU && TU.tok === tok && $('.tutor', layer)) tutorReveal(); }, RM.matches ? 350 : 1600);
+  const tok = ++TU.tok, alive = () => TU && TU.tok === tok && $('.tutor', layer);
+  if(TU.cur.file && !TU.cur.word){   // own photo: let Claude read it, then reveal (typing is the fallback)
+    const cur = TU.cur, t0 = performance.now();
+    readSign(cur.file).catch(() => null).then(found => {
+      if(!alive()) return;
+      if(found){
+        const c = byKo(found.word);
+        if(!c && found.en && !OFF_WORDS[found.word]) OFF_WORDS[found.word] = {en:found.en, piece:null};   // meaning for words outside the 120 cards
+        Object.assign(cur, {word:c ? c.ko : found.word, cardId:c ? c.id : null, box:found.box, ocr:true});
+      }
+      setTimeout(() => { if(alive()) tutorReveal(); }, Math.max(0, 1200 - (performance.now() - t0)));
+    });
+    return;
+  }
+  setTimeout(() => { if(alive()) tutorReveal(); }, RM.matches ? 350 : 1600);
 }
 function tutorPhoto(cur){
   const c = cur.cardId ? byId[cur.cardId] : null;
@@ -1851,7 +1894,7 @@ function tutorRender(reading){
       <div class="tu-body">${reading ? '' : tutorBody(cur)}</div></div>
     <button class="icon-btn tu-close" data-act="tu-back" aria-label="${back ? t('tu.back') : t('common.close')}">${ico(back ? 'back' : 'x', 24)}</button>
     ${reading ? '' : tutorFoot(cur)}</div>`;
-  if(!reading) logScan(cur);
+  if(!reading){ logScan(cur); showOwnBox(); }
 }
 function tutorReveal(){   // the "AI" finished reading: shrink the photo, show the word box and the explanation
   const ph = $('.tu-photo', layer); if(!ph) return;
@@ -1860,6 +1903,7 @@ function tutorReveal(){   // the "AI" finished reading: shrink the photo, show t
   ph.classList.remove('tall');
   $('.tu-body', layer).innerHTML = tutorBody(TU.cur);
   $('.tutor', layer).insertAdjacentHTML('beforeend', tutorFoot(TU.cur));
+  showOwnBox();
   logScan(TU.cur);
 }
 function tutorAsk(){   // own photo: the prototype can't read it, so the user types the word
@@ -2164,9 +2208,9 @@ $('#screen').addEventListener('input', e => {
 });
 $('#screen').addEventListener('change', e => {
   if(e.target.id !== 'scanFile' || !e.target.files || !e.target.files[0]) return;
-  const url = URL.createObjectURL(e.target.files[0]);
+  const file = e.target.files[0], url = URL.createObjectURL(file);
   e.target.value = '';
-  openTutor({img:url, from:'scan'});
+  openTutor({img:url, file, from:'scan'});
 });
 
 /* =========================================================
@@ -2467,6 +2511,10 @@ $('#screen').addEventListener('click', async e=>{
     case 'tu-word': openTutor({cardId:arg, from:TU?TU.from:route, instant:true, push:true}); break;
     case 'tu-back': tutorBack(); break;
     case 'tu-pick': tutorAnswer(arg); break;
+    case 'tu-fix': {   // Claude read the wrong word: clear it and let the learner type it
+      ['.tu-fix','.tu-foot','.tu-photo .word-box'].forEach(q => { const n = $(q, layer); if(n) n.remove(); });
+      const img = $('.tu-photo img.ph-main', layer); if(img){ delete img.dataset.box; img.style.transform = ''; }
+      $('.tu-body', layer).innerHTML = ''; Object.assign(TU.cur, {word:null, cardId:null, box:null, ocr:false}); tutorAsk(); break; }
     case 'tu-save': tutorSave(arg); break;
     case 'tu-study': startSession('list', arg.split(',')); break;
     case 'quiz': startQuiz(arg); break;
