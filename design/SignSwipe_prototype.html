@@ -316,7 +316,7 @@ img.ph-main{object-fit:contain!important}
 .btn.danger{background:var(--danger);color:#fff}
 .bsheet{width:100%;max-height:90%;overflow-y:auto;background:var(--surface);border-radius:24px 24px 0 0;padding:0 0 calc(var(--sb) + 16px);animation:up .3s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{transform:translateY(100%)}}
-.bs-photo{position:relative;height:220px;background:#222}
+.bs-photo{position:relative;height:220px;background:#222;overflow:hidden}   /* the word zoom must stay inside the header photo */
 .bs-photo svg{position:absolute;inset:0;width:100%;height:100%}
 .bs-close{position:absolute;top:12px;right:12px;background:rgba(0,0,0,.45);color:#fff}
 .bs-body{padding:20px}
@@ -2074,7 +2074,7 @@ function quizPick(i){
   it.picked = i;
   if(it.opts[i] !== it.ans){   // a miss sends the word back to the review deck
     const id = it.card.id, p = P(id) ? {...P(id)} : {box:0, seen:0, know:0};
-    p.box = 1; p.seen++; p.last = today(); p.due = today();
+    p.box = 1; p.seen++; p.due = today();   // back to review, but a quiz miss is not "studied today" (no p.last)
     store.progress[id] = p; save();
   }
   render();
