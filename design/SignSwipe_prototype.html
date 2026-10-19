@@ -118,8 +118,8 @@ img.ph-main{object-fit:contain!important}
 .dim{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .25s;pointer-events:none}
 .card.revealed .dim{opacity:1}
 .stamp{position:absolute;top:calc(var(--st) + 128px);padding:6px 14px;border:4px solid;border-radius:12px;font-weight:900;font-size:30px;letter-spacing:.04em;line-height:1.1;opacity:0;background:rgba(255,255,255,.92);pointer-events:none;z-index:3}
-.stamp-know{left:22px;color:var(--know);border-color:var(--know);transform:rotate(-14deg)}
-.stamp-learn{right:22px;color:var(--learn);border-color:var(--learn);transform:rotate(14deg);font-size:24px;text-align:center}
+.stamp-know{right:22px;color:var(--know);border-color:var(--know);transform:rotate(14deg)}
+.stamp-learn{left:22px;color:var(--learn);border-color:var(--learn);transform:rotate(-14deg);font-size:24px;text-align:center}
 .stamp-save{left:50%;top:56%;color:var(--save);border-color:var(--save);transform:translateX(-50%) rotate(-6deg)}
 .answer{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 132px);padding:20px;border-radius:var(--r-lg);background:var(--surface);color:var(--ink);
   opacity:0;transform:translateY(28px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2;box-shadow:0 12px 40px rgba(0,0,0,.35)}
@@ -177,10 +177,6 @@ img.ph-main{object-fit:contain!important}
 .round.bump{animation:bump .35s}
 .hud-hint{bottom:calc(var(--sb) + 100px);text-align:center;font-size:14px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
 .hud-hint .l{color:#FFB199;font-weight:800}.hud-hint .k{color:#8EE6A8;font-weight:800}
-.zoom-tip{position:absolute;left:16px;right:16px;top:calc(var(--st) + 60px);z-index:10;padding:16px 18px;border-radius:18px;background:rgba(20,22,26,.88);color:#fff;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.zoom-tip b{display:block;font-size:16px;margin-bottom:6px}
-.zoom-tip ul{margin:0 0 12px;padding-left:18px}
-.zoom-tip button{width:100%;height:44px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:15px}
 .coach{position:absolute;left:50%;top:58%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:9;pointer-events:none;animation:swing 1.8s ease-in-out infinite;transition:opacity .3s}
 @keyframes swing{0%,100%{transform:translateX(-56px) rotate(-12deg)}50%{transform:translateX(56px) rotate(12deg)}}
 
@@ -278,9 +274,15 @@ img.ph-main{object-fit:contain!important}
 .ob-arrow{position:relative;z-index:2;width:84px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:14px;text-align:center;line-height:1.25}
 .ob-arrow i{display:grid;place-items:center;width:58px;height:58px;border-radius:29px;color:#fff;font-style:normal;font-size:28px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .ob-arrow span{padding:3px 8px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
-.ob-arrow.l{color:var(--learn)}.ob-arrow.l i{background:var(--learn)}
-.ob-arrow.r{color:var(--know)}.ob-arrow.r i{background:var(--know)}
+.ob-arrow.l{color:var(--know)}.ob-arrow.l i{background:var(--know)}
+.ob-arrow.r{color:var(--learn)}.ob-arrow.r i{background:var(--learn)}
 .ob-arrow.u{color:var(--save)}.ob-arrow.u i{background:var(--save)}
+.ob-zoom .photo{transform-origin:50% 38%;animation:obzoom 3s ease-in-out infinite}
+@keyframes obzoom{0%,15%,100%{transform:none}45%,70%{transform:scale(1.8)}}
+.ob-finger{position:absolute;left:50%;top:38%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;background:rgba(255,255,255,.55);border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.35);z-index:2}
+.ob-finger.a{animation:obfa 3s ease-in-out infinite}.ob-finger.b{animation:obfb 3s ease-in-out infinite}
+@keyframes obfa{0%,15%,100%{transform:translate(-22px,22px)}45%,70%{transform:translate(-62px,62px)}}
+@keyframes obfb{0%,15%,100%{transform:translate(22px,-22px)}45%,70%{transform:translate(62px,-62px)}}
 .ob-text{text-align:center;padding:24px 4px 0;min-height:150px}
 .ob-text .h1{font-size:26px}
 .dots{display:flex;gap:8px;justify-content:center;margin:12px 0 20px}
@@ -536,8 +538,8 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
     <button class="nbtn" data-lang="ko" aria-pressed="true">한국어</button><button class="nbtn" data-lang="en" aria-pressed="false">English</button>
     <h3>학습 화면 조작</h3>
     <ul>
-      <li><span>알아요</span><span><kbd>→</kbd> 오른쪽 스와이프</span></li>
-      <li><span>아직 몰라요</span><span><kbd>←</kbd> 왼쪽 스와이프</span></li>
+      <li><span>알아요</span><span><kbd>←</kbd> 왼쪽 스와이프</span></li>
+      <li><span>아직 몰라요</span><span><kbd>→</kbd> 오른쪽 스와이프</span></li>
       <li><span>저장 (판정 없음)</span><span><kbd>↑</kbd> 위로 스와이프</span></li>
       <li><span>정답 보기</span><span><kbd>Space</kbd> 탭</span></li>
       <li><span>되돌리기</span><span><kbd>Z</kbd></span></li>
@@ -1110,7 +1112,7 @@ function placeWordBox(img){
   const bx = ox + x*cw, by = oy + y*ch, bw = w*cw, bh = h*ch, cx = bx + bw/2, cy = by + bh/2;
   const full = img.dataset.mode === 'full';
   const tall = bh + bw*Math.abs(Math.tan(skew*Math.PI/180));   // vertical extent of a skewed box
-  const whole = full && !!img.closest('#deck');   // study cards open on the whole photo; the learner zooms by hand
+  const whole = full && !!img.closest('#deck,.ob-zoom');   // study cards open on the whole photo; the learner zooms by hand
   const z = whole ? 1 : Math.max(1, Math.min(2.4, (full?.7:.85)*W/bw, (full?.26:.6)*H/tall));
   const tx = whole ? cx : W/2, ty = whole ? cy : H*(full ? .33 : .5);
   img.style.transformOrigin = cx+'px '+cy+'px';
@@ -1222,7 +1224,9 @@ const I18N = {
     'tab.home':'Home','tab.saved':'Saved','tab.progress':'Progress','tab.settings':'Settings',
     'ob.read':'Can you read it?','ob.t1':'Read the Korean','ob.d1':'Each card shows a Korean word you\u2019ll see in Korea \u2014 on signs, menus, labels and notices. Sound it out before you check the answer.',
     'ob.t2':'Tap to reveal','ob.d2':'Tap the card to see the reading, meaning and pronunciation. Tap again to hide it.',
-    'ob.t3':'Swipe to sort','ob.d3':'Right if you know it, left if you’re still learning. Cards you miss come back for review.',
+    'hint.back':'<span class="k">← Know it</span>&nbsp;·&nbsp;<span class="l">Still learning →</span>',
+    'ob.t4':'Zoom with two fingers','ob.d4':'Spread to zoom in, pinch to zoom out. Drag to move a zoomed photo; to go on, zoom out or tap ✓ / ✗.','ob.pinch':'Two-finger zoom',
+    'ob.t3':'Swipe to sort','ob.d3':'Left if you know it, right if you’re still learning. Cards you miss come back for review.',
     'ob.still':'Still learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.next':'Next','ob.start':'Start learning',
     'ob.aria':v=>`Tutorial step ${v.i} of 3`,
     'home.streak':v=>`${v.n} day streak`,'home.title':'Ready to read<br>Korean words in Korea?','home.sub':'Signs, menus, labels and notices \u2014 3 minutes at a time.',
@@ -1262,7 +1266,6 @@ const I18N = {
     'study.learn':'Still learning','study.save':'Save this card','study.know':'Know it','study.photo':'Photo with Korean text',
     'stamp.know':'KNOW IT','stamp.learn':'STILL<br>LEARNING','stamp.save':'SAVED',
     'hint.front':'Tap the photo to reveal the answer',
-    'zt.title':'Zoom the photo','zt.1':'Spread two fingers to zoom in, pinch to zoom out','zt.2':'While zoomed in, drag to move the photo','zt.3':'To go to the next card while zoomed in, zoom out or use the ✓ / ✗ buttons','zt.4':'The magnifier at the top right zooms to the word','zt.ok':'Got it','hint.back':'<span class="l">← Still learning</span>&nbsp;·&nbsp;<span class="k">Know it →</span>',
     'tts.aria':v=>`Play pronunciation of ${v.ko}`,
     'toast.noReview':'Nothing to review right now','toast.noCards':'No cards here yet','toast.undid':'Undid last card',
     'toast.removed':'Removed from saved','toast.saved':'Saved to your list','toast.already':'Already in your saved list','toast.reset':'Progress reset',
@@ -1304,7 +1307,9 @@ const I18N = {
     'tab.home':'홈','tab.saved':'저장','tab.progress':'진행도','tab.settings':'설정',
     'ob.read':'읽을 수 있나요?','ob.t1':'한국어를 읽어 보세요','ob.d1':'카드마다 한국에서 실제로 보게 되는 한국어 단어가 나와요. 간판, 메뉴판, 상품 라벨, 안내문까지요. 정답을 보기 전에 소리 내어 읽어 보세요.',
     'ob.t2':'탭해서 정답 보기','ob.d2':'카드를 탭하면 읽는 법, 뜻, 발음이 나와요. 한 번 더 탭하면 닫혀요.',
-    'ob.t3':'스와이프로 분류하기','ob.d3':'알면 오른쪽, 아직 모르면 왼쪽으로 넘기세요. 모르는 카드는 나중에 다시 나와요.',
+    'hint.back':'<span class="k">← 알아요</span>&nbsp;·&nbsp;<span class="l">아직 몰라요 →</span>',
+    'ob.t4':'두 손가락으로 확대·축소','ob.d4':'벌리면 확대, 오므리면 축소돼요. 확대한 사진은 끌어서 움직이고, 다음 카드로 가려면 축소하거나 ✓ / ✗ 버튼을 눌러요.','ob.pinch':'두 손가락으로 확대',
+    'ob.t3':'스와이프로 분류하기','ob.d3':'알면 왼쪽, 아직 모르면 오른쪽으로 넘기세요. 모르는 카드는 나중에 다시 나와요.',
     'ob.still':'아직 몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.next':'다음','ob.start':'학습 시작',
     'ob.aria':v=>`튜토리얼 ${v.i} / 3단계`,
     'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국 곳곳의 한국어 단어,<br>읽어 볼까요?','home.sub':'간판, 메뉴판, 라벨, 안내문까지 하루 3분이면 돼요.',
@@ -1344,7 +1349,6 @@ const I18N = {
     'study.learn':'아직 몰라요','study.save':'이 카드 저장','study.know':'알아요','study.photo':'한국어가 쓰인 사진',
     'stamp.know':'알아요','stamp.learn':'아직<br>몰라요','stamp.save':'저장',
     'hint.front':'사진을 탭하면 정답이 나와요',
-    'zt.title':'사진 확대·축소','zt.1':'두 손가락을 벌리면 확대, 오므리면 축소돼요','zt.2':'확대한 상태에서는 끌어서 사진을 움직여요','zt.3':'확대 중에 다음 카드로 넘기려면 축소하거나 ✓ / ✗ 버튼을 눌러요','zt.4':'오른쪽 위 돋보기 버튼을 누르면 단어로 확대돼요','zt.ok':'알겠어요','hint.back':'<span class="l">← 아직 몰라요</span>&nbsp;·&nbsp;<span class="k">알아요 →</span>',
     'tts.aria':v=>`${v.ko} 발음 듣기`,
     'toast.noReview':'지금은 복습할 카드가 없어요','toast.noCards':'아직 카드가 없어요','toast.undid':'방금 카드를 되돌렸어요',
     'toast.removed':'저장을 해제했어요','toast.saved':'저장했어요','toast.already':'이미 저장한 카드예요','toast.reset':'학습 기록을 초기화했어요',
@@ -1529,10 +1533,12 @@ function viewOnboarding(){
     {vis:`<div class="mini">${scene(pharm,'full')}<div class="dim" style="opacity:1"></div><div class="mini-ans"><b lang="ko">약국</b><span>yakguk</span><strong>Pharmacy</strong></div></div>`,
      t:t('ob.t2'), d:t('ob.d2')},
     {vis:`<div class="ob-swipe"><div class="ob-arrow u"><i>↑</i><span>${t('ob.save')}</span></div>
-        <div class="ob-row"><div class="ob-arrow l"><i>←</i><span>${t('ob.still')}</span></div>
+        <div class="ob-row"><div class="ob-arrow l"><i>←</i><span>${t('ob.know')}</span></div>
         <div class="mini ob-mini-move" style="width:150px;height:220px">${scene(byId['food-001'],'full')}</div>
-        <div class="ob-arrow r"><i>→</i><span>${t('ob.know')}</span></div></div></div>`,
+        <div class="ob-arrow r"><i>→</i><span>${t('ob.still')}</span></div></div></div>`,
      t:t('ob.t3'), d:t('ob.d3')},
+    {vis:`<div class="mini ob-zoom"><div class="photo">${scene(byId['food-001'],'full')}</div><i class="ob-finger a"></i><i class="ob-finger b"></i><div class="mini-pill">${t('ob.pinch')}</div></div>`,
+     t:t('ob.t4'), d:t('ob.d4')},
   ];
   const s = steps[obStep], last = obStep===steps.length-1;
   return `<section class="ob" aria-label="${t('ob.aria',{i:obStep+1})}">
@@ -2143,12 +2149,11 @@ function renderStudy(){
     <div class="hud hud-hint" id="hint"></div>
     <div class="hud hud-bot">
       <button class="round sm" id="bUndo" data-act="undo" aria-label="${t('study.undo')}">${ico('undo',20)}</button>
-      <button class="round lg learn" id="pLearn" data-act="judge" data-arg="learn" aria-label="${t('study.learn')}">${ico('x',32)}</button>
-      <button class="round md" id="bSave" data-act="bm-current" aria-label="${t('study.save')}">${ico('bookmark',22)}</button>
       <button class="round lg know" id="pKnow" data-act="judge" data-arg="know" aria-label="${t('study.know')}">${ico('check',32)}</button>
+      <button class="round md" id="bSave" data-act="bm-current" aria-label="${t('study.save')}">${ico('bookmark',22)}</button>
+      <button class="round lg learn" id="pLearn" data-act="judge" data-arg="learn" aria-label="${t('study.learn')}">${ico('x',32)}</button>
     </div>
     ${store.hintSeen?'':`<div class="coach" id="coach">${HAND}</div>`}
-    ${store.zoomTipSeen?'':`<div class="zoom-tip" id="zoomTip" role="dialog" aria-label="${t('zt.title')}"><b>${t('zt.title')}</b><ul><li>${t('zt.1')}</li><li>${t('zt.2')}</li><li>${t('zt.3')}</li><li>${t('zt.4')}</li></ul><button data-act="zoom-tip">${t('zt.ok')}</button></div>`}
   </section>`;
   mountCards();
 }
@@ -2201,8 +2206,8 @@ const SWIPE = {dist:.25, speed:500, minFlick:30, tapMove:8, tapTime:500, upDist:
 function swipeIntent(dx, dy, vx, W, H){
   const adx=Math.abs(dx), ady=Math.abs(dy);
   const horizontal = adx >= ady*.5;                       // within ~63° of horizontal counts as a side swipe
-  if(horizontal && (dx >  W*SWIPE.dist || (vx >  SWIPE.speed && dx >  SWIPE.minFlick))) return 'know';
-  if(horizontal && (dx < -W*SWIPE.dist || (vx < -SWIPE.speed && dx < -SWIPE.minFlick))) return 'learn';
+  if(horizontal && (dx < -W*SWIPE.dist || (vx < -SWIPE.speed && dx < -SWIPE.minFlick))) return 'know';    // left = know, like flicking to the next photo
+  if(horizontal && (dx >  W*SWIPE.dist || (vx >  SWIPE.speed && dx >  SWIPE.minFlick))) return 'learn';
   if(dy < -H*SWIPE.upDist && ady > adx*2) return 'save';
   return null;
 }
@@ -2214,11 +2219,11 @@ function attachDrag(el){
   const paint = () => {
     el.style.transform = `translate(${dx}px,${dy}px) rotate(${dx/W*15}deg)`;
     const horizontal = Math.abs(dx) >= Math.abs(dy)*.5, steepUp = dy<0 && Math.abs(dy) > Math.abs(dx)*2;
-    stamps.know.style.opacity  = horizontal ? clamp(dx/(W*SWIPE.dist)) : 0;      // stamps preview the real outcome
-    stamps.learn.style.opacity = horizontal ? clamp(-dx/(W*SWIPE.dist)) : 0;
+    stamps.know.style.opacity  = horizontal ? clamp(-dx/(W*SWIPE.dist)) : 0;      // stamps preview the real outcome
+    stamps.learn.style.opacity = horizontal ? clamp(dx/(W*SWIPE.dist)) : 0;
     stamps.save.style.opacity  = steepUp ? clamp(-dy/(H*SWIPE.upDist)) : 0;
-    $('#pKnow').classList.toggle('hot', horizontal && dx > W*.12);                // Tinder-style: the matching button lights up
-    $('#pLearn').classList.toggle('hot', horizontal && dx < -W*.12);
+    $('#pKnow').classList.toggle('hot', horizontal && dx < -W*.12);                // Tinder-style: the matching button lights up
+    $('#pLearn').classList.toggle('hot', horizontal && dx > W*.12);
   };
   const reset = () => {
     el.style.transition='transform .45s cubic-bezier(.3,1.5,.5,1)';             // spring back
@@ -2305,7 +2310,7 @@ function commit(dir){
   if(RM.matches){ el.style.transition='opacity .2s'; el.style.opacity=0; }
   else{
     el.style.transition='transform .28s ease-out';
-    el.style.transform = `translate(${(dir==='know'?1:-1)*W*1.5}px,80px) rotate(${dir==='know'?28:-28}deg)`;
+    el.style.transform = `translate(${(dir==='know'?-1:1)*W*1.5}px,80px) rotate(${dir==='know'?-28:28}deg)`;
   }
   const under = $('#deck .card.under'); if(under) under.classList.add('promote');
   record(id, dir);
@@ -2348,7 +2353,7 @@ function undo(){
   const el = topCard();
   if(!RM.matches){
     el.style.transition='none';
-    el.style.transform = `translate(${h.dir==='know'?600:-600}px,80px) rotate(${h.dir==='know'?28:-28}deg)`;
+    el.style.transform = `translate(${h.dir==='know'?-600:600}px,80px) rotate(${h.dir==='know'?-28:28}deg)`;
     void el.offsetWidth;
     el.style.transition='transform .35s cubic-bezier(.2,.8,.2,1)'; el.style.transform='';
   }
@@ -2403,7 +2408,6 @@ $('#screen').addEventListener('click', async e=>{
     case 'judge': commit(arg); break;
     case 'undo': undo(); break;
     case 'bm-current': toggleBookmarkCurrent(); break;
-    case 'zoom-tip': store.zoomTipSeen = true; save(); $('#zoomTip').remove(); break;
     case 'zoom': { const el = topCard(); if(el) el.zoomToWord(); break; }
     case 'exit': exitStudy(); break;
     case 'toggle': store.settings[arg]=!store.settings[arg]; save(); render(); break;
@@ -2445,8 +2449,8 @@ document.addEventListener('keydown', e=>{
   }
   if(route!=='study' || !S) return;
   const k = e.key;
-  if(k==='ArrowRight'){ e.preventDefault(); commit('know'); }
-  else if(k==='ArrowLeft'){ e.preventDefault(); commit('learn'); }
+  if(k==='ArrowLeft'){ e.preventDefault(); commit('know'); }
+  else if(k==='ArrowRight'){ e.preventDefault(); commit('learn'); }
   else if(k==='ArrowUp'){ e.preventDefault(); saveCurrent(); }
   else if(k===' '||k==='Enter'){
     // A focused button keeps its normal Enter/Space activation only when it was reached with the keyboard (focus-visible)
@@ -2459,7 +2463,7 @@ document.addEventListener('keydown', e=>{
 });
 
 $('#nReset').onclick = ()=>{ try{localStorage.removeItem(KEY);}catch(e){} store=DEFAULTS(); obStep=0; go('onboarding'); };
-$('#nOnb').onclick = ()=>{ store.hintSeen = store.zoomTipSeen = false; save(); obStep=0; go('onboarding'); };   // replay every first-time hint
+$('#nOnb').onclick = ()=>{ store.hintSeen = false; save(); obStep=0; go('onboarding'); };   // replay every first-time hint
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 function setLang(v){
   store.settings.lang=v; save(); document.documentElement.lang=v;
