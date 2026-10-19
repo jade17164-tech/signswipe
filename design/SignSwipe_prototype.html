@@ -107,7 +107,7 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 img.ph-bg{object-fit:cover!important;filter:blur(18px) brightness(.65);transform:scale(1.15)}
 img.ph-main{object-fit:contain!important}
 /* Key word highlight: yellow marker box. The rest of the photo stays fully visible so other Korean text can be read too */
-.word-box{position:absolute;border:4px solid #FFE14D;border-radius:10px;background:rgba(255,225,77,.18);
+.word-box{position:absolute;border:calc(4px / var(--z,1)) solid #FFE14D;border-radius:10px;background:rgba(255,225,77,.18);
   box-shadow:0 0 0 2px rgba(0,0,0,.35),0 0 26px 6px rgba(255,225,77,.65);pointer-events:none;animation:wordpop .6s ease-out}
 @keyframes wordpop{0%{opacity:0}100%{opacity:1}}
 .under .word-box{animation:none}
@@ -152,6 +152,7 @@ img.ph-main{object-fit:contain!important}
 .hud-top{top:calc(var(--st) + 4px);height:44px;display:flex;align-items:center;gap:12px;padding:0 12px}
 .icon-btn{display:grid;place-items:center;width:44px;height:44px;border-radius:22px;flex:none}
 .hud-top .icon-btn{color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.5))}
+#bZoom{background:rgba(0,0,0,.4);filter:none}
 .progress{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
 .progress i{display:block;height:100%;background:#fff;border-radius:2px;transition:width .3s}
 .counter{min-width:48px;text-align:right;font-weight:700;font-size:15px;padding-right:6px;text-shadow:0 1px 3px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
@@ -176,6 +177,10 @@ img.ph-main{object-fit:contain!important}
 .round.bump{animation:bump .35s}
 .hud-hint{bottom:calc(var(--sb) + 100px);text-align:center;font-size:14px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
 .hud-hint .l{color:#FFB199;font-weight:800}.hud-hint .k{color:#8EE6A8;font-weight:800}
+.zoom-tip{position:absolute;left:16px;right:16px;top:calc(var(--st) + 60px);z-index:10;padding:16px 18px;border-radius:18px;background:rgba(20,22,26,.88);color:#fff;font-size:14px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.zoom-tip b{display:block;font-size:16px;margin-bottom:6px}
+.zoom-tip ul{margin:0 0 12px;padding-left:18px}
+.zoom-tip button{width:100%;height:44px;border-radius:12px;background:#fff;color:#111;font-weight:700;font-size:15px}
 .coach{position:absolute;left:50%;top:58%;width:76px;height:76px;margin:-38px 0 0 -38px;z-index:9;pointer-events:none;animation:swing 1.8s ease-in-out infinite;transition:opacity .3s}
 @keyframes swing{0%,100%{transform:translateX(-56px) rotate(-12deg)}50%{transform:translateX(56px) rotate(12deg)}}
 
@@ -268,18 +273,19 @@ img.ph-main{object-fit:contain!important}
 .mini-ans span{font-size:13px;color:var(--ink2)}
 .mini-ans strong{display:block;font-size:16px;margin-top:2px}
 .mini-pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.92);border-radius:16px;padding:6px 12px;font-size:12px;font-weight:600}
-.ob-arrow{position:absolute;top:50%;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:13px;transform:translateY(-50%)}
-.ob-arrow i{display:grid;place-items:center;width:44px;height:44px;border-radius:22px;color:#fff;font-style:normal;font-size:22px}
+.ob-arrow{position:absolute;top:50%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:15px;transform:translateY(-50%)}   /* above the moving card so it never hides them */
+.ob-arrow i{display:grid;place-items:center;width:58px;height:58px;border-radius:29px;color:#fff;font-style:normal;font-size:28px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.ob-arrow span{padding:3px 10px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
 .ob-arrow.l{left:0;color:var(--learn)}.ob-arrow.l i{background:var(--learn)}
 .ob-arrow.r{right:0;color:var(--know)}.ob-arrow.r i{background:var(--know)}
-.ob-arrow.u{top:12%;left:50%;transform:translate(-50%,-50%);color:var(--save)}.ob-arrow.u i{background:var(--save)}
+.ob-arrow.u{top:9%;left:50%;transform:translate(-50%,-50%);color:var(--save)}.ob-arrow.u i{background:var(--save)}
 .ob-text{text-align:center;padding:24px 4px 0;min-height:150px}
 .ob-text .h1{font-size:26px}
 .dots{display:flex;gap:8px;justify-content:center;margin:12px 0 20px}
 .dots i{width:8px;height:8px;border-radius:4px;background:#D1D5DB;transition:width .25s}
 .dots i.on{width:24px;background:var(--ink)}
 .ob-mini-move{animation:obmove 2.4s ease-in-out infinite}
-@keyframes obmove{0%,100%{transform:none}25%{transform:translateX(46px) rotate(8deg)}50%{transform:none}75%{transform:translateX(-46px) rotate(-8deg)}}
+@keyframes obmove{0%,100%{transform:none}25%{transform:translateX(34px) rotate(7deg)}50%{transform:none}75%{transform:translateX(-34px) rotate(-7deg)}}
 
 /* ===== Overlays ===== */
 .scrim{position:absolute;inset:0;background:rgba(17,24,39,.45);z-index:40;display:flex;align-items:center;justify-content:center;animation:fade .2s}
@@ -535,6 +541,8 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
       <li><span>되돌리기</span><span><kbd>Z</kbd></span></li>
       <li><span>발음 듣기</span><span><kbd>P</kbd></span></li>
       <li><span>학습 그만하기</span><span><kbd>Esc</kbd></span></li>
+      <li><span>사진 확대·축소</span><span>두 손가락 · 마우스 휠 · 🔍</span></li>
+      <li><span>확대 중 사진 이동</span><span>한 손가락으로 끌기</span></li>
     </ul>
     <h3>AI 간판 선생님 (v1.8)</h3>
     <div>하단 가운데 📷 <b>찍기</b> 탭에서 간판 사진을 찍거나 거리 사진 예시를 누르면, AI 선생님이 뜻·실제 발음(규칙)·단어 가족·헷갈리는 단어·반대말을 알려 줘요. 학습 중 정답 패널의 ✨ 버튼으로도 열 수 있어요. 시연용이라 설명은 카드 데이터와 발음 규칙 엔진으로 만들어요.</div>
@@ -1100,7 +1108,7 @@ function placeWordBox(img){
   const bx = ox + x*cw, by = oy + y*ch, bw = w*cw, bh = h*ch, cx = bx + bw/2, cy = by + bh/2;
   const full = img.dataset.mode === 'full';
   const tall = bh + bw*Math.abs(Math.tan(skew*Math.PI/180));   // vertical extent of a skewed box
-  const whole = full && store.settings.fullPhoto;   // study-screen toggle: show the photo at its own size
+  const whole = full && !!img.closest('#deck');   // study cards open on the whole photo; the learner zooms by hand
   const z = whole ? 1 : Math.max(1, Math.min(2.4, (full?.7:.85)*W/bw, (full?.26:.6)*H/tall));
   const tx = whole ? cx : W/2, ty = whole ? cy : H*(full ? .33 : .5);
   img.style.transformOrigin = cx+'px '+cy+'px';
@@ -1213,7 +1221,7 @@ const I18N = {
     'ob.read':'Can you read it?','ob.t1':'Read the Korean','ob.d1':'Each card shows a Korean word you\u2019ll see in Korea \u2014 on signs, menus, labels and notices. Sound it out before you check the answer.',
     'ob.t2':'Tap to reveal','ob.d2':'Tap the card to see the reading, meaning and pronunciation. Tap again to hide it.',
     'ob.t3':'Swipe to sort','ob.d3':'Right if you know it, left if you’re still learning. Cards you miss come back for review.',
-    'ob.still':'Still<br>learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.next':'Next','ob.start':'Start learning',
+    'ob.still':'Still learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.next':'Next','ob.start':'Start learning',
     'ob.aria':v=>`Tutorial step ${v.i} of 3`,
     'home.streak':v=>`${v.n} day streak`,'home.title':'Ready to read<br>Korean words in Korea?','home.sub':'Signs, menus, labels and notices \u2014 3 minutes at a time.',
     'home.today':'Today’s cards','home.meta':v=>`${v.size} cards · about ${v.min} min`,'home.start':'Start',
@@ -1251,7 +1259,8 @@ const I18N = {
     'study.aria':'Study session','study.leave':'Leave session','study.zoomOut':'Show the whole photo','study.zoomIn':'Zoom in on the word','study.progress':'Session progress','study.undo':'Undo last card',
     'study.learn':'Still learning','study.save':'Save this card','study.know':'Know it','study.photo':'Photo with Korean text',
     'stamp.know':'KNOW IT','stamp.learn':'STILL<br>LEARNING','stamp.save':'SAVED',
-    'hint.front':'Tap the photo to reveal the answer','hint.back':'<span class="l">← Still learning</span>&nbsp;·&nbsp;<span class="k">Know it →</span>',
+    'hint.front':'Tap the photo to reveal the answer',
+    'zt.title':'Zoom the photo','zt.1':'Spread two fingers to zoom in, pinch to zoom out','zt.2':'While zoomed in, drag to move the photo','zt.3':'To go to the next card while zoomed in, zoom out or use the ✓ / ✗ buttons','zt.4':'The magnifier at the top right zooms to the word','zt.ok':'Got it','hint.back':'<span class="l">← Still learning</span>&nbsp;·&nbsp;<span class="k">Know it →</span>',
     'tts.aria':v=>`Play pronunciation of ${v.ko}`,
     'toast.noReview':'Nothing to review right now','toast.noCards':'No cards here yet','toast.undid':'Undid last card',
     'toast.removed':'Removed from saved','toast.saved':'Saved to your list','toast.already':'Already in your saved list','toast.reset':'Progress reset',
@@ -1294,7 +1303,7 @@ const I18N = {
     'ob.read':'읽을 수 있나요?','ob.t1':'한국어를 읽어 보세요','ob.d1':'카드마다 한국에서 실제로 보게 되는 한국어 단어가 나와요. 간판, 메뉴판, 상품 라벨, 안내문까지요. 정답을 보기 전에 소리 내어 읽어 보세요.',
     'ob.t2':'탭해서 정답 보기','ob.d2':'카드를 탭하면 읽는 법, 뜻, 발음이 나와요. 한 번 더 탭하면 닫혀요.',
     'ob.t3':'스와이프로 분류하기','ob.d3':'알면 오른쪽, 아직 모르면 왼쪽으로 넘기세요. 모르는 카드는 나중에 다시 나와요.',
-    'ob.still':'아직<br>몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.next':'다음','ob.start':'학습 시작',
+    'ob.still':'아직 몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.next':'다음','ob.start':'학습 시작',
     'ob.aria':v=>`튜토리얼 ${v.i} / 3단계`,
     'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국 곳곳의 한국어 단어,<br>읽어 볼까요?','home.sub':'간판, 메뉴판, 라벨, 안내문까지 하루 3분이면 돼요.',
     'home.today':'오늘의 카드','home.meta':v=>`${v.size}장 · 약 ${v.min}분`,'home.start':'시작',
@@ -1332,7 +1341,8 @@ const I18N = {
     'study.aria':'학습 세션','study.leave':'학습 그만하기','study.zoomOut':'사진 전체 보기','study.zoomIn':'글자 확대해서 보기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
     'study.learn':'아직 몰라요','study.save':'이 카드 저장','study.know':'알아요','study.photo':'한국어가 쓰인 사진',
     'stamp.know':'알아요','stamp.learn':'아직<br>몰라요','stamp.save':'저장',
-    'hint.front':'사진을 탭하면 정답이 나와요','hint.back':'<span class="l">← 아직 몰라요</span>&nbsp;·&nbsp;<span class="k">알아요 →</span>',
+    'hint.front':'사진을 탭하면 정답이 나와요',
+    'zt.title':'사진 확대·축소','zt.1':'두 손가락을 벌리면 확대, 오므리면 축소돼요','zt.2':'확대한 상태에서는 끌어서 사진을 움직여요','zt.3':'확대 중에 다음 카드로 넘기려면 축소하거나 ✓ / ✗ 버튼을 눌러요','zt.4':'오른쪽 위 돋보기 버튼을 누르면 단어로 확대돼요','zt.ok':'알겠어요','hint.back':'<span class="l">← 아직 몰라요</span>&nbsp;·&nbsp;<span class="k">알아요 →</span>',
     'tts.aria':v=>`${v.ko} 발음 듣기`,
     'toast.noReview':'지금은 복습할 카드가 없어요','toast.noCards':'아직 카드가 없어요','toast.undid':'방금 카드를 되돌렸어요',
     'toast.removed':'저장을 해제했어요','toast.saved':'저장했어요','toast.already':'이미 저장한 카드예요','toast.reset':'학습 기록을 초기화했어요',
@@ -1497,9 +1507,9 @@ function viewOnboarding(){
      t:t('ob.t1'), d:t('ob.d1')},
     {vis:`<div class="mini">${scene(pharm,'full')}<div class="dim" style="opacity:1"></div><div class="mini-ans"><b lang="ko">약국</b><span>yakguk</span><strong>Pharmacy</strong></div></div>`,
      t:t('ob.t2'), d:t('ob.d2')},
-    {vis:`<div style="position:relative;width:330px;height:360px;display:flex;align-items:center;justify-content:center">
-        <div class="ob-arrow l"><i>←</i>${t('ob.still')}</div><div class="ob-arrow r"><i>→</i>${t('ob.know')}</div><div class="ob-arrow u"><i>↑</i>${t('ob.save')}</div>
-        <div class="mini ob-mini-move" style="width:190px;height:270px">${scene(byId['food-001'],'full')}</div></div>`,
+    {vis:`<div style="position:relative;width:min(340px,100%);height:400px;display:flex;align-items:center;justify-content:center;padding-top:40px">
+        <div class="ob-arrow l"><i>←</i><span>${t('ob.still')}</span></div><div class="ob-arrow r"><i>→</i><span>${t('ob.know')}</span></div><div class="ob-arrow u"><i>↑</i><span>${t('ob.save')}</span></div>
+        <div class="mini ob-mini-move" style="width:170px;height:245px">${scene(byId['food-001'],'full')}</div></div>`,
      t:t('ob.t3'), d:t('ob.d3')},
   ];
   const s = steps[obStep], last = obStep===steps.length-1;
@@ -2115,6 +2125,7 @@ function renderStudy(){
       <button class="round lg know" id="pKnow" data-act="judge" data-arg="know" aria-label="${t('study.know')}">${ico('check',32)}</button>
     </div>
     ${store.hintSeen?'':`<div class="coach" id="coach">${HAND}</div>`}
+    ${store.zoomTipSeen?'':`<div class="zoom-tip" id="zoomTip" role="dialog" aria-label="${t('zt.title')}"><b>${t('zt.title')}</b><ul><li>${t('zt.1')}</li><li>${t('zt.2')}</li><li>${t('zt.3')}</li><li>${t('zt.4')}</li></ul><button data-act="zoom-tip">${t('zt.ok')}</button></div>`}
   </section>`;
   mountCards();
 }
@@ -2148,7 +2159,7 @@ function updateHud(){
   const bm = cur && store.bookmarks.includes(cur);
   $('#bSave').classList.toggle('on', !!bm); $('#bSave').setAttribute('aria-pressed', !!bm);
   $('#hint').innerHTML = S.revealed ? t('hint.back') : t('hint.front');
-  const zb = $('#bZoom'), whole = !!store.settings.fullPhoto;
+  const top = topCard(), whole = !top || !top.view || top.view.z <= 1, zb = $('#bZoom');
   zb.innerHTML = ico(whole ? 'zin' : 'zout', 24); zb.setAttribute('aria-label', t(whole ? 'study.zoomIn' : 'study.zoomOut')); zb.setAttribute('aria-pressed', whole);
 }
 
@@ -2192,13 +2203,49 @@ function attachDrag(el){
     $('#pKnow').classList.remove('hot'); $('#pLearn').classList.remove('hot');
     setTimeout(()=>el.classList.remove('moving'),300);
   };
+  /* Map-style zoom: two fingers pinch, one finger pans while zoomed in, the wheel zooms on desktop */
+  const photo = $('.photo', el), v = el.view = {z:1, x:0, y:0}, pts = new Map();
+  let pinch = null, pan = null;
+  const apply = (anim) => {
+    v.z = Math.max(1, Math.min(5, v.z));
+    v.x = Math.max(W - v.z*W, Math.min(0, v.x)); v.y = Math.max(H - v.z*H, Math.min(0, v.y));   // never show past the photo edge
+    photo.style.transition = anim ? 'transform .3s ease' : 'none';
+    photo.style.transformOrigin = '0 0'; photo.style.transform = `translate(${v.x}px,${v.y}px) scale(${v.z})`;
+    photo.style.setProperty('--z', v.z);
+  };
+  const local = e => { const r = el.getBoundingClientRect(); return [(e.clientX-r.left)/scale, (e.clientY-r.top)/scale]; };
+  const zoomAt = (px, py, z) => { const qx = (px-v.x)/v.z, qy = (py-v.y)/v.z; v.z = Math.max(1, Math.min(5, z)); v.x = px - v.z*qx; v.y = py - v.z*qy; apply(); };
+  el.zoomToWord = () => {
+    const b = $('.word-box', photo);
+    if(v.z > 1 || !b){ v.z = 1; v.x = v.y = 0; }
+    else { const cx = b.offsetLeft + b.offsetWidth/2, cy = b.offsetTop + b.offsetHeight/2;
+      v.z = Math.min(.8*W/b.offsetWidth, .3*H/b.offsetHeight, 4); v.x = W/2 - v.z*cx; v.y = H*.4 - v.z*cy; }
+    apply(true); updateHud();
+  };
+  el.addEventListener('wheel', e=>{ e.preventDefault(); const [px,py] = local(e); zoomAt(px, py, v.z * Math.exp(-e.deltaY/400)); updateHud(); }, {passive:false});
   el.addEventListener('pointerdown', e=>{
     if(S.busy || e.button>0 || e.target.closest('button,a')) return;
+    pts.set(e.pointerId, local(e));
+    if(pts.size === 2){   // second finger: switch from swipe to pinch
+      const [a,b] = [...pts.values()];
+      pinch = {d:Math.hypot(a[0]-b[0], a[1]-b[1]) || 1, z:v.z, qx:((a[0]+b[0])/2 - v.x)/v.z, qy:((a[1]+b[1])/2 - v.y)/v.z};
+      down = false; pan = null; dx = dy = 0; el.style.transform = ''; Object.values(stamps).forEach(s=>s.style.opacity=0); el.classList.remove('moving');
+      try{ el.setPointerCapture(e.pointerId); }catch(err){}
+      return;
+    }
+    if(pts.size > 2 || pinch) return;
+    if(v.z > 1){ try{ el.setPointerCapture(e.pointerId); }catch(err){} pan = {sx:e.clientX, sy:e.clientY, x:v.x, y:v.y, t0:performance.now(), moved:0}; return; }
     try{ el.setPointerCapture(e.pointerId); }catch(err){}
     down=true; sx=e.clientX; sy=e.clientY; dx=dy=0; t0=performance.now();
     samples=[[t0,0]]; el.style.transition='none';
   });
   el.addEventListener('pointermove', e=>{
+    if(pts.has(e.pointerId)) pts.set(e.pointerId, local(e));
+    if(pinch){ if(pts.size < 2) return;
+      const [a,b] = [...pts.values()], mx = (a[0]+b[0])/2, my = (a[1]+b[1])/2;
+      v.z = Math.max(1, Math.min(5, pinch.z * Math.hypot(a[0]-b[0], a[1]-b[1]) / pinch.d)); v.x = mx - v.z*pinch.qx; v.y = my - v.z*pinch.qy; apply(); return; }
+    if(pan){ const mx = (e.clientX-pan.sx)/scale, my = (e.clientY-pan.sy)/scale; pan.moved = Math.max(pan.moved, Math.hypot(mx,my));
+      v.x = pan.x + mx; v.y = pan.y + my; apply(); return; }
     if(!down) return;
     dx=(e.clientX-sx)/scale; dy=(e.clientY-sy)/scale;
     if(Math.hypot(dx,dy)>SWIPE.tapMove){ el.classList.add('moving'); hideCoach(); }
@@ -2207,6 +2254,9 @@ function attachDrag(el){
     paint();
   });
   const end = e=>{
+    pts.delete(e.pointerId);
+    if(pinch){ if(!pts.size){ pinch = null; if(v.z < 1.08){ v.z = 1; v.x = v.y = 0; apply(true); } updateHud(); } return; }
+    if(pan){ const tap = e.type==='pointerup' && pan.moved < SWIPE.tapMove && performance.now()-pan.t0 < SWIPE.tapTime; pan = null; if(tap) setReveal(!S.revealed); return; }
     if(!down) return; down=false;
     const dt=performance.now()-t0, [ta,xa]=samples[0], [tb,xb]=samples[samples.length-1];
     const vx = tb>ta ? (xb-xa)/(tb-ta)*1000 : 0;   // px/s
@@ -2330,7 +2380,8 @@ $('#screen').addEventListener('click', async e=>{
     case 'judge': commit(arg); break;
     case 'undo': undo(); break;
     case 'bm-current': toggleBookmarkCurrent(); break;
-    case 'zoom': store.settings.fullPhoto = !store.settings.fullPhoto; save(); document.querySelectorAll('#deck img.ph-main').forEach(placeWordBox); updateHud(); break;
+    case 'zoom-tip': store.zoomTipSeen = true; save(); $('#zoomTip').remove(); break;
+    case 'zoom': { const el = topCard(); if(el) el.zoomToWord(); break; }
     case 'exit': exitStudy(); break;
     case 'toggle': store.settings[arg]=!store.settings[arg]; save(); render(); break;
     case 'size': store.settings.sessionSize=+arg; save(); render(); break;
@@ -2385,7 +2436,7 @@ document.addEventListener('keydown', e=>{
 });
 
 $('#nReset').onclick = ()=>{ try{localStorage.removeItem(KEY);}catch(e){} store=DEFAULTS(); obStep=0; go('onboarding'); };
-$('#nOnb').onclick = ()=>{ obStep=0; go('onboarding'); };
+$('#nOnb').onclick = ()=>{ store.hintSeen = store.zoomTipSeen = false; save(); obStep=0; go('onboarding'); };   // replay every first-time hint
 document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
 function setLang(v){
   store.settings.lang=v; save(); document.documentElement.lang=v;
