@@ -273,19 +273,21 @@ img.ph-main{object-fit:contain!important}
 .mini-ans span{font-size:13px;color:var(--ink2)}
 .mini-ans strong{display:block;font-size:16px;margin-top:2px}
 .mini-pill{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);white-space:nowrap;background:rgba(255,255,255,.92);border-radius:16px;padding:6px 12px;font-size:12px;font-weight:600}
-.ob-arrow{position:absolute;top:50%;z-index:2;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:15px;transform:translateY(-50%)}   /* above the moving card so it never hides them */
+.ob-swipe{display:flex;flex-direction:column;align-items:center;gap:14px}
+.ob-row{display:flex;align-items:center;gap:6px}   /* arrows sit beside the card, not on it */
+.ob-arrow{position:relative;z-index:2;width:84px;flex:none;display:flex;flex-direction:column;align-items:center;gap:6px;font-weight:800;font-size:14px;text-align:center;line-height:1.25}
 .ob-arrow i{display:grid;place-items:center;width:58px;height:58px;border-radius:29px;color:#fff;font-style:normal;font-size:28px;box-shadow:0 4px 12px rgba(0,0,0,.25)}
-.ob-arrow span{padding:3px 10px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15);white-space:nowrap}
-.ob-arrow.l{left:0;color:var(--learn)}.ob-arrow.l i{background:var(--learn)}
-.ob-arrow.r{right:0;color:var(--know)}.ob-arrow.r i{background:var(--know)}
-.ob-arrow.u{top:9%;left:50%;transform:translate(-50%,-50%);color:var(--save)}.ob-arrow.u i{background:var(--save)}
+.ob-arrow span{padding:3px 8px;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgba(0,0,0,.15)}
+.ob-arrow.l{color:var(--learn)}.ob-arrow.l i{background:var(--learn)}
+.ob-arrow.r{color:var(--know)}.ob-arrow.r i{background:var(--know)}
+.ob-arrow.u{color:var(--save)}.ob-arrow.u i{background:var(--save)}
 .ob-text{text-align:center;padding:24px 4px 0;min-height:150px}
 .ob-text .h1{font-size:26px}
 .dots{display:flex;gap:8px;justify-content:center;margin:12px 0 20px}
 .dots i{width:8px;height:8px;border-radius:4px;background:#D1D5DB;transition:width .25s}
 .dots i.on{width:24px;background:var(--ink)}
 .ob-mini-move{animation:obmove 2.4s ease-in-out infinite}
-@keyframes obmove{0%,100%{transform:none}25%{transform:translateX(34px) rotate(7deg)}50%{transform:none}75%{transform:translateX(-34px) rotate(-7deg)}}
+@keyframes obmove{0%,100%{transform:none}25%{transform:translateX(12px) rotate(6deg)}50%{transform:none}75%{transform:translateX(-12px) rotate(-6deg)}}
 
 /* ===== Overlays ===== */
 .scrim{position:absolute;inset:0;background:rgba(17,24,39,.45);z-index:40;display:flex;align-items:center;justify-content:center;animation:fade .2s}
@@ -1199,7 +1201,7 @@ const HAND = `<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"
    4. Persistent store (localStorage, PRD §7.3, NFR-10)
    ========================================================= */
 const KEY='signswipe.v1';
-const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sessionSize:20, lang:'ko'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[]});
+const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sfx:true, sessionSize:20, lang:'ko'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[]});
 let store = load();
 function load(){
   try{
@@ -1250,7 +1252,7 @@ const I18N = {
     'prog.empty':'Start your first session to see progress here.','prog.studied':'Studied','prog.mastered':'Mastered','prog.streak':'Day streak',
     'prog.stages':'Learning stages','prog.new':'New','prog.byCat':'By category',
     'set.title':'Settings','set.study':'Study','set.size':'Cards per session','set.sizeSub':'Shorter sessions are easier to fit in',
-    'set.roman':'Show romanization','set.romanSub':'e.g. yakguk under 약국','set.auto':'Auto-play pronunciation','set.autoSub':'Play audio when the answer opens',
+    'set.roman':'Show romanization','set.romanSub':'e.g. yakguk under 약국','set.auto':'Auto-play pronunciation','set.autoSub':'Play audio when the answer opens','set.sfx':'Swipe sounds','set.sfxSub':'A short sound for know, still learning and save',
     'set.lang':'Language','set.langSub':'App text language',
     'set.sound':'Sound','set.test':'Test Korean voice','set.using':v=>`Using “${v.name}”`,'set.plays':'Plays 안녕하세요 (hello)',
     'set.help':'Help','set.replay':'Replay tutorial','set.data':'Data','set.reset':'Reset all progress','set.resetSub':'Clears history, saved cards and streak',
@@ -1332,7 +1334,7 @@ const I18N = {
     'prog.empty':'첫 학습을 마치면 여기에 진행도가 나와요.','prog.studied':'학습함','prog.mastered':'완전히 익힘','prog.streak':'연속 학습일',
     'prog.stages':'학습 단계','prog.new':'새 카드','prog.byCat':'카테고리별',
     'set.title':'설정','set.study':'학습','set.size':'한 번에 볼 카드 수','set.sizeSub':'짧게 할수록 틈틈이 하기 좋아요',
-    'set.roman':'로마자 표기 보기','set.romanSub':'예: 약국 아래 yakguk','set.auto':'발음 자동 재생','set.autoSub':'정답을 열면 발음을 들려줘요',
+    'set.roman':'로마자 표기 보기','set.romanSub':'예: 약국 아래 yakguk','set.auto':'발음 자동 재생','set.autoSub':'정답을 열면 발음을 들려줘요','set.sfx':'스와이프 효과음','set.sfxSub':'알아요 · 아직 몰라요 · 저장할 때 짧은 소리가 나요',
     'set.lang':'언어','set.langSub':'앱 화면에 쓰는 언어',
     'set.sound':'소리','set.test':'한국어 음성 테스트','set.using':v=>`“${v.name}” 사용 중`,'set.plays':'“안녕하세요”를 들려줘요',
     'set.help':'도움말','set.replay':'튜토리얼 다시 보기','set.data':'데이터','set.reset':'학습 기록 초기화','set.resetSub':'학습 기록, 저장한 카드, 연속 학습일을 지워요',
@@ -1472,6 +1474,25 @@ function confirmDialog({title, body, ok, danger}){
 let koVoice = null;
 function pickVoice(){ try{ koVoice = speechSynthesis.getVoices().find(v=>/^ko/i.test(v.lang)) || null; }catch(e){} }
 if('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+/* Swipe sound effects, synthesized so no audio files ship: know = bright rising chime, learn = soft falling tone, save = quick pop */
+let sfxCtx = null;
+function sfx(kind){
+  if(!store.settings.sfx) return;
+  try{
+    sfxCtx = sfxCtx || new (window.AudioContext || window.webkitAudioContext)();
+    if(sfxCtx.state === 'suspended') sfxCtx.resume();
+    const now = sfxCtx.currentTime;
+    const tone = (f0, f1, start, dur, type='sine', vol=.18) => {
+      const o = sfxCtx.createOscillator(), g = sfxCtx.createGain();
+      o.type = type; o.frequency.setValueAtTime(f0, now+start); o.frequency.exponentialRampToValueAtTime(f1, now+start+dur);
+      g.gain.setValueAtTime(.0001, now+start); g.gain.exponentialRampToValueAtTime(vol, now+start+.015); g.gain.exponentialRampToValueAtTime(.0001, now+start+dur);
+      o.connect(g).connect(sfxCtx.destination); o.start(now+start); o.stop(now+start+dur+.02);
+    };
+    if(kind==='know'){ tone(880, 880, 0, .12); tone(1318, 1318, .09, .22); }
+    else if(kind==='learn'){ tone(392, 294, 0, .28, 'triangle', .2); }
+    else if(kind==='save'){ tone(500, 1400, 0, .12, 'sine', .15); }
+  }catch(err){}   // no Web Audio: stay silent
+}
 function speak(text, btn){
   if(!('speechSynthesis' in window)){ toast(t('toast.noAudio')); return; }
   speechSynthesis.cancel();
@@ -1507,9 +1528,10 @@ function viewOnboarding(){
      t:t('ob.t1'), d:t('ob.d1')},
     {vis:`<div class="mini">${scene(pharm,'full')}<div class="dim" style="opacity:1"></div><div class="mini-ans"><b lang="ko">약국</b><span>yakguk</span><strong>Pharmacy</strong></div></div>`,
      t:t('ob.t2'), d:t('ob.d2')},
-    {vis:`<div style="position:relative;width:min(340px,100%);height:400px;display:flex;align-items:center;justify-content:center;padding-top:40px">
-        <div class="ob-arrow l"><i>←</i><span>${t('ob.still')}</span></div><div class="ob-arrow r"><i>→</i><span>${t('ob.know')}</span></div><div class="ob-arrow u"><i>↑</i><span>${t('ob.save')}</span></div>
-        <div class="mini ob-mini-move" style="width:170px;height:245px">${scene(byId['food-001'],'full')}</div></div>`,
+    {vis:`<div class="ob-swipe"><div class="ob-arrow u"><i>↑</i><span>${t('ob.save')}</span></div>
+        <div class="ob-row"><div class="ob-arrow l"><i>←</i><span>${t('ob.still')}</span></div>
+        <div class="mini ob-mini-move" style="width:150px;height:220px">${scene(byId['food-001'],'full')}</div>
+        <div class="ob-arrow r"><i>→</i><span>${t('ob.know')}</span></div></div></div>`,
      t:t('ob.t3'), d:t('ob.d3')},
   ];
   const s = steps[obStep], last = obStep===steps.length-1;
@@ -1634,6 +1656,7 @@ function viewSettings(){
         <div class="seg" role="radiogroup" aria-label="${t('set.size')}">${[10,20,30].map(v=>`<button role="radio" aria-checked="${st.sessionSize===v}" class="${st.sessionSize===v?'on':''}" data-act="size" data-arg="${v}">${v}</button>`).join('')}</div></div>
       ${sw('showRoman',t('set.roman'),t('set.romanSub'))}
       ${sw('autoPlay',t('set.auto'),t('set.autoSub'))}
+      ${sw('sfx',t('set.sfx'),t('set.sfxSub'))}
       <div class="row"><span class="mid"><b>${t('set.lang')}</b><small>${t('set.langSub')}</small></span>
         <div class="seg" role="radiogroup" aria-label="${t('set.lang')}">${[['ko','한국어'],['en','English']].map(([v,l])=>`<button role="radio" aria-checked="${lang()===v}" class="${lang()===v?'on':''}" data-act="lang" data-arg="${v}">${l}</button>`).join('')}</div></div>
     </div>
@@ -2273,7 +2296,7 @@ const RM = matchMedia('(prefers-reduced-motion: reduce)');
 function commit(dir){
   if(!S || (dir!=='know' && dir!=='learn')) return;
   const el = topCard(); if(!el || S.busy) return;
-  S.busy = true; hideCoach();
+  S.busy = true; hideCoach(); sfx(dir);
   const sess = S;
   const W = el.offsetWidth, id = el.dataset.id;
   el.classList.add('moving');
@@ -2311,7 +2334,7 @@ function record(id, dir){
 function saveCurrent(){
   const id = S.queue[S.idx]; if(!id) return;
   if(store.bookmarks.includes(id)){ toast(t('toast.already')); return; }
-  store.bookmarks.unshift(id); save(); updateHud(); toast(t('toast.saved'));
+  store.bookmarks.unshift(id); save(); updateHud(); toast(t('toast.saved')); sfx('save');
   const b=$('#bSave'); b.classList.remove('bump'); void b.offsetWidth; b.classList.add('bump');
 }
 
