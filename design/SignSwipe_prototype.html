@@ -56,7 +56,6 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 .page{position:absolute;inset:0;overflow-y:auto;overflow-x:hidden;padding:calc(var(--st) + 12px) 20px calc(var(--sb) + 96px);scrollbar-width:none}
 .page::-webkit-scrollbar{display:none}
 .topbar{display:flex;align-items:center;justify-content:space-between;height:44px;margin-bottom:12px}
-.logo{display:flex;align-items:center;gap:8px;font-weight:800;font-size:19px;letter-spacing:-.01em}
 .h1{font-size:28px;line-height:36px;font-weight:800;letter-spacing:-.02em}
 .h2{font-size:18px;line-height:26px;font-weight:700;margin:28px 0 12px}
 .sub{font-size:15px;line-height:22px;color:var(--ink2);margin-top:6px}
@@ -70,19 +69,11 @@ button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
 
 /* Home */
 .hero{position:relative;display:block;width:100%;height:208px;margin-top:20px;border-radius:var(--r-lg);overflow:hidden;text-align:left;background:#222;transition:transform .15s}
-.hero-bg,.hero-bg svg{position:absolute;inset:0;width:100%;height:100%}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(0,0,0,.72) 0%,rgba(0,0,0,.35) 60%,rgba(0,0,0,.1))}
-.hero-in{position:absolute;left:20px;bottom:20px;right:20px;z-index:1;color:#fff;display:flex;flex-direction:column;gap:4px}
-.eyebrow{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
-.hero-in strong{font-size:22px;line-height:30px;font-weight:800}
-.hero-btn{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;margin-top:10px;height:40px;padding:0 18px;border-radius:20px;background:#fff;color:var(--ink);font-weight:800;font-size:15px}
 .banner{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:var(--r-md);background:var(--surface);text-align:left;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .15s}
-.b-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--learn-bg);color:var(--learn);flex:none}
-.b-tx{flex:1;display:flex;flex-direction:column}
 .b-tx b{font-size:16px}.b-tx small{font-size:13px;color:var(--ink2)}
 .cats{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .cat{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:16px;border-radius:var(--r-md);background:var(--surface);text-align:left;min-height:128px;box-shadow:0 1px 2px rgba(0,0,0,.05);transition:transform .15s}
-.cat-emo{font-size:28px;line-height:36px;margin-bottom:6px}
 .cat b{font-size:15px;line-height:20px}
 .cat small{font-size:13px;color:var(--ink2)}
 .bar{display:block;width:100%;height:6px;border-radius:3px;background:#EEF0F3;margin-top:auto;overflow:hidden}
@@ -156,12 +147,6 @@ img.ph-main{object-fit:contain!important}
 .progress{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
 .progress i{display:block;height:100%;background:#fff;border-radius:2px;transition:width .3s}
 .counter{min-width:48px;text-align:right;font-weight:700;font-size:15px;padding-right:6px;text-shadow:0 1px 3px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
-.hud-pills{top:calc(var(--st) + 60px);display:flex;justify-content:space-between;padding:0 16px}
-.pill{position:relative;display:flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;color:#fff;font-weight:800;font-size:15px;box-shadow:0 4px 12px rgba(0,0,0,.25);font-variant-numeric:tabular-nums}
-.pill::before{content:"";position:absolute;inset:-6px -4px}
-.pill.learn{background:var(--learn)}
-.pill.know{background:var(--know)}
-.pill.bump{animation:bump .35s}
 @keyframes bump{40%{transform:scale(1.22)}}
 /* Tinder-style action row (design option B) */
 .hud-bot{bottom:calc(var(--sb) + 16px);display:flex;align-items:center;justify-content:center;gap:18px;padding:0 16px}
@@ -182,15 +167,8 @@ img.ph-main{object-fit:contain!important}
 
 /* ===== Result ===== */
 .result{display:flex;flex-direction:column;padding-bottom:calc(var(--sb) + 150px)}
-.res-emoji{font-size:64px;line-height:1;margin-top:28px;text-align:center}
 .result .h1{text-align:center;margin-top:12px}
 .result .sub{text-align:center}
-.stats2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:24px}
-.stat{padding:16px;border-radius:var(--r-md);display:flex;flex-direction:column;gap:2px}
-.stat b{font-size:40px;line-height:48px;font-weight:800;font-variant-numeric:tabular-nums}
-.stat span{font-size:14px;font-weight:700}
-.stat.k{background:var(--know-bg);color:var(--know)}
-.stat.l{background:var(--learn-bg);color:var(--learn)}
 .split{display:flex;height:8px;border-radius:4px;overflow:hidden;margin-top:12px;background:#EEF0F3}
 .split i{display:block;height:100%}
 .res-card{display:flex;align-items:center;gap:24px;margin-top:24px;padding:20px;border-radius:var(--r-lg);background:var(--surface)}
@@ -329,7 +307,6 @@ img.ph-main{object-fit:contain!important}
 :root{--ai:#6D28D9; --ai-bg:#F1EBFF}
 .tab.scan .scan-ic{display:grid;place-items:center;width:46px;height:46px;margin-top:-18px;border-radius:23px;background:var(--ai);color:#fff;box-shadow:0 6px 14px rgba(109,40,217,.35);border:3px solid #fff}
 .tab.scan.on{color:var(--ai)}
-.banner.ai .b-ic{background:var(--ai-bg);color:var(--ai)}
 .viewfinder{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;width:100%;height:220px;margin-top:16px;border-radius:var(--r-lg);background:#14161b;color:#fff;cursor:pointer;overflow:hidden;transition:transform .15s}
 .viewfinder:active{transform:scale(.98)}
 .viewfinder:focus-within{outline:3px solid var(--save);outline-offset:2px}
@@ -428,26 +405,14 @@ img.ph-main{object-fit:contain!important}
 .ci.sm{width:32px;height:32px;border-radius:10px}
 .ci.learn{background:var(--learn-bg);color:var(--learn)}.ci.save{background:var(--save-bg);color:var(--save)}.ci.ai{background:var(--ai);color:#fff;border-radius:50%}
 /* home */
-.home-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-top:4px}
-.home-top .hi{font-size:15px;line-height:20px;font-weight:600;color:var(--ink2)}
-.home-top h1{font-size:26px;line-height:34px;font-weight:800;letter-spacing:-.02em;margin-top:2px}
 mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;padding:0 2px}
-.spill{display:flex;align-items:center;gap:4px;height:32px;padding:0 10px;border-radius:16px;background:#FFF1E6;color:#F06A00;font-weight:800;font-size:14px;flex:none;font-variant-numeric:tabular-nums}
-.spill.off{background:#EEF1F0;color:var(--ink3)}
 .goal{display:flex;align-items:center;gap:16px;margin-top:18px;padding:16px;border-radius:24px;background:var(--surface);box-shadow:0 6px 18px rgba(23,88,58,.1)}
-.goal .gtx{flex:1;min-width:0;display:flex;flex-direction:column}
 .goal small{font-size:14px;font-weight:600;color:var(--ink2)}
 .goal b{font-size:22px;line-height:30px;font-variant-numeric:tabular-nums}
 .goal .btn{height:44px;font-size:15px;border-radius:12px;margin-top:10px}
 .goal svg text{font-family:var(--font)}
-.wide-row{display:flex;align-items:center;gap:12px;width:100%;margin-top:12px;padding:14px 16px;border-radius:18px;background:var(--surface);text-align:left;box-shadow:var(--shadow);transition:transform .15s}
 .wide-row:active,.ctile:active,.rc:active,.goal .btn:active{transform:scale(.98)}
-.wide-row .b-tx{flex:1;min-width:0;display:flex;flex-direction:column}
 .wide-row b{font-size:16px}.wide-row small{font-size:13px;color:var(--ink2)}
-.wide-row>svg{color:#B0B8C1}
-.sec-h{display:flex;justify-content:space-between;align-items:baseline;margin:24px 0 12px}
-.sec-h h2{font-size:19px;font-weight:800}
-.sec-h span{font-size:14px;font-weight:600;color:var(--ink3)}
 /* Home, direction C: warm near-black, lightness steps instead of borders, sign yellow only on today's figure */
 .page.hc{background:#0e0d0c;color:#fff;--hue:#FFE14D;--card:#181716;--raised:#2a2928;--muted:#b4b4b4;--faint:#949494}
 .hc + .tabbar{background:#0e0d0c;border-top-color:#1f1e1d}
@@ -472,8 +437,6 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
 .hc-row+.hc-row{border-top:1px solid #242322}
 .hc-row span{flex:1}.hc-row small{color:var(--faint);font-size:13px;font-weight:500;font-variant-numeric:tabular-nums}
 .hc-row>svg{color:#6b6b6b;flex:none}
-.hc-meter{display:block;width:44px;height:4px;border-radius:2px;background:#2e2d2c;overflow:hidden}
-.hc-meter i{display:block;height:100%;background:#d8d8d8}
 .hc-h{display:flex;justify-content:space-between;align-items:baseline;font-size:17px;font-weight:700;margin:26px 0 10px}
 .hc-h small{font-size:13px;color:var(--faint);font-weight:500}
 .hc .rc{background:#222}
@@ -550,7 +513,6 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
 .qz-n{width:26px;height:26px;border-radius:13px;background:#EEF2EF;color:var(--ink2);display:grid;place-items:center;font-size:13px;font-weight:800;flex:none}
 .qz-sheet .tts.sm{width:36px;height:36px;margin-left:auto}
 .ci.quiz{background:#F59E0B;color:#fff;border-radius:50%}
-.new-tag{font-size:11px;font-weight:800;color:#fff;background:#F06A00;border-radius:8px;padding:2px 6px;margin-left:6px;vertical-align:2px}
 .result{padding-bottom:calc(var(--sb) + 210px)}
 
 @media (prefers-reduced-motion:reduce){
@@ -575,6 +537,10 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
 .mini-pill,.qz-sign>b{background:rgba(0,0,0,.72);color:#fff}
 .tu-ask input{background:#2a2928}
 .qz-sheet.ok{background:var(--know-bg)}
+.screen{--ai:#FFE14D;--ai-bg:#2a2928;--danger:#F87171}
+.btn.ai,.tts.ai,.tu-av,.ci.ai,.vf-ic,.tab.scan .scan-ic{color:#000}
+.btn{border-radius:999px}
+.celebrate .flame{font-size:64px;font-weight:800;color:var(--tone);animation:none}
 .tts:not(.ai){color:#000}
 .qz-opt.ok{border-color:var(--know);box-shadow:none}.qz-badge.ok,.qz-sheet.ok .st span{background:var(--know)}.qz-sheet.ok .st{color:var(--know)}
 </style>
@@ -1311,7 +1277,7 @@ const I18N = {
     'quiz.score':v=>`You got ${v.k} of ${v.n} right`,'quiz.wrongList':'Words to review','quiz.studyWrong':v=>`Study ${plural(v.n,'missed word')}`,'quiz.again':'Another quiz',
     'quiz.byType':'By question type','quiz.right':'Correct','quiz.missed':'Missed',
     'res.perfect':'Perfect round!','res.great':'Great job!','res.nice':'Nice progress!','res.every':'Every card counts!',
-    'res.sorted':v=>`You sorted ${plural(v.n,'card')} in ${v.time}`,'res.time':'⏱ Time','res.acc':'🎯 Accuracy','res.streak':'🔥 Day streak',
+    'res.sorted':v=>`You sorted ${plural(v.n,'card')} in ${v.time}`,'res.time':'Time','res.acc':'Accuracy','res.streak':'Day streak',
     'res.toPractice':'Cards to practice','res.practice':v=>`Practice ${plural(v.n,'missed card')}`,'res.again':'Start another round','res.home':'Back to Home',
     'res.knownAria':v=>`${v.p}% known`,
     'streak.title':v=>`${v.n} day streak!`,'streak.first':'You started a streak. Come back tomorrow to keep it going.',
@@ -1394,7 +1360,7 @@ const I18N = {
     'quiz.score':v=>`${v.n}문제 중 ${v.k}문제를 맞혔어요`,'quiz.wrongList':'다시 볼 단어','quiz.studyWrong':v=>`틀린 단어 ${v.n}개 학습하기`,'quiz.again':'퀴즈 한 번 더',
     'quiz.byType':'문제 종류별','quiz.right':'맞힘','quiz.missed':'틀림',
     'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
-    'res.sorted':v=>`${v.time} 동안 카드 ${v.n}장을 넘겼어요`,'res.time':'⏱ 걸린 시간','res.acc':'🎯 정답률','res.streak':'🔥 연속 학습',
+    'res.sorted':v=>`${v.time} 동안 카드 ${v.n}장을 넘겼어요`,'res.time':'걸린 시간','res.acc':'정답률','res.streak':'연속 학습',
     'res.toPractice':'다시 볼 카드','res.practice':v=>`모르는 카드 ${v.n}장 다시 하기`,'res.again':'한 번 더 하기','res.home':'홈으로',
     'res.knownAria':v=>`${v.p}% 알아요`,
     'streak.title':v=>`${v.n}일 연속 학습!`,'streak.first':'연속 학습을 시작했어요. 내일도 와서 이어 가세요.',
@@ -1579,7 +1545,7 @@ function photoCredit(c){   // shown only while the Commons photo is the one on s
   const cr = PHOTO_CREDITS[c.id];
   if(!cr || c.photo || (photoFound.get(c.id) && photoFound.get(c.id)!==cr.src)) return '';
   const esc = s => String(s||'').replace(/[<>&"]/g, ch => ({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[ch]));
-  return `<a class="ans-credit" href="${esc(cr.page)}" target="_blank" rel="noopener">📷 ${esc(cr.author||'Unknown')} · ${esc(cr.license)} · Wikimedia Commons</a>`;
+  return `<a class="ans-credit" href="${esc(cr.page)}" target="_blank" rel="noopener">${esc(cr.author||'Unknown')} · ${esc(cr.license)} · Wikimedia Commons</a>`;
 }
 function answerHTML(c){
   const r = store.settings.showRoman, kind = KIND[c.kind||'sign'] || KIND.sign;
@@ -1587,7 +1553,7 @@ function answerHTML(c){
       <div class="btns"><button class="tts ai" data-act="tutor" data-arg="${c.id}" aria-label="${t('tu.open',{ko:c.ko})}">${ico('sparkle',24)}</button><button class="tts" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',24)}</button></div></div>
     <div class="ans-en">${c.en}</div><p class="ans-desc">${descOf(c)}</p>
     <div class="parts">${c.parts.map(p=>`<div class="part"><b lang="ko">${p[0]}</b>${r?`<span>${p[1]}</span>`:''}<i>${p[2]}</i></div>`).join('')}</div>
-    <div class="phrase"><span class="ph-ko" lang="ko">💬 ${c.phrase[0]}</span><span class="ph-en">${c.phrase[1]}</span></div>${photoCredit(c)}`;
+    <div class="phrase"><span class="ph-ko" lang="ko">${c.phrase[0]}</span><span class="ph-en">${c.phrase[1]}</span></div>${photoCredit(c)}`;
 }
 
 /* ---------- S0 Onboarding ---------- */
@@ -1657,17 +1623,17 @@ function donut(pct){   // Quizlet-style know/learn ring
 }
 function showStreakCelebration(n){   // Duolingo-style, once per day
   layer.innerHTML = `<div class="scrim" role="dialog" aria-modal="true" aria-label="${t('home.streak',{n})}"><div class="dialog celebrate">
-    <div class="flame" aria-hidden="true">🔥</div><b>${t('streak.title',{n})}</b>
+    <div class="flame" aria-hidden="true">${n}</div><b>${t('streak.title',{n})}</b>
     <p>${n===1?t('streak.first'):t('streak.more')}</p>
     <button class="btn primary" data-act="close-layer">${t('streak.cont')}</button></div></div>`;
 }
 function viewResult(){
   const r = lastResult, total = r.know + r.learn, pct = total ? r.know/total : 0;
-  const head = r.learn===0 ? ['🏆',t('res.perfect')] : pct>=.8 ? ['🎉',t('res.great')] : pct>=.5 ? ['💪',t('res.nice')] : ['🌱',t('res.every')];
+  const head = r.learn===0 ? ['',t('res.perfect')] : pct>=.8 ? ['',t('res.great')] : pct>=.5 ? ['',t('res.nice')] : ['',t('res.every')];
   const secs = Math.round(r.ms/1000), time = `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;
   const missed = [...new Set(r.missed)];
   return `<div class="page result">
-    <div class="res-emoji" aria-hidden="true">${head[0]}</div>
+    
     <h1 class="h1">${head[1]}</h1>
     <p class="sub">${t('res.sorted',{n:total,time})}</p>
     <div class="res-card">${donut(pct)}
@@ -1705,7 +1671,7 @@ function viewProgress(){
   const stg = [[t('prog.new'),fresh,'#4a4948'],[t('study.learn'),learning,'var(--learn)'],[t('study.know'),review,'#86D19C'],[t('prog.mastered'),mast,'var(--know)']];
   return `<div class="page"><header class="topbar"><h1 class="h1">${t('prog.title')}</h1></header>
     <div class="ring-card">${ring}<div><b>${t('prog.known',{k:known,n})}</b><p>${seen?t('prog.left',{n:n-known}):t('prog.empty')}</p></div></div>
-    <div class="tiles"><div class="tile"><b>${seen}</b><span>${t('prog.studied')}</span></div><div class="tile"><b>${mast}</b><span>${t('prog.mastered')}</span></div><div class="tile"><b>🔥 ${streakNow()}</b><span>${t('prog.streak')}</span></div></div>
+    <div class="tiles"><div class="tile"><b>${seen}</b><span>${t('prog.studied')}</span></div><div class="tile"><b>${mast}</b><span>${t('prog.mastered')}</span></div><div class="tile"><b>${streakNow()}</b><span>${t('prog.streak')}</span></div></div>
     <h2 class="h2">${t('prog.stages')}</h2>
     <div class="stages" role="img" aria-label="${stg.map(s=>s[0]+' '+s[1]).join(', ')}">${stg.map(s=>`<i style="width:${s[1]/n*100}%;background:${s[2]}"></i>`).join('')}</div>
     <div class="legend">${stg.map(s=>`<span><i style="background:${s[2]}"></i>${s[0]} · ${s[1]}</span>`).join('')}</div>
@@ -1953,7 +1919,7 @@ function tutorFoot(cur){
 function tutorBody(cur){
   const c = cur.cardId ? byId[cur.cardId] : null, w = cur.word, r = store.settings.showRoman;
   const {pron, rules} = pronounce(w), heard = w.replace(/[0-9]/g, d => DIGIT_KO[d]);
-  let n = 0; const sec = (icon, title, body) => `<section class="tu-card tu-in" style="animation-delay:${(++n)*90}ms"><h3>${icon} ${title}</h3>${body}</section>`;
+  let n = 0; const sec = (icon, title, body) => `<section class="tu-card tu-in" style="animation-delay:${(++n)*90}ms"><h3>${title}</h3>${body}</section>`;
   const tts = (txt, size=22) => `<button class="tts" data-act="tts" data-arg="${escH(txt)}" aria-label="${t('tts.aria',{ko:escH(txt)})}">${ico('volume',size)}</button>`;
   const say = pron !== heard ? t('tu.sayLike',{p:pron}) : t('tu.asWritten');
   const ow = c ? null : OFF_WORDS[w];
@@ -2085,7 +2051,7 @@ function viewQuiz(){
   const badge = o => !done ? '' : o === it.ans ? `<span class="qz-badge ok">${ico('check',18)}</span>` : o === it.opts[it.picked] ? `<span class="qz-badge no">${ico('x',18)}</span>` : '';
   const cls = o => !done ? '' : o === it.ans ? ' ok' : o === it.opts[it.picked] ? ' no' : ' dim';
   const kind = {mean:['📖', t('quiz.kMean')], pron:['🔊', t('quiz.kPron')], enko:['🔤', t('quiz.kEnKo')]}[it.type];
-  let body = `<span class="qz-kind">${kind[0]} ${kind[1]}</span>`;
+  let body = `<span class="qz-kind">${kind[1]}</span>`;
   if(it.type === 'mean'){
     body += `<h1 class="qz-q">${t('quiz.qMean')}</h1>
       <div class="qz-card qz-sign"><div class="tb">${scene(c,'wide')}</div><b lang="ko">${c.ko}</b></div>
@@ -2150,12 +2116,12 @@ async function quizExit(){
 function viewQuizResult(){
   const items = QZ.items, n = items.length, k = items.filter(x => x.opts[x.picked] === x.ans).length;
   const wrong = [...new Set(items.filter(x => x.opts[x.picked] !== x.ans).map(x => x.card.id))];
-  const head = k === n ? '🏆' : k >= n*.8 ? '🎉' : k >= n*.5 ? '💪' : '🌱';
+  const head = '';
   const types = [['mean','📖',t('quiz.kMean')],['pron','🔊',t('quiz.kPron')],['enko','🔤',t('quiz.kEnKo')]].map(([ty, e, name]) => {
     const xs = items.filter(x => x.type === ty), r = xs.filter(x => x.opts[x.picked] === x.ans).length;
-    return `<div class="tile"><b>${r}/${xs.length}</b><span>${e} ${name}</span></div>`; }).join('');
+    return `<div class="tile"><b>${r}/${xs.length}</b><span>${name}</span></div>`; }).join('');
   return `<div class="page result">
-    <div class="res-emoji" aria-hidden="true">${head}</div>
+    
     <h1 class="h1">${t('quiz.resT',{k,n})}</h1>
     <p class="sub">${t('quiz.score',{k,n})}</p>
     <div class="res-card">${donut(k/n)}
