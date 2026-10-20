@@ -152,18 +152,22 @@ img.ph-main{object-fit:contain!important}
 .progress{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.3);overflow:hidden}
 .progress i{display:block;height:100%;background:#fff;border-radius:2px;transition:width .3s}
 .counter{min-width:48px;text-align:right;font-weight:700;font-size:15px;padding-right:6px;text-shadow:0 1px 3px rgba(0,0,0,.5);font-variant-numeric:tabular-nums}
+/* know / still-learning tally under the progress bar, each on the side its swipe goes */
+.hud-tally{top:calc(var(--st) + 54px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;pointer-events:none}
+/* the tallies are also the know / still-learning buttons (the big round ones were removed) */
+.tally{display:inline-flex;align-items:center;gap:5px;height:44px;min-width:64px;justify-content:center;padding:0 14px;color:#fff;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .15s,filter .15s}
+.tally.know{background:var(--know);border-radius:0 22px 22px 0;margin-left:-12px}.tally.learn{background:var(--learn);border-radius:22px 0 0 22px;margin-right:-12px}
+.tally:active{transform:scale(.94)}.tally.hot{transform:scale(1.15);filter:brightness(1.15)}.tally.bump{animation:bump .35s}
+.tally-name{pointer-events:none!important;flex:1;min-width:0;text-align:center;font-weight:700;font-size:14px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 @keyframes bump{40%{transform:scale(1.22)}}
-/* Tinder-style action row (design option B) */
+/* Bottom row: undo + save (know / still learning live in the tally above) */
 .hud-bot{bottom:calc(var(--sb) + 16px);display:flex;align-items:center;justify-content:center;gap:18px;padding:0 16px}
 .round{display:grid;place-items:center;border-radius:50%;background:#fff;color:var(--ink);box-shadow:0 6px 16px rgba(0,0,0,.3);transition:opacity .2s,transform .15s,background .15s,color .15s}
 .round.sm{width:44px;height:44px;color:#F59E0B}
 .round.md{width:52px;height:52px;color:var(--save)}
-.round.lg{width:68px;height:68px}
-.round.learn{color:var(--learn)}.round.know{color:var(--know)}
 .round:disabled{opacity:.45;cursor:default;color:var(--ink3)}
 .round.md.on{background:var(--save);color:#fff}
 .round:not(:disabled):active{transform:scale(.9)}
-.round.lg.learn.hot{background:var(--learn);color:#fff}.round.lg.know.hot{background:var(--know);color:#fff}
 .round.bump{animation:bump .35s}
 .hud-hint{bottom:calc(var(--sb) + 100px);text-align:center;font-size:14px;font-weight:600;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none}
 .hud-hint .l{color:#FFB199;font-weight:800}.hud-hint .k{color:#8EE6A8;font-weight:800}
@@ -232,7 +236,7 @@ img.ph-main{object-fit:contain!important}
 /* ===== Settings ===== */
 .group-title{font-size:13px;font-weight:700;color:var(--ink3);text-transform:uppercase;letter-spacing:.06em;margin:24px 4px 8px}
 .seg{display:flex;padding:3px;border-radius:10px;background:#EEF0F3}
-.seg button{height:32px;min-width:44px;border-radius:8px;font-weight:700;font-size:14px;color:var(--ink2)}
+.seg button{height:32px;min-width:44px;padding:0 10px;border-radius:8px;font-weight:700;font-size:14px;color:var(--ink2)}
 .seg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .switch{position:relative;width:51px;height:31px;border-radius:16px;background:#D1D5DB;flex:none;transition:background .2s}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.2);transition:transform .2s}
@@ -1281,13 +1285,14 @@ const HAND = `<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"
    4. Persistent store (localStorage, PRD §7.3, NFR-10)
    ========================================================= */
 const KEY='signswipe.v1';
-const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sfx:true, sessionSize:20, lang:'ko'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[]});
+const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sfx:true, sessionSize:20, lang:'ko', ttsVoice:'typecast'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[]});
 let store = load();
 function load(){
   try{
     const raw = JSON.parse(localStorage.getItem(KEY));
     if(!raw || raw.version!==1 || typeof raw.progress!=='object' || !Array.isArray(raw.bookmarks)) return DEFAULTS();
     if(!Array.isArray(raw.scans)) delete raw.scans;
+    if(raw.settings) delete raw.settings.voice;   // old key from the trial builds; ttsVoice starts everyone on Typecast
     const d = DEFAULTS(); return {...d, ...raw, settings:{...d.settings, ...raw.settings}, streak:{...d.streak, ...raw.streak}};
   }catch(e){ return DEFAULTS(); }
 }
@@ -1335,7 +1340,7 @@ const I18N = {
     'prog.empty':'Start your first session to see progress here.','prog.studied':'Studied','prog.mastered':'Mastered','prog.streak':'Day streak',
     'prog.stages':'Learning stages','prog.new':'New','prog.byCat':'By category',
     'set.title':'Settings','set.study':'Study','set.size':'Cards per session','set.sizeSub':'Shorter sessions are easier to fit in',
-    'set.roman':'Show romanization','set.romanSub':'e.g. yakguk under 약국','set.auto':'Auto-play pronunciation','set.autoSub':'Play audio when the answer opens','set.sfx':'Swipe sounds','set.sfxSub':'A short sound for know, still learning and save',
+    'set.roman':'Show romanization','set.romanSub':'e.g. yakguk under 약국','set.auto':'Auto-play pronunciation','set.autoSub':'Play audio when the answer opens','set.sfx':'Swipe sounds','set.sfxSub':'A short sound for know, still learning and save','set.voice':'Voice','set.voiceSub':'Recorded AI voice for card words','set.voiceDevice':'Device',
     'set.lang':'Language','set.langSub':'App text language',
     'set.sound':'Sound','set.test':'Test Korean voice','set.using':v=>`Using “${v.name}”`,'set.plays':'Plays 안녕하세요 (hello)',
     'set.help':'Help','set.replay':'Replay tutorial','set.data':'Data','set.reset':'Reset all progress','set.resetSub':'Clears history, saved cards and streak',
@@ -1419,7 +1424,7 @@ const I18N = {
     'prog.empty':'첫 학습을 마치면 여기에 진행도가 나와요.','prog.studied':'학습함','prog.mastered':'완전히 익힘','prog.streak':'연속 학습일',
     'prog.stages':'학습 단계','prog.new':'새 카드','prog.byCat':'카테고리별',
     'set.title':'설정','set.study':'학습','set.size':'한 번에 볼 카드 수','set.sizeSub':'짧게 할수록 틈틈이 하기 좋아요',
-    'set.roman':'로마자 표기 보기','set.romanSub':'예: 약국 아래 yakguk','set.auto':'발음 자동 재생','set.autoSub':'정답을 열면 발음을 들려줘요','set.sfx':'스와이프 효과음','set.sfxSub':'알아요 · 아직 몰라요 · 저장할 때 짧은 소리가 나요',
+    'set.roman':'로마자 표기 보기','set.romanSub':'예: 약국 아래 yakguk','set.auto':'발음 자동 재생','set.autoSub':'정답을 열면 발음을 들려줘요','set.sfx':'스와이프 효과음','set.sfxSub':'알아요 · 아직 몰라요 · 저장할 때 짧은 소리가 나요','set.voice':'목소리','set.voiceSub':'카드 단어를 AI가 녹음한 목소리로 들려줘요','set.voiceDevice':'기기',
     'set.lang':'언어','set.langSub':'앱 화면에 쓰는 언어',
     'set.sound':'소리','set.test':'한국어 음성 테스트','set.using':v=>`“${v.name}” 사용 중`,'set.plays':'“안녕하세요”를 들려줘요',
     'set.help':'도움말','set.replay':'튜토리얼 다시 보기','set.data':'데이터','set.reset':'학습 기록 초기화','set.resetSub':'학습 기록, 저장한 카드, 연속 학습일을 지워요',
@@ -1577,7 +1582,25 @@ function sfx(kind){
     else if(kind==='save'){ tone(500, 1400, 0, .12, 'sine', .15); }
   }catch(err){}   // no Web Audio: stay silent
 }
+/* Recorded voice: audio/typecast/<word>.mp3, made ahead of time by tools/make-voices.js (Typecast, voice 효은).
+   Only card words have files; other text, a missing file or the 'device' choice falls back to the browser voice. */
+const VOICE_EXT = {typecast:'mp3'};
+const noFile = new Set();   // files that failed once, so the next tap goes straight to the browser voice
+let curAudio = null;
 function speak(text, btn){
+  const v = store.settings.ttsVoice, url = VOICE_EXT[v] && `audio/${v}/${encodeURIComponent(text)}.${VOICE_EXT[v]}`;
+  if(!url || noFile.has(url) || !CARDS.some(c => c.ko === text)) return speakDevice(text, btn);
+  if(curAudio) curAudio.pause();
+  if('speechSynthesis' in window) speechSynthesis.cancel();
+  const a = curAudio = new Audio(url), done = () => { if(btn) btn.classList.remove('playing'); };
+  let failed = false;
+  const fail = () => { if(failed) return; failed = true; done(); noFile.add(url); if(curAudio === a) speakDevice(text, btn); };
+  if(btn) btn.classList.add('playing');
+  a.onended = done; a.onerror = fail;
+  a.play().catch(err => { if(err.name !== 'AbortError') fail(); });
+}
+function speakDevice(text, btn){
+  if(curAudio){ curAudio.pause(); curAudio = null; }
   if(!('speechSynthesis' in window)){ toast(t('toast.noAudio')); return; }
   speechSynthesis.cancel();
   const u = new SpeechSynthesisUtterance(text); u.lang='ko-KR'; u.rate=.85; if(koVoice) u.voice=koVoice;
@@ -1746,11 +1769,13 @@ function viewSettings(){
       ${sw('showRoman',t('set.roman'),t('set.romanSub'))}
       ${sw('autoPlay',t('set.auto'),t('set.autoSub'))}
       ${sw('sfx',t('set.sfx'),t('set.sfxSub'))}
+      <div class="row"><span class="mid"><b>${t('set.voice')}</b><small>${t('set.voiceSub')}</small></span>
+        <div class="seg" role="radiogroup" aria-label="${t('set.voice')}">${[['typecast','Typecast'],['device',t('set.voiceDevice')]].map(([v,l])=>`<button role="radio" aria-checked="${st.ttsVoice===v}" class="${st.ttsVoice===v?'on':''}" data-act="voice" data-arg="${v}">${l}</button>`).join('')}</div></div>
       <div class="row"><span class="mid"><b>${t('set.lang')}</b><small>${t('set.langSub')}</small></span>
         <div class="seg" role="radiogroup" aria-label="${t('set.lang')}">${[['ko','한국어'],['en','English']].map(([v,l])=>`<button role="radio" aria-checked="${lang()===v}" class="${lang()===v?'on':''}" data-act="lang" data-arg="${v}">${l}</button>`).join('')}</div></div>
     </div>
     <div class="group-title">${t('set.sound')}</div>
-    <div class="rows"><button class="row" data-act="tts" data-arg="안녕하세요"><span class="emo">${ico('volume',22)}</span><span class="mid"><b>${t('set.test')}</b><small>${koVoice?t('set.using',{name:koVoice.name}):t('set.plays')}</small></span>${ico('chev',20)}</button></div>
+    <div class="rows"><button class="row" data-act="tts" data-arg="${st.ttsVoice==='typecast'?'약국':'안녕하세요'}"><span class="emo">${ico('volume',22)}</span><span class="mid"><b>${t('set.test')}</b><small>${st.ttsVoice==='typecast'?t('set.using',{name:'Typecast 효은'}):koVoice?t('set.using',{name:koVoice.name}):t('set.plays')}</small></span>${ico('chev',20)}</button></div>
     <div class="group-title">${t('set.help')}</div>
     <div class="rows"><button class="row" data-act="replay"><span class="emo">${ico('help',22)}</span><span class="mid"><b>${t('set.replay')}</b></span>${ico('chev',20)}</button></div>
     <div class="group-title">${t('set.data')}</div>
@@ -2329,12 +2354,15 @@ function renderStudy(){
       <button class="icon-btn" id="bZoom" data-act="zoom"></button>
       <div class="counter" id="counter"></div>
     </div>
+    <div class="hud hud-tally">
+      <button class="tally know" id="pKnow" data-act="judge" data-arg="know">${ico('check',18)}<b></b></button>
+      <span class="tally-name">${cat ? catName(cat) : ({today:t('home.today'), review:t('home.reviewTile'), saved:t('home.savedTile')}[S.mode] || '')}</span>
+      <button class="tally learn" id="pLearn" data-act="judge" data-arg="learn"><b></b>${ico('x',18)}</button>
+    </div>
     <div class="hud hud-hint" id="hint"></div>
     <div class="hud hud-bot">
       <button class="round sm" id="bUndo" data-act="undo" aria-label="${t('study.undo')}">${ico('undo',20)}</button>
-      <button class="round lg know" id="pKnow" data-act="judge" data-arg="know" aria-label="${t('study.know')}">${ico('check',32)}</button>
       <button class="round md" id="bSave" data-act="bm-current" aria-label="${t('study.save')}">${ico('bookmark',22)}</button>
-      <button class="round lg learn" id="pLearn" data-act="judge" data-arg="learn" aria-label="${t('study.learn')}">${ico('x',32)}</button>
     </div>
     ${store.hintSeen?'':`<div class="coach" id="coach">${HAND}</div>`}
   </section>`;
@@ -2367,6 +2395,8 @@ function updateHud(){
   const n=S.queue.length, cur=S.queue[S.idx];
   $('#counter').textContent = `${Math.min(S.idx+1,n)}/${n}`;
   $('#pbar').style.width = (S.idx/n*100)+'%';
+  $('#pKnow b').textContent = S.know; $('#pLearn b').textContent = S.learn;
+  $('#pKnow').setAttribute('aria-label', `${t('study.know')} (${S.know})`); $('#pLearn').setAttribute('aria-label', `${t('study.learn')} (${S.learn})`);
   $('#bUndo').disabled = !S.history.length;
   $('#pKnow').classList.remove('hot'); $('#pLearn').classList.remove('hot');
   const bm = cur && store.bookmarks.includes(cur);
@@ -2601,6 +2631,7 @@ $('#screen').addEventListener('click', async e=>{
     case 'exit': exitStudy(); break;
     case 'toggle': store.settings[arg]=!store.settings[arg]; save(); render(); break;
     case 'size': store.settings.sessionSize=+arg; save(); render(); break;
+    case 'voice': store.settings.ttsVoice=arg; save(); render(); speak('약국'); break;
     case 'lang': setLang(arg); break;
     case 'replay': obStep=0; go('onboarding'); break;
     case 'reset': {
