@@ -115,11 +115,6 @@ img.ph-main{object-fit:contain!important}
 .answer{position:absolute;left:12px;right:12px;bottom:calc(var(--sb) + 132px);padding:20px;border-radius:var(--r-lg);background:var(--surface);color:var(--ink);
   opacity:0;transform:translateY(28px);transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1);pointer-events:none;z-index:2;box-shadow:0 12px 40px rgba(0,0,0,.35)}
 .card.revealed .answer{opacity:1;transform:none;pointer-events:auto}
-.ans-size{position:absolute;top:10px;right:10px;z-index:1;display:grid;place-items:center;width:34px;height:34px;border-radius:17px;background:#2a2928;color:#fff}
-.answer.big{top:calc(var(--st) + 56px);overflow-y:auto;display:flex;flex-direction:column;justify-content:center;transition:opacity .25s,transform .3s cubic-bezier(.2,.8,.2,1),top .3s cubic-bezier(.2,.8,.2,1)}
-.answer.big .ans-ko{font-size:64px!important;line-height:72px!important}
-.answer.big .ans-rom{font-size:22px}.answer.big .ans-en{font-size:30px;line-height:38px}.answer.big .ans-desc{font-size:18px;line-height:1.5}
-.answer.big .part b{font-size:26px}.answer.big .ph-ko{font-size:20px}.answer.big .ph-en{font-size:16px}
 .ans-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px}
 /* the word never shrinks under the buttons: on narrow screens the buttons drop to their own line */
 .ans-head .ans-ko{white-space:nowrap}
@@ -1252,6 +1247,7 @@ const IC = {
   x:'<path d="M18 6 6 18M6 6l12 12"/>',
   check:'<path d="M20 6 9 17l-5-5"/>',
   undo:'<path d="M3 7v6h6"/><path d="M21 17a9 9 0 0 0-9-9 9 9 0 0 0-6 2.3L3 13"/>',
+  review:'<path d="M12 21V7"/><path d="m16 12 2 2 4-4"/><path d="M22 6V4a1 1 0 0 0-1-1h-5a4 4 0 0 0-4 4 4 4 0 0 0-4-4H3a1 1 0 0 0-1 1v13a1 1 0 0 0 1 1h6a3 3 0 0 1 3 3 3 3 0 0 1 3-3h6a1 1 0 0 0 1-1v-1.3"/>',   // open book with a check
   volume:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
   chev:'<path d="m9 18 6-6-6-6"/>',
   play:'<path d="M6 3l14 9-14 9V3z" fill="currentColor"/>',
@@ -1285,7 +1281,7 @@ const HAND = `<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"
    4. Persistent store (localStorage, PRD §7.3, NFR-10)
    ========================================================= */
 const KEY='signswipe.v1';
-const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:false, sfx:true, sessionSize:20, lang:'ko', ttsVoice:'typecast'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[]});
+const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:true, sfx:true, sessionSize:20, lang:'ko', ttsVoice:'typecast'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[]});
 let store = load();
 function load(){
   try{
@@ -1306,7 +1302,7 @@ const I18N = {
   en:{
     'tab.home':'Home','tab.saved':'Saved','tab.progress':'Progress','tab.settings':'Settings',
     'ob.read':'Can you read it?','ob.t1':'Read the Korean','ob.d1':'Each card shows a Korean word you\u2019ll see in Korea \u2014 on signs, menus, labels and notices. Sound it out before you check the answer.',
-    'ob.t2':'Tap to reveal','ob.d2':'Tap the card to see the reading, meaning and pronunciation. Tap again to hide it.',
+    'ob.t2':'Then check the answer','ob.d2':'Once you swipe, the reading, meaning and pronunciation appear. Check how you did, then swipe or tap again for the next card.',
     'hint.back':'<span class="k">← Know it</span>&nbsp;·&nbsp;<span class="l">Still learning →</span>',
     'ob.t5':'Ask the AI sign tutor','ob.d5':'Snap a sign or pick one from your album: the AI reads it and tells you the meaning and real pronunciation. Signs the app doesn’t have can become your own cards.','ob.aiAdd':'+ Add to my cards','ob.aiAdded':'Added','ob.aiDeck':'My signs',
     'ob.t4':'Zoom with two fingers','ob.d4':'Spread to zoom in, pinch to zoom out. Drag to move a zoomed photo; to go on, zoom out or tap ✓ / ✗.','ob.pinch':'Two-finger zoom',
@@ -1346,10 +1342,10 @@ const I18N = {
     'set.help':'Help','set.replay':'Replay tutorial','set.data':'Data','set.reset':'Reset all progress','set.resetSub':'Clears history, saved cards and streak',
     'set.about':'About','set.ver':'SignSwipe 0.1 (prototype)','set.aboutSub':'Pictures in this prototype are AI images and illustrations. They will be replaced with 100+ real photos.',
     'detail.remove':'Remove from saved','detail.save':'Save card','detail.aria':v=>`${v.ko} details`,'common.close':'Close','common.cancel':'Cancel',
-    'study.aria':'Study session','study.leave':'Leave session','study.ansBig':'Show the answer bigger','study.ansSmall':'Show the answer smaller','study.zoomOut':'Show the whole photo','study.zoomIn':'Zoom in on the word','study.progress':'Session progress','study.undo':'Undo last card',
+    'study.aria':'Study session','study.leave':'Leave session','study.zoomOut':'Show the whole photo','study.zoomIn':'Zoom in on the word','study.progress':'Session progress','study.undo':'Undo last card',
     'study.learn':'Still learning','study.save':'Save this card','study.know':'Know it','study.photo':'Photo with Korean text',
     'stamp.know':'KNOW IT','stamp.learn':'STILL<br>LEARNING','stamp.save':'SAVED',
-    'hint.front':'Tap the photo to reveal the answer',
+    'hint.next':'Swipe or tap for the next card',
     'tts.aria':v=>`Play pronunciation of ${v.ko}`,
     'toast.noReview':'Nothing to review right now','toast.noCards':'No cards here yet','toast.undid':'Undid last card',
     'toast.removed':'Removed from saved','toast.saved':'Saved to your list','toast.already':'Already in your saved list','toast.reset':'Progress reset',
@@ -1390,7 +1386,7 @@ const I18N = {
   ko:{
     'tab.home':'홈','tab.saved':'저장','tab.progress':'진행도','tab.settings':'설정',
     'ob.read':'읽을 수 있나요?','ob.t1':'한국어를 읽어 보세요','ob.d1':'카드마다 한국에서 실제로 보게 되는 한국어 단어가 나와요. 간판, 메뉴판, 상품 라벨, 안내문까지요. 정답을 보기 전에 소리 내어 읽어 보세요.',
-    'ob.t2':'탭해서 정답 보기','ob.d2':'카드를 탭하면 읽는 법, 뜻, 발음이 나와요. 한 번 더 탭하면 닫혀요.',
+    'ob.t2':'밀면 정답이 나와요','ob.d2':'넘기면 읽는 법, 뜻, 발음이 나와요. 맞게 읽었는지 확인하고, 한 번 더 밀거나 탭하면 다음 카드로 가요.',
     'hint.back':'<span class="k">← 알아요</span>&nbsp;·&nbsp;<span class="l">아직 몰라요 →</span>',
     'ob.t5':'AI 간판 선생님에게 묻기','ob.d5':'간판을 찍거나 앨범에서 고르면 AI가 읽고 뜻과 실제 발음을 알려 줘요. 앱에 없는 간판은 내 카드로 추가해서 같이 외울 수 있어요.','ob.aiAdd':'+ 내 카드에 추가','ob.aiAdded':'추가했어요','ob.aiDeck':'내가 찍은 간판',
     'ob.t4':'두 손가락으로 확대·축소','ob.d4':'벌리면 확대, 오므리면 축소돼요. 확대한 사진은 끌어서 움직이고, 다음 카드로 가려면 축소하거나 ✓ / ✗ 버튼을 눌러요.','ob.pinch':'두 손가락으로 확대',
@@ -1430,10 +1426,10 @@ const I18N = {
     'set.help':'도움말','set.replay':'튜토리얼 다시 보기','set.data':'데이터','set.reset':'학습 기록 초기화','set.resetSub':'학습 기록, 저장한 카드, 연속 학습일을 지워요',
     'set.about':'정보','set.ver':'SignSwipe 0.1 (프로토타입)','set.aboutSub':'지금은 AI 이미지와 그림을 쓰고, 나중에 직접 찍은 실사진 100장 이상으로 바꿀 예정이에요.',
     'detail.remove':'저장 해제','detail.save':'카드 저장','detail.aria':v=>`${v.ko} 자세히 보기`,'common.close':'닫기','common.cancel':'취소',
-    'study.aria':'학습 세션','study.leave':'학습 그만하기','study.ansBig':'정답 크게 보기','study.ansSmall':'정답 작게 보기','study.zoomOut':'사진 전체 보기','study.zoomIn':'글자 확대해서 보기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
+    'study.aria':'학습 세션','study.leave':'학습 그만하기','study.zoomOut':'사진 전체 보기','study.zoomIn':'글자 확대해서 보기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
     'study.learn':'아직 몰라요','study.save':'이 카드 저장','study.know':'알아요','study.photo':'한국어가 쓰인 사진',
     'stamp.know':'알아요','stamp.learn':'아직<br>몰라요','stamp.save':'저장',
-    'hint.front':'사진을 탭하면 정답이 나와요',
+    'hint.next':'밀거나 탭하면 다음 카드',
     'tts.aria':v=>`${v.ko} 발음 듣기`,
     'toast.noReview':'지금은 복습할 카드가 없어요','toast.noCards':'아직 카드가 없어요','toast.undid':'방금 카드를 되돌렸어요',
     'toast.removed':'저장을 해제했어요','toast.saved':'저장했어요','toast.already':'이미 저장한 카드예요','toast.reset':'학습 기록을 초기화했어요',
@@ -1633,13 +1629,13 @@ function viewOnboarding(){
   const steps = [
     {vis:`<div class="mini">${scene(pharm,'full')}<div class="mini-pill">${t('ob.read')}</div></div>`,
      t:t('ob.t1'), d:t('ob.d1')},
-    {vis:`<div class="mini">${scene(pharm,'full')}<div class="dim" style="opacity:1"></div><div class="mini-ans"><b lang="ko">약국</b><span>yakguk</span><strong>Pharmacy</strong></div></div>`,
-     t:t('ob.t2'), d:t('ob.d2')},
     {vis:`<div class="ob-card"><div class="mini ob-mini-move">${scene(byId['food-001'],'full')}<div class="dim" style="opacity:.35"></div></div>
         <div class="ob-arrow u"><i>↑</i><span>${t('ob.save')}</span></div>
         <div class="ob-arrow l"><i>←</i><span>${t('ob.know')}</span></div>
         <div class="ob-arrow r"><i>→</i><span>${t('ob.still')}</span></div></div>`,
      t:t('ob.t3'), d:t('ob.d3')},
+    {vis:`<div class="mini">${scene(pharm,'full')}<div class="dim" style="opacity:1"></div><div class="mini-ans"><b lang="ko">약국</b><span>yakguk</span><strong>Pharmacy</strong></div></div>`,
+     t:t('ob.t2'), d:t('ob.d2')},
     {vis:`<div class="mini ob-zoom"><div class="photo">${scene(byId['food-001'],'full')}</div><i class="ob-finger a"></i><i class="ob-finger b"></i><div class="mini-pill">${t('ob.pinch')}</div></div>`,
      t:t('ob.t4'), d:t('ob.d4')},
     {vis:`<div class="mini ob-aicard"><div class="photo">${scene(byId['transport-002'],'full')}</div><i class="ob-scan"></i>
@@ -1684,7 +1680,7 @@ function viewHome(){   // design direction C "true-black flat": the next sign ph
       const cs = CARDS.filter(c => c.cat === cat.id), kn = cs.filter(c => isKnown(c.id)).length;
       return tile('start', 'cat:'+cat.id, catIcon(cat), catName(cat), kn+'/'+cs.length);
     }).join('')}
-      ${tile('start', 'review', `<span class="ci learn" aria-hidden="true">${ico('undo',22)}</span>`, t('home.reviewTile'), t('home.cnt',{n:due}))}
+      ${tile('start', 'review', `<span class="ci learn" aria-hidden="true">${ico('review',22)}</span>`, t('home.reviewTile'), t('home.cnt',{n:due}))}
       ${tile('tab', 'saved', `<span class="ci save" aria-hidden="true">${ico('bookmark',22)}</span>`, t('home.savedTile'), t('home.cnt',{n:store.bookmarks.length}))}</div>
   </div>${tabbar('home')}`;
 }
@@ -2369,8 +2365,6 @@ function renderStudy(){
   mountCards();
 }
 
-// the answer panel can grow to fill the card (bigger type) and shrink back; the choice is remembered
-const ansSizeBtn = () => `<button class="ans-size" data-act="ans-size" aria-label="${t(store.settings.bigAnswer ? 'study.ansSmall' : 'study.ansBig')}">${ico(store.settings.bigAnswer ? 'shrink' : 'expand', 18)}</button>`;
 function cardEl(id, under){
   const c = byId[id], el = document.createElement('div');
   el.className = 'card' + (under?' under':'');
@@ -2378,7 +2372,7 @@ function cardEl(id, under){
   el.innerHTML = `<div class="photo" role="img" aria-label="${t('study.photo')}">${scene(c,'full')}</div>
     <div class="scrim-top"></div><div class="scrim-bot"></div><div class="dim"></div>
     <div class="stamp stamp-know">${t('stamp.know')}</div><div class="stamp stamp-learn">${t('stamp.learn')}</div><div class="stamp stamp-save">${t('stamp.save')}</div>
-    ${under?'':`<div class="answer ${store.settings.bigAnswer ? 'big' : ''}" aria-live="polite">${ansSizeBtn()}${answerHTML(c)}</div>`}`;
+    ${under?'':`<div class="answer" aria-live="polite">${answerHTML(c)}</div>`}`;
   return el;
 }
 
@@ -2387,7 +2381,7 @@ function mountCards(){
   const next = S.queue[S.idx+1], cur = S.queue[S.idx];
   if(next) deck.append(cardEl(next,true));
   if(cur){ const el = cardEl(cur,false); deck.append(el); attachDrag(el); }
-  S.revealed = false; updateHud();
+  S.revealed = false; S.judged = null; updateHud();
 }
 const topCard = () => $('#deck .card:not(.under)');
 
@@ -2401,7 +2395,7 @@ function updateHud(){
   $('#pKnow').classList.remove('hot'); $('#pLearn').classList.remove('hot');
   const bm = cur && store.bookmarks.includes(cur);
   $('#bSave').classList.toggle('on', !!bm); $('#bSave').setAttribute('aria-pressed', !!bm);
-  $('#hint').innerHTML = S.revealed ? t('hint.back') : t('hint.front');
+  $('#hint').innerHTML = S.judged ? t('hint.next') : t('hint.back');
   const top = topCard(), whole = !top || !top.view || top.view.z <= 1, zb = $('#bZoom');
   zb.innerHTML = ico(whole ? 'zin' : 'zout', 24); zb.setAttribute('aria-label', t(whole ? 'study.zoomIn' : 'study.zoomOut')); zb.setAttribute('aria-pressed', whole);
 }
@@ -2499,11 +2493,11 @@ function attachDrag(el){
   const end = e=>{
     pts.delete(e.pointerId);
     if(pinch){ if(!pts.size){ pinch = null; if(v.z < 1.08){ v.z = 1; v.x = v.y = 0; apply(true); } updateHud(); } return; }
-    if(pan){ const tap = e.type==='pointerup' && pan.moved < SWIPE.tapMove && performance.now()-pan.t0 < SWIPE.tapTime; pan = null; if(tap) setReveal(!S.revealed); return; }
+    if(pan){ const tap = e.type==='pointerup' && pan.moved < SWIPE.tapMove && performance.now()-pan.t0 < SWIPE.tapTime; pan = null; if(tap && S.judged) advance(); return; }
     if(!down) return; down=false;
     const dt=performance.now()-t0, [ta,xa]=samples[0], [tb,xb]=samples[samples.length-1];
     const vx = tb>ta ? (xb-xa)/(tb-ta)*1000 : 0;   // px/s
-    if(e.type==='pointerup' && Math.hypot(dx,dy)<SWIPE.tapMove && dt<SWIPE.tapTime){ el.classList.remove('moving'); el.style.transform=''; setReveal(!S.revealed); return; }
+    if(e.type==='pointerup' && Math.hypot(dx,dy)<SWIPE.tapMove && dt<SWIPE.tapTime){ el.classList.remove('moving'); el.style.transform=''; if(S.judged) advance(); return; }   // a tap only moves on once the card is judged
     const intent = e.type==='pointercancel' ? null : swipeIntent(dx, dy, vx, W, H);
     if(intent==='know' || intent==='learn') return commit(intent);
     if(intent==='save') saveCurrent();
@@ -2513,25 +2507,35 @@ function attachDrag(el){
 }
 
 const RM = matchMedia('(prefers-reduced-motion: reduce)');
+/* Swipe (or ✓ / ✕) judges the card from memory first; the card then springs back with the answer open.
+   The next swipe, tap or ✓ / ✕ moves on to the next card. */
 function commit(dir){
   if(!S || (dir!=='know' && dir!=='learn')) return;
   const el = topCard(); if(!el || S.busy) return;
-  S.busy = true; hideCoach(); sfx(dir);
-  const sess = S;
-  const W = el.offsetWidth, id = el.dataset.id;
-  el.classList.add('moving');
+  if(S.judged) return advance(dir);
+  hideCoach(); sfx(dir);
+  S.judged = dir; record(el.dataset.id, dir);
+  el.style.transition = 'transform .45s cubic-bezier(.3,1.5,.5,1)'; el.style.transform = '';
   el.querySelectorAll('.stamp').forEach(s=>s.style.opacity=0);
   $('.stamp-'+dir, el).style.opacity = 1;
+  setTimeout(()=>el.classList.remove('moving'), 300);
+  const btn = dir==='know' ? $('#pKnow') : $('#pLearn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
+  if(navigator.vibrate) try{ navigator.vibrate(10); }catch(e){}
+  $('#live').textContent = dir==='know' ? t('live.know') : t('live.learn');
+  setReveal(true);
+}
+function advance(dir){
+  const el = topCard(); if(!el || S.busy) return;
+  dir = dir || S.judged;
+  S.busy = true;
+  const sess = S, W = el.offsetWidth;
+  el.classList.add('moving');
   if(RM.matches){ el.style.transition='opacity .2s'; el.style.opacity=0; }
   else{
     el.style.transition='transform .28s ease-out';
     el.style.transform = `translate(${(dir==='know'?-1:1)*W*1.5}px,80px) rotate(${dir==='know'?-28:28}deg)`;
   }
   const under = $('#deck .card.under'); if(under) under.classList.add('promote');
-  record(id, dir);
-  const btn = dir==='know' ? $('#pKnow') : $('#pLearn'); btn.classList.remove('bump'); void btn.offsetWidth; btn.classList.add('bump');
-  if(navigator.vibrate) try{ navigator.vibrate(10); }catch(e){}
-  $('#live').textContent = dir==='know' ? t('live.know') : t('live.learn');
   setTimeout(()=>{
     if(S!==sess) return;            // user left the session while the card was flying away
     S.idx++; S.busy=false;
@@ -2564,9 +2568,11 @@ function undo(){
   if(h.prev) store.progress[h.id]=h.prev; else delete store.progress[h.id];
   store.streak = h.prevStreak; save();
   if(h.dir==='know') S.know--; else { S.learn--; S.missed.pop(); }
-  S.idx--; mountCards();
+  const same = !!S.judged;   // judged but not moved on yet: just close the answer on this card
+  if(!same) S.idx--;
+  mountCards();
   const el = topCard();
-  if(!RM.matches){
+  if(!RM.matches && !same){
     el.style.transition='none';
     el.style.transform = `translate(${h.dir==='know'?-600:600}px,80px) rotate(${h.dir==='know'?-28:28}deg)`;
     void el.offsetWidth;
@@ -2623,10 +2629,6 @@ $('#screen').addEventListener('click', async e=>{
     case 'judge': commit(arg); break;
     case 'undo': undo(); break;
     case 'bm-current': toggleBookmarkCurrent(); break;
-    case 'ans-size': {
-      store.settings.bigAnswer = !store.settings.bigAnswer; save();
-      document.querySelectorAll('#deck .answer').forEach(a => { a.classList.toggle('big', store.settings.bigAnswer); const b = $('.ans-size', a); if(b) b.outerHTML = ansSizeBtn(); });
-      break; }
     case 'zoom': { const el = topCard(); if(el) el.zoomToWord(); break; }
     case 'exit': exitStudy(); break;
     case 'toggle': store.settings[arg]=!store.settings[arg]; save(); render(); break;
@@ -2686,7 +2688,7 @@ document.addEventListener('keydown', e=>{
   else if(k===' '||k==='Enter'){
     // A focused button keeps its normal Enter/Space activation only when it was reached with the keyboard (focus-visible)
     if(e.target.closest && e.target.closest('button') && e.target.matches(':focus-visible')) return;
-    e.preventDefault(); setReveal(!S.revealed);
+    e.preventDefault(); if(S.judged) advance();
   }
   else if(k==='z'||k==='Z'||k==='Backspace'){ undo(); }
   else if(k==='p'||k==='P'){ const el=topCard(); if(el) speak(byId[S.queue[S.idx]].ko, $('.tts',el)); }
