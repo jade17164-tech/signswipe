@@ -1,0 +1,2435 @@
+{
+ "lang": "en",
+ "steps": [
+  {
+   "name": "튜토리얼 1장 aria",
+   "ok": true,
+   "note": "Tutorial step 1 of 3"
+  },
+  {
+   "name": "튜토리얼 2장 aria",
+   "ok": true,
+   "note": "Tutorial step 2 of 3"
+  },
+  {
+   "name": "튜토리얼 3장 aria",
+   "ok": true,
+   "note": "Tutorial step 3 of 3"
+  },
+  {
+   "name": "튜토리얼 4장 aria",
+   "ok": false,
+   "note": "Tutorial step 4 of 3"
+  },
+  {
+   "name": "튜토리얼 5장 aria",
+   "ok": false,
+   "note": "Tutorial step 5 of 3"
+  },
+  {
+   "name": "튜토리얼 이전 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "튜토리얼 건너뛰기",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "홈 검색(일치)",
+   "ok": true,
+   "note": "2건"
+  },
+  {
+   "name": "검색 결과 탭 → 상세",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "상세 닫기(X)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "홈 검색(불일치)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "복습 타일(0장) → 안내 토스트",
+   "ok": true,
+   "note": "Nothing to review right now"
+  },
+  {
+   "name": "내가 찍은 간판 타일(0장) → 안내 토스트",
+   "ok": true,
+   "note": "No cards here yet"
+  },
+  {
+   "name": "저장한 카드 타일 → 저장 탭",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "저장(빈) → 학습 시작 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "카테고리 타일(음식) → 학습",
+   "ok": true,
+   "note": "Food & Cafe"
+  },
+  {
+   "name": "퀴즈 행 → 퀴즈",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "AI 선생님 행 → 찍기 탭",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "다음 카드 큰 사진 → 학습",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "학습 시작 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "홈 다음 카드 = 첫 카드 (#2)",
+   "ok": true,
+   "note": "food-001"
+  },
+  {
+   "name": "확대 버튼",
+   "ok": true,
+   "note": "z=1.37"
+  },
+  {
+   "name": "축소 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "저장 버튼(책갈피)",
+   "ok": true,
+   "note": "Saved to your list"
+  },
+  {
+   "name": "저장 버튼 다시 → 해제",
+   "ok": true,
+   "note": "Removed from saved"
+  },
+  {
+   "name": "위로 스와이프 → 저장",
+   "ok": true,
+   "note": "Saved to your list"
+  },
+  {
+   "name": "알아요(✓) 탈리 버튼 → 판정+정답",
+   "ok": true,
+   "note": "[\"know\",1,true]"
+  },
+  {
+   "name": "정답 패널 발음 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "정답 패널 AI 버튼 → 선생님",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "선생님 닫기 → 학습 복귀",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "되돌리기(판정 직후)",
+   "ok": true,
+   "note": "[0,null,0]"
+  },
+  {
+   "name": "왼쪽 스와이프 → 알아요",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "탭 → 다음 카드",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "오른쪽 스와이프 → 아직 몰라요",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "판정 후 ✗ 버튼 → 다음",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "X(나가기) → 확인창",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "확인창 취소",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "세션 완료 → 결과 화면",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "연속 학습 축하 → 계속",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "결과: 다시 볼 카드 썸네일 → 상세",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "상세: 카드 저장 버튼",
+   "ok": true,
+   "note": "Saved to your list"
+  },
+  {
+   "name": "상세 바깥 탭 → 닫힘",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "결과: 모르는 카드 다시 하기",
+   "ok": true,
+   "note": "4장"
+  },
+  {
+   "name": "결과: 퀴즈로 확인하기",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "퀴즈 오답 → AI 선생님 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "퀴즈 문제 유형",
+   "ok": true,
+   "note": "mean,pron,enko"
+  },
+  {
+   "name": "퀴즈 결과 화면",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "퀴즈 결과: 틀린 단어 학습하기",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "퀴즈 결과: 퀴즈 한 번 더",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "퀴즈 X(답 없음) → 바로 홈",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "퀴즈 X(답 1개) → 확인창",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "홈: 오늘 배운 간판 썸네일 → 상세",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "탭바: 찍기",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "거리 사진 예시 → 읽는 중",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "선생님 하단 버튼 화면 안 (#5)",
+   "ok": true,
+   "note": "[[16,374,390],[16,374,390]]"
+  },
+  {
+   "name": "AI 선생님 설명 표시",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "선생님: 발음 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "선생님: 내 카드에 저장",
+   "ok": true,
+   "note": "Saved to your list"
+  },
+  {
+   "name": "선생님: 단어 가족 칩 → 다른 단어",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "선생님: 뒤로(스택)",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "선생님: 가족 단어 학습",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "최근에 물어본 단어 → 선생님",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "앨범에서 사진 고르기 → 단어 입력",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "앨범 사진 다시 → 단어 입력창",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "입력: 한글 아님 → 경고",
+   "ok": true,
+   "note": "Type a Korean word (Hangul)"
+  },
+  {
+   "name": "입력 추천 칩 → 설명",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "앨범 사진 → 카드에 없는 단어",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "탭바: 저장",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "저장: 카드 → 상세 → 저장 해제",
+   "ok": true,
+   "note": "Removed from saved"
+  },
+  {
+   "name": "저장: 학습 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "탭바: 진행도",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "진행도: 카테고리 행 → 학습",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "탭바: 설정",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "카드 수 30",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "카드 수 20",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "스위치 showRoman",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "스위치 autoPlay",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "스위치 sfx",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "로마자 끄면 정답에서 사라짐",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "목소리: 기기",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "목소리: Typecast",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "한국어 음성 테스트",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "튜토리얼 다시 보기",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "초기화 → 취소",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "초기화 → 확인",
+   "ok": true,
+   "note": "Progress reset"
+  },
+  {
+   "name": "언어 전환 버튼",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "name": "탭바: 홈",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "screens": [
+  {
+   "file": "en-01-onboarding1.jpg",
+   "texts": [
+    "Skip",
+    "Can you read it?",
+    "Read the Korean",
+    "Each card shows a Korean word you’ll see in Korea — on signs, menus, labels and notices. Sound it out before you check the answer.",
+    "Next"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-02-onboarding2.jpg",
+   "texts": [
+    "Skip",
+    "↑",
+    "Save",
+    "←",
+    "Know it",
+    "→",
+    "Still learning",
+    "Swipe to sort",
+    "Left if you know it, right if you’re still learning. Cards you miss come back for review.",
+    "Next"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-03-onboarding3.jpg",
+   "texts": [
+    "Skip",
+    "약국",
+    "yakguk",
+    "Pharmacy",
+    "Then check the answer",
+    "Once you swipe, the reading, meaning and pronunciation appear. Check how you did, then swipe or tap again for the next card.",
+    "Next"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-04-onboarding4.jpg",
+   "texts": [
+    "Skip",
+    "Two-finger zoom",
+    "Zoom with two fingers",
+    "Spread to zoom in, pinch to zoom out. Drag to move a zoomed photo; to go on, zoom out or tap ✓ / ✗.",
+    "Next"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-05-onboarding5.jpg",
+   "texts": [
+    "AI",
+    "출구",
+    "· Exit",
+    "[출구] chul-gu",
+    "+ Add to my cards",
+    "+1",
+    "Ask the AI sign tutor",
+    "Snap a sign or pick one from your album: the AI reads it and tells you the meaning and real pronunciation. Signs the app doesn’t have can become your own cards.",
+    "Start learning"
+   ],
+   "stray": [
+    "[출구] chul-gu"
+   ],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-06-home.jpg",
+   "texts": [
+    "SignSwipe",
+    "Next card · Can you read it?",
+    "Food & Cafe",
+    "Start learning · 10 left",
+    "0",
+    "Today / 10",
+    "Known words",
+    "To review",
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Categories",
+    "Home",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-07-home-search.jpg",
+   "texts": [
+    "SignSwipe",
+    "Next card · Can you read it?",
+    "Food & Cafe",
+    "Start learning · 10 left",
+    "0",
+    "Today / 10",
+    "Known words",
+    "To review",
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Categories",
+    "Home",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-08-detail-from-search.jpg",
+   "texts": [
+    "Next card · Can you read it?",
+    "Food & Cafe",
+    "Start learning · 10 left",
+    "0",
+    "Today / 10",
+    "Known words",
+    "To review",
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Categories",
+    "출구",
+    "Exit",
+    "비상구",
+    "Emergency exit",
+    "Home",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "SIGN",
+    "chulgu",
+    "Station exits are numbered. Meeting spots are often given as \"Exit 3\".",
+    "출",
+    "chul",
+    "out",
+    "구",
+    "gu",
+    "opening",
+    "3번 출구에서 만나요.",
+    "Let’s meet at Exit 3.",
+    "Transport",
+    "Save card"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-09-home-search-none.jpg",
+   "texts": [
+    "Next card · Can you read it?",
+    "Food & Cafe",
+    "Start learning · 10 left",
+    "0",
+    "Today / 10",
+    "Known words",
+    "To review",
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Categories",
+    "No word matches that yet.",
+    "Home",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-10-home-bottom.jpg",
+   "texts": [
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Categories",
+    "Food & Cafe",
+    "0/18",
+    "Transport",
+    "0/17",
+    "Shopping",
+    "Health & Emergency",
+    "Facilities",
+    "Sightseeing",
+    "Accommodation",
+    "My signs",
+    "0/0",
+    "Review",
+    "0 cards",
+    "Saved",
+    "Home",
+    "Scan",
+    "Progress",
+    "Settings"
+   ],
+   "stray": [],
+   "clipped": [],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-11-toast-noreview.jpg",
+   "texts": [
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Categories",
+    "Food & Cafe",
+    "0/18",
+    "Transport",
+    "0/17",
+    "Shopping",
+    "Health & Emergency",
+    "Facilities",
+    "Sightseeing",
+    "Accommodation",
+    "My signs",
+    "0/0",
+    "Review",
+    "0 cards",
+    "Saved",
+    "Home",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Nothing to review right now"
+   ],
+   "stray": [],
+   "clipped": [
+    "Nothing to review right now"
+   ],
+   "toast": [
+    "Nothing to review right now"
+   ],
+   "hscroll": false
+  },
+  {
+   "file": "en-12-saved-empty.jpg",
+   "texts": [
+    "Saved",
+    "No saved cards yet",
+    "Swipe a card up, or tap the bookmark",
+    "while studying, to keep it here.",
+    "Start studying",
+    "Home",
+    "Scan",
+    "Progress",
+    "Settings",
+    "No cards here yet"
+   ],
+   "stray": [],
+   "clipped": [
+    "No cards here yet"
+   ],
+   "toast": [
+    "No cards here yet"
+   ],
+   "hscroll": false
+  },
+  {
+   "file": "en-13-study-first-coach.jpg",
+   "texts": [
+    "SIGN",
+    "분식",
+    "bunsik",
+    "Korean snack bar",
+    "Cheap, fast comfort food: tteokbokki, gimbap, ramyeon.",
+    "분",
+    "bun",
+    "flour",
+    "식",
+    "sik",
+    "food",
+    "떡볶이 하나 주세요.",
+    "One tteokbokki, please.",
+    "1/10",
+    "0",
+    "Today’s cards",
+    "← Know it",
+    "·",
+    "Still learning →",
+    "No cards here yet"
+   ],
+   "stray": [],
+   "clipped": [
+    "No cards here yet"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-14-study-zoomed.jpg",
+   "texts": [
+    "SIGN",
+    "분식",
+    "bunsik",
+    "Korean snack bar",
+    "Cheap, fast comfort food: tteokbokki, gimbap, ramyeon.",
+    "분",
+    "bun",
+    "flour",
+    "식",
+    "sik",
+    "food",
+    "떡볶이 하나 주세요.",
+    "One tteokbokki, please.",
+    "1/10",
+    "0",
+    "Today’s cards",
+    "← Know it",
+    "·",
+    "Still learning →",
+    "No cards here yet"
+   ],
+   "stray": [],
+   "clipped": [
+    "No cards here yet"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-15-study-swipe-up-save.jpg",
+   "texts": [
+    "SIGN",
+    "분식",
+    "bunsik",
+    "Korean snack bar",
+    "Cheap, fast comfort food: tteokbokki, gimbap, ramyeon.",
+    "분",
+    "bun",
+    "flour",
+    "식",
+    "sik",
+    "food",
+    "떡볶이 하나 주세요.",
+    "One tteokbokki, please.",
+    "1/10",
+    "0",
+    "Today’s cards",
+    "← Know it",
+    "·",
+    "Still learning →",
+    "Saved to your list"
+   ],
+   "stray": [],
+   "clipped": [
+    "Saved to your list"
+   ],
+   "toast": [
+    "Saved to your list"
+   ],
+   "hscroll": false
+  },
+  {
+   "file": "en-16-study-answer-know.jpg",
+   "texts": [
+    "KNOW IT",
+    "SIGN",
+    "분식",
+    "bunsik",
+    "Korean snack bar",
+    "Cheap, fast comfort food: tteokbokki, gimbap, ramyeon.",
+    "분",
+    "bun",
+    "flour",
+    "식",
+    "sik",
+    "food",
+    "떡볶이 하나 주세요.",
+    "One tteokbokki, please.",
+    "1/10",
+    "1",
+    "Today’s cards",
+    "0",
+    "Swipe or tap for the next card",
+    "Marked as known"
+   ],
+   "stray": [],
+   "clipped": [
+    "Marked as known"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-17-tutor-from-study.jpg",
+   "texts": [
+    "KNOW IT",
+    "SIGN",
+    "분식",
+    "bunsik",
+    "Korean snack bar",
+    "Cheap, fast comfort food: tteokbokki, gimbap, ramyeon.",
+    "분",
+    "bun",
+    "flour",
+    "식",
+    "sik",
+    "food",
+    "떡볶이 하나 주세요.",
+    "One tteokbokki, please.",
+    "1/10",
+    "1",
+    "Today’s cards",
+    "0",
+    "Swipe or tap for the next card",
+    "AI",
+    "Here’s what to know about",
+    "‘분식’",
+    "—",
+    ". Read it just as it’s written.",
+    "How it really sounds",
+    "[분식]",
+    "bun-sik",
+    "No sound changes — read each letter as written.",
+    "Word pieces",
+    "Saved",
+    "Marked as known"
+   ],
+   "stray": [
+    "‘분식’"
+   ],
+   "clipped": [
+    "Marked as known"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-18-study-undo.jpg",
+   "texts": [
+    "SIGN",
+    "분식",
+    "bunsik",
+    "Korean snack bar",
+    "Cheap, fast comfort food: tteokbokki, gimbap, ramyeon.",
+    "분",
+    "bun",
+    "flour",
+    "식",
+    "sik",
+    "food",
+    "떡볶이 하나 주세요.",
+    "One tteokbokki, please.",
+    "1/10",
+    "0",
+    "Today’s cards",
+    "← Know it",
+    "·",
+    "Still learning →",
+    "Undid last card"
+   ],
+   "stray": [],
+   "clipped": [
+    "Undid last card"
+   ],
+   "toast": [
+    "Undid last card"
+   ],
+   "hscroll": false
+  },
+  {
+   "file": "en-19-study-answer-learn.jpg",
+   "texts": [
+    "STILL",
+    "LEARNING",
+    "SIGN",
+    "남자",
+    "namja",
+    "Men",
+    "On restroom doors, often in blue.",
+    "남",
+    "nam",
+    "male",
+    "자",
+    "ja",
+    "person",
+    "남자 화장실 어디예요?",
+    "Where is the men's room?",
+    "2/10",
+    "1",
+    "Today’s cards",
+    "Swipe or tap for the next card",
+    "Marked as still learning"
+   ],
+   "stray": [],
+   "clipped": [
+    "Marked as still learning"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-20-study-leave-dialog.jpg",
+   "texts": [
+    "SIGN",
+    "횡단보도",
+    "hoengdanbodo",
+    "Crosswalk",
+    "Cars may not stop — wait for the green light.",
+    "횡단",
+    "hoengdan",
+    "crossing",
+    "보도",
+    "bodo",
+    "walkway",
+    "횡단보도 건너서 오른쪽이에요.",
+    "Cross the crosswalk and it's on the right.",
+    "3/10",
+    "1",
+    "Today’s cards",
+    "← Know it",
+    "·",
+    "Still learning →",
+    "Leave this session?",
+    "Your answers so far are saved. You can start a new session anytime.",
+    "Cancel",
+    "Leave",
+    "Marked as still learning"
+   ],
+   "stray": [],
+   "clipped": [
+    "Marked as still learning"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-21-streak-celebration.jpg",
+   "texts": [
+    "Nice progress!",
+    "You sorted 10 cards in 0:30",
+    "6",
+    "Know it",
+    "4",
+    "Still learning",
+    "0:30",
+    "Time",
+    "60%",
+    "Accuracy",
+    "1",
+    "Day streak",
+    "Cards to practice",
+    "남자",
+    "횡단보도",
+    "포장 가능",
+    "알레르기",
+    "Practice 4 missed cards",
+    "Check with a quiz",
+    "Back to Home",
+    "1 day streak!",
+    "You started a streak. Come back tomorrow to keep it going.",
+    "Continue",
+    "Marked as known"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 알레르기",
+    "Marked as known"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-22-result.jpg",
+   "texts": [
+    "Nice progress!",
+    "You sorted 10 cards in 0:30",
+    "6",
+    "Know it",
+    "4",
+    "Still learning",
+    "0:30",
+    "Time",
+    "60%",
+    "Accuracy",
+    "1",
+    "Day streak",
+    "Cards to practice",
+    "남자",
+    "횡단보도",
+    "포장 가능",
+    "알레르기",
+    "Practice 4 missed cards",
+    "Check with a quiz",
+    "Back to Home",
+    "Marked as known"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 알레르기",
+    "Marked as known"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-23-result-bottom.jpg",
+   "texts": [
+    "Nice progress!",
+    "You sorted 10 cards in 0:30",
+    "6",
+    "Know it",
+    "4",
+    "Still learning",
+    "0:30",
+    "Time",
+    "60%",
+    "Accuracy",
+    "1",
+    "Day streak",
+    "Cards to practice",
+    "남자",
+    "횡단보도",
+    "포장 가능",
+    "알레르기",
+    "Practice 4 missed cards",
+    "Check with a quiz",
+    "Back to Home",
+    "Marked as known"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 알레르기",
+    "Marked as known"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-24-detail-sheet.jpg",
+   "texts": [
+    "Nice progress!",
+    "You sorted 10 cards in 0:30",
+    "6",
+    "Know it",
+    "4",
+    "Still learning",
+    "0:30",
+    "Time",
+    "60%",
+    "Accuracy",
+    "1",
+    "Day streak",
+    "Cards to practice",
+    "남자",
+    "횡단보도",
+    "포장 가능",
+    "알레르기",
+    "Practice 4 missed cards",
+    "Check with a quiz",
+    "Back to Home",
+    "SIGN",
+    "namja",
+    "Men",
+    "On restroom doors, often in blue.",
+    "남",
+    "nam",
+    "male",
+    "자",
+    "ja",
+    "person",
+    "남자 화장실 어디예요?",
+    "Where is the men's room?",
+    "Facilities",
+    "Save card",
+    "Marked as known"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 알레르기",
+    "Marked as known"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-25-quiz-mean.jpg",
+   "texts": [
+    "1/10",
+    "Meaning",
+    "What does this sign mean?",
+    "포장 가능",
+    "1",
+    "Bus stop",
+    "2",
+    "Cosmetics",
+    "3",
+    "Photo zone",
+    "4",
+    "Takeout available",
+    "Saved to your list"
+   ],
+   "stray": [],
+   "clipped": [
+    "Saved to your list"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-26-quiz-mean-ok.jpg",
+   "texts": [
+    "1/10",
+    "Meaning",
+    "What does this sign mean?",
+    "포장 가능",
+    "1",
+    "Bus stop",
+    "2",
+    "Cosmetics",
+    "3",
+    "Photo zone",
+    "4",
+    "Takeout available",
+    "Correct!",
+    "[포장 가능] · Takeout available",
+    "Next"
+   ],
+   "stray": [
+    "[포장 가능] · Takeout available"
+   ],
+   "clipped": [
+    "Correct!"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-27-quiz-pron.jpg",
+   "texts": [
+    "2/10",
+    "Pronunciation",
+    "Listen, then pick",
+    "how it really sounds",
+    "맥주",
+    "Beer",
+    "1",
+    "[백주]",
+    "2",
+    "[맥주]",
+    "3",
+    "[맥쭈]",
+    "Correct!"
+   ],
+   "stray": [],
+   "clipped": [
+    "Correct!"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-28-quiz-pron-no.jpg",
+   "texts": [
+    "2/10",
+    "Pronunciation",
+    "Listen, then pick",
+    "how it really sounds",
+    "맥주",
+    "Beer",
+    "1",
+    "[백주]",
+    "2",
+    "[맥주]",
+    "3",
+    "[맥쭈]",
+    "Not quite",
+    "[맥쭈] · Beer",
+    "Tensing",
+    "맥주 → [맥쭈] · After a final ㄱ/ㄷ/ㅂ, the next ㄱ/ㄷ/ㅂ/ㅅ/ㅈ is said tense (ㄲ/ㄸ/ㅃ/ㅆ/ㅉ).",
+    "AI tutor",
+    "Next"
+   ],
+   "stray": [
+    "[맥쭈] · Beer",
+    "맥주 → [맥쭈] · After a final ㄱ/ㄷ/ㅂ, the next ㄱ/ㄷ/ㅂ/ㅅ/ㅈ is said tense (ㄲ/ㄸ/ㅃ/ㅆ/ㅉ)."
+   ],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-29-quiz-enko.jpg",
+   "texts": [
+    "3/10",
+    "English → Korean",
+    "How is",
+    "Night market",
+    "written on Korean signs?",
+    "야시장",
+    "입장료",
+    "포장 가능",
+    "시장",
+    "Not quite"
+   ],
+   "stray": [],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-30-quiz-enko-ok.jpg",
+   "texts": [
+    "3/10",
+    "English → Korean",
+    "How is",
+    "Night market",
+    "written on Korean signs?",
+    "야시장",
+    "입장료",
+    "Admission fee",
+    "포장 가능",
+    "Takeout available",
+    "시장",
+    "Market",
+    "Correct!",
+    "[야시장] · Night market",
+    "Next"
+   ],
+   "stray": [
+    "[야시장] · Night market"
+   ],
+   "clipped": [
+    "Correct!"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-31-quiz-mean-no.jpg",
+   "texts": [
+    "4/10",
+    "Meaning",
+    "What does this sign mean?",
+    "남자",
+    "1",
+    "Trash can",
+    "2",
+    "3rd floor",
+    "3",
+    "Women",
+    "4",
+    "Men",
+    "Not quite",
+    "[남자] · Men",
+    "The one you picked,",
+    "휴지통",
+    ", means Trash can.",
+    "AI tutor",
+    "Next"
+   ],
+   "stray": [
+    "[남자] · Men"
+   ],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-32-quiz-result.jpg",
+   "texts": [
+    "Nice work!",
+    "You got 5 of 10 right",
+    "5",
+    "Correct",
+    "Missed",
+    "By question type",
+    "3/5",
+    "Meaning",
+    "1/2",
+    "Pronunciation",
+    "1/3",
+    "English → Korean",
+    "Words to review",
+    "맥주",
+    "남자",
+    "알레르기",
+    "횡단보도",
+    "Study 5 missed words",
+    "Another quiz",
+    "Back to Home",
+    "Not quite"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 횡단보도",
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-33-quiz-result-bottom.jpg",
+   "texts": [
+    "Nice work!",
+    "You got 5 of 10 right",
+    "5",
+    "Correct",
+    "Missed",
+    "By question type",
+    "3/5",
+    "Meaning",
+    "1/2",
+    "Pronunciation",
+    "1/3",
+    "English → Korean",
+    "Words to review",
+    "맥주",
+    "남자",
+    "알레르기",
+    "횡단보도",
+    "Study 5 missed words",
+    "Another quiz",
+    "Back to Home",
+    "Not quite"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 횡단보도",
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-34-quiz-leave-dialog.jpg",
+   "texts": [
+    "1/10",
+    "Meaning",
+    "What does this sign mean?",
+    "알레르기",
+    "1",
+    "Pull",
+    "2",
+    "ATM",
+    "3",
+    "Allergy",
+    "4",
+    "General waste",
+    "Not quite",
+    "[알레르기] · Allergy",
+    "The one you picked,",
+    "당기세요",
+    ", means Pull.",
+    "AI tutor",
+    "Next",
+    "Leave the quiz?",
+    "Words you missed are already in your review cards.",
+    "Cancel",
+    "Leave"
+   ],
+   "stray": [
+    "[알레르기] · Allergy"
+   ],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-35-home-after-study.jpg",
+   "texts": [
+    "SignSwipe",
+    "1 day streak",
+    "Next card · Can you read it?",
+    "6 to review",
+    "Goal done! One more round",
+    "10",
+    "Today / 10",
+    "4",
+    "Known words",
+    "6",
+    "To review",
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Signs you learned today",
+    "10 cards",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Not quite"
+   ],
+   "stray": [],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-36-home-rc-click.jpg",
+   "texts": [
+    "Next card · Can you read it?",
+    "6 to review",
+    "Goal done! One more round",
+    "10",
+    "Today / 10",
+    "4",
+    "Known words",
+    "6",
+    "To review",
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Signs you learned today",
+    "10 cards",
+    "보관함",
+    "야시장",
+    "남자",
+    "Categories",
+    "Food & Cafe",
+    "1/18",
+    "Transport",
+    "0/17",
+    "Shopping",
+    "2/17",
+    "Health & Emergency",
+    "Facilities",
+    "Sightseeing",
+    "1/17",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "SIGN",
+    "bogwanham",
+    "Lockers (storage)",
+    "Coin lockers at stations and terminals. Also written 물품보관함.",
+    "보관",
+    "bogwan",
+    "storage",
+    "함",
+    "ham",
+    "box",
+    "보관함 어디 있어요?",
+    "Where are the lockers?",
+    "Accommodation",
+    "Save card",
+    "Not quite"
+   ],
+   "stray": [
+    "Coin lockers at stations and terminals. Also written 물품보관함."
+   ],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-37-scan.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "맥주",
+    "분식",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Not quite"
+   ],
+   "stray": [],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-38-scan-bottom.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "맥주",
+    "분식",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Not quite"
+   ],
+   "stray": [],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-39-tutor-reading.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "맥주",
+    "분식",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "AI tutor is reading the sign",
+    "Not quite"
+   ],
+   "stray": [],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-40-tutor.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "맥주",
+    "분식",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "AI",
+    "I found",
+    "‘약국’",
+    "in this photo. It means",
+    "Pharmacy",
+    ". Say it like",
+    "[약꾹]",
+    ", not letter by letter.",
+    "SIGN",
+    "약국",
+    "yakguk",
+    "Look for the green cross. Pharmacists can help with basic medicine.",
+    "How it really sounds",
+    "yak-kkuk",
+    "Tensing",
+    "약국 → [약꾹]",
+    "After a final ㄱ/ㄷ/ㅂ, the next ㄱ/ㄷ/ㅂ/ㅅ/ㅈ is said tense (ㄲ/ㄸ/ㅃ/ㅆ/ㅉ).",
+    "Save to my cards",
+    "Study 2 related words",
+    "Not quite"
+   ],
+   "stray": [
+    "‘약국’",
+    "[약꾹]"
+   ],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-41-tutor-scroll1.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "맥주",
+    "분식",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "How it really sounds",
+    "[약꾹]",
+    "yak-kkuk",
+    "Tensing",
+    "약국 → [약꾹]",
+    "After a final ㄱ/ㄷ/ㅂ, the next ㄱ/ㄷ/ㅂ/ㅅ/ㅈ is said tense (ㄲ/ㄸ/ㅃ/ㅆ/ㅉ).",
+    "Word pieces",
+    "약",
+    "yak",
+    "medicine",
+    "국",
+    "guk",
+    "office",
+    "Word family",
+    "= medicine",
+    "감기",
+    "Cold medicine",
+    "한",
+    "Herbal medicine · not in cards yet",
+    "See “약” on a sign? Think “medicine”.",
+    "= office",
+    "우체",
+    "Post office · not in cards yet",
+    "방송",
+    "Broadcasting station · not in cards yet",
+    "See “국” on a sign? Think “office”.",
+    "Use it",
+    "약국 어디예요?",
+    "Where is the pharmacy?",
+    "Save to my cards",
+    "Study 2 related words",
+    "Not quite"
+   ],
+   "stray": [
+    "See “약” on a sign? Think “medicine”.",
+    "See “국” on a sign? Think “office”."
+   ],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-42-tutor-scroll2.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "맥주",
+    "분식",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Word pieces",
+    "약",
+    "yak",
+    "medicine",
+    "국",
+    "guk",
+    "office",
+    "Word family",
+    "= medicine",
+    "감기",
+    "Cold medicine",
+    "한",
+    "Herbal medicine · not in cards yet",
+    "See “약” on a sign? Think “medicine”.",
+    "= office",
+    "우체",
+    "Post office · not in cards yet",
+    "방송",
+    "Broadcasting station · not in cards yet",
+    "See “국” on a sign? Think “office”.",
+    "Use it",
+    "약국 어디예요?",
+    "Where is the pharmacy?",
+    "Prototype: explanations come from prepared card data. The real app reads your photo with a vision AI model.",
+    "Save to my cards",
+    "Study 2 related words",
+    "Not quite"
+   ],
+   "stray": [
+    "See “약” on a sign? Think “medicine”.",
+    "See “국” on a sign? Think “office”."
+   ],
+   "clipped": [
+    "Not quite"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-43-tutor-word-push.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "맥주",
+    "분식",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "AI",
+    "Here’s what to know about",
+    "‘감기약’",
+    "—",
+    "Cold medicine",
+    ". Read it just as it’s written.",
+    "LABEL",
+    "감기약",
+    "gamgiyak",
+    "Ask the pharmacist — many are sold only at pharmacies.",
+    "How it really sounds",
+    "[감기약]",
+    "gam-gi-yak",
+    "No sound changes — read each letter as written.",
+    "Word pieces",
+    "감기",
+    "gamgi",
+    "약",
+    "yak",
+    "Save to my cards",
+    "Study 2 related words",
+    "Saved to your list"
+   ],
+   "stray": [
+    "‘감기약’"
+   ],
+   "clipped": [
+    "Saved to your list"
+   ],
+   "toast": [
+    "Saved to your list"
+   ],
+   "hscroll": false
+  },
+  {
+   "file": "en-44-tutor-own-photo-ask.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "약국",
+    "감기약",
+    "맥주",
+    "분식",
+    "Home",
+    "3",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Which word do you want to learn?",
+    "Type the Korean you see in the photo. On the shared app link, the AI tutor reads it for you.",
+    "Explain",
+    "지하철",
+    "편의점",
+    "화장실",
+    "관광안내소",
+    "Saved to your list"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 관광안내소",
+    "Saved to your list"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-45-tutor-own-photo-ask-again.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "약국",
+    "감기약",
+    "맥주",
+    "분식",
+    "Home",
+    "3",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Which word do you want to learn?",
+    "Type the Korean you see in the photo. On the shared app link, the AI tutor reads it for you.",
+    "Explain",
+    "지하철",
+    "편의점",
+    "화장실",
+    "관광안내소",
+    "Saved to your list"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 관광안내소",
+    "Saved to your list"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-46-tutor-own-photo-suggest.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "약국",
+    "감기약",
+    "맥주",
+    "분식",
+    "Home",
+    "3",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Which word do you want to learn?",
+    "Type the Korean you see in the photo. On the shared app link, the AI tutor reads it for you.",
+    "Explain",
+    "지하철",
+    "편의점",
+    "화장실",
+    "관광안내소",
+    "Type a Korean word (Hangul)"
+   ],
+   "stray": [],
+   "clipped": [
+    "OFFSCREEN: 관광안내소",
+    "Type a Korean word (Hangul)"
+   ],
+   "toast": [
+    "Type a Korean word (Hangul)"
+   ],
+   "hscroll": false
+  },
+  {
+   "file": "en-47-tutor-own-photo-answer.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "약국",
+    "감기약",
+    "맥주",
+    "분식",
+    "Home",
+    "3",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "AI",
+    "I found",
+    "‘분식’",
+    "in this photo. It means",
+    "Korean snack bar",
+    ". Read it just as it’s written.",
+    "SIGN",
+    "bunsik",
+    "Cheap, fast comfort food: tteokbokki, gimbap, ramyeon.",
+    "How it really sounds",
+    "[분식]",
+    "bun-sik",
+    "No sound changes — read each letter as written.",
+    "Word pieces",
+    "분",
+    "식",
+    "Study 3 related words",
+    "Type a Korean word (Hangul)"
+   ],
+   "stray": [
+    "‘분식’"
+   ],
+   "clipped": [
+    "Type a Korean word (Hangul)"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-48-tutor-unknown-word.jpg",
+   "texts": [
+    "AI Sign Tutor",
+    "Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.",
+    "Take a photo of a sign",
+    "Choose from your photo album",
+    "Try a street photo",
+    "Example signs from Korean streets",
+    "Recently asked",
+    "분식",
+    "약국",
+    "감기약",
+    "맥주",
+    "Home",
+    "3",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "AI",
+    "‘김밥천국’",
+    "isn’t in my cards yet. Here’s how it sounds, and cards that use the same letters.",
+    "김밥천국",
+    "Not in the cards yet",
+    "How it really sounds",
+    "[김밥천국]",
+    "gim-bap-cheon-guk",
+    "No sound changes — read each letter as written.",
+    "Cards with the same letters",
+    "김",
+    "치찌개",
+    "Kimchi stew",
+    "밥",
+    "Seaweed rice roll",
+    "Type a Korean word (Hangul)"
+   ],
+   "stray": [
+    "‘김밥천국’"
+   ],
+   "clipped": [
+    "Type a Korean word (Hangul)"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-49-saved.jpg",
+   "texts": [
+    "Saved",
+    "3",
+    "Study",
+    "약국",
+    "Pharmacy",
+    "남자",
+    "Men",
+    "분식",
+    "Korean snack bar",
+    "Home",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Type a Korean word (Hangul)"
+   ],
+   "stray": [],
+   "clipped": [
+    "Type a Korean word (Hangul)"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-50-progress.jpg",
+   "texts": [
+    "Progress",
+    "4 of 120 cards known",
+    "Keep going — 116 left to learn.",
+    "10",
+    "Studied",
+    "0",
+    "Mastered",
+    "1",
+    "Day streak",
+    "Learning stages",
+    "New · 110",
+    "Still learning · 6",
+    "Know it · 4",
+    "Mastered · 0",
+    "By category",
+    "Food & Cafe",
+    "1/18",
+    "Transport",
+    "0/17",
+    "Shopping",
+    "2/17",
+    "Health & Emergency",
+    "Facilities",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Settings",
+    "Removed from saved"
+   ],
+   "stray": [],
+   "clipped": [
+    "Removed from saved"
+   ],
+   "toast": [
+    "Removed from saved"
+   ],
+   "hscroll": false
+  },
+  {
+   "file": "en-51-progress-bottom.jpg",
+   "texts": [
+    "10",
+    "Studied",
+    "0",
+    "Mastered",
+    "1",
+    "Day streak",
+    "Learning stages",
+    "New · 110",
+    "Still learning · 6",
+    "Know it · 4",
+    "Mastered · 0",
+    "By category",
+    "Food & Cafe",
+    "1/18",
+    "Transport",
+    "0/17",
+    "Shopping",
+    "2/17",
+    "Health & Emergency",
+    "Facilities",
+    "Sightseeing",
+    "1/17",
+    "Accommodation",
+    "My signs",
+    "0/0",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Removed from saved"
+   ],
+   "stray": [],
+   "clipped": [
+    "Removed from saved"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-52-settings.jpg",
+   "texts": [
+    "Settings",
+    "Study",
+    "Cards per session",
+    "Shorter sessions are easier to fit in",
+    "10",
+    "20",
+    "30",
+    "Show romanization",
+    "e.g. yakguk under 약국",
+    "Auto-play pronunciation",
+    "Play audio when the answer opens",
+    "Swipe sounds",
+    "A short sound for know, still learning and save",
+    "Voice",
+    "Recorded AI voice for card words",
+    "Typecast",
+    "Device",
+    "Language",
+    "App text language",
+    "한국어",
+    "English",
+    "Sound",
+    "Test Korean voice",
+    "Using “Typecast 효은”",
+    "Help",
+    "Replay tutorial",
+    "Data",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Removed from saved"
+   ],
+   "stray": [
+    "e.g. yakguk under 약국",
+    "한국어",
+    "Using “Typecast 효은”"
+   ],
+   "clipped": [
+    "Removed from saved"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-53-settings-bottom.jpg",
+   "texts": [
+    "Auto-play pronunciation",
+    "Play audio when the answer opens",
+    "Swipe sounds",
+    "A short sound for know, still learning and save",
+    "Voice",
+    "Recorded AI voice for card words",
+    "Typecast",
+    "Device",
+    "Language",
+    "App text language",
+    "한국어",
+    "English",
+    "Sound",
+    "Test Korean voice",
+    "Using “Typecast 효은”",
+    "Help",
+    "Replay tutorial",
+    "Data",
+    "Reset all progress",
+    "Clears history, saved cards and streak",
+    "About",
+    "SignSwipe 0.1 (prototype)",
+    "Some example photos in this prototype were made with AI.",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Removed from saved"
+   ],
+   "stray": [
+    "한국어",
+    "Using “Typecast 효은”"
+   ],
+   "clipped": [
+    "Removed from saved"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-54-settings-voice-device.jpg",
+   "texts": [
+    "Settings",
+    "Study",
+    "Cards per session",
+    "Shorter sessions are easier to fit in",
+    "10",
+    "20",
+    "30",
+    "Show romanization",
+    "e.g. yakguk under 약국",
+    "Auto-play pronunciation",
+    "Play audio when the answer opens",
+    "Swipe sounds",
+    "A short sound for know, still learning and save",
+    "Voice",
+    "Recorded AI voice for card words",
+    "Typecast",
+    "Device",
+    "Language",
+    "App text language",
+    "한국어",
+    "English",
+    "Sound",
+    "Test Korean voice",
+    "Using “Microsoft Heami - Korean (Korean)”",
+    "Help",
+    "Replay tutorial",
+    "Data",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Removed from saved"
+   ],
+   "stray": [
+    "e.g. yakguk under 약국",
+    "한국어"
+   ],
+   "clipped": [
+    "Removed from saved"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-55-settings-reset-dialog.jpg",
+   "texts": [
+    "Auto-play pronunciation",
+    "Play audio when the answer opens",
+    "Swipe sounds",
+    "A short sound for know, still learning and save",
+    "Voice",
+    "Recorded AI voice for card words",
+    "Typecast",
+    "Device",
+    "Language",
+    "App text language",
+    "한국어",
+    "English",
+    "Sound",
+    "Test Korean voice",
+    "Using “Typecast 효은”",
+    "Help",
+    "Replay tutorial",
+    "Data",
+    "Reset all progress",
+    "Clears history, saved cards and streak",
+    "About",
+    "SignSwipe 0.1 (prototype)",
+    "Some example photos in this prototype were made with AI.",
+    "Home",
+    "2",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Reset all progress?",
+    "This clears your study history, saved cards and streak. This can’t be undone.",
+    "Cancel",
+    "Reset",
+    "Removed from saved"
+   ],
+   "stray": [
+    "한국어",
+    "Using “Typecast 효은”"
+   ],
+   "clipped": [
+    "Removed from saved"
+   ],
+   "toast": [],
+   "hscroll": false
+  },
+  {
+   "file": "en-56-settings-lang-switched.jpg",
+   "texts": [
+    "설정",
+    "학습",
+    "한 번에 볼 카드 수",
+    "짧게 할수록 틈틈이 하기 좋아요",
+    "10",
+    "20",
+    "30",
+    "로마자 표기 보기",
+    "예: 약국 아래 yakguk",
+    "발음 자동 재생",
+    "정답을 열면 발음을 들려줘요",
+    "스와이프 효과음",
+    "알아요 · 아직 몰라요 · 저장할 때 짧은 소리가 나요",
+    "목소리",
+    "카드 단어를 AI가 녹음한 목소리로 들려줘요",
+    "Typecast",
+    "기기",
+    "언어",
+    "앱 화면에 쓰는 언어",
+    "한국어",
+    "English",
+    "소리",
+    "한국어 음성 테스트",
+    "“Typecast 효은” 사용 중",
+    "도움말",
+    "튜토리얼 다시 보기",
+    "데이터",
+    "학습 기록 초기화",
+    "학습 기록, 저장한 카드, 연속 학습일을 지워요",
+    "홈",
+    "저장",
+    "찍기",
+    "진행도",
+    "Progress reset"
+   ],
+   "stray": [],
+   "clipped": [
+    "Progress reset"
+   ],
+   "toast": [
+    "Progress reset"
+   ],
+   "hscroll": false
+  },
+  {
+   "file": "en-57-home-after-reset.jpg",
+   "texts": [
+    "SignSwipe",
+    "Next card · Can you read it?",
+    "Food & Cafe",
+    "Start learning · 20 left",
+    "0",
+    "Today / 20",
+    "Known words",
+    "To review",
+    "Sign quiz",
+    "10 questions",
+    "AI sign tutor",
+    "Snap and ask",
+    "Categories",
+    "Home",
+    "Saved",
+    "Scan",
+    "Progress",
+    "Settings",
+    "Progress reset"
+   ],
+   "stray": [],
+   "clipped": [
+    "Progress reset"
+   ],
+   "toast": [],
+   "hscroll": false
+  }
+ ],
+ "console": [
+  "404 http://127.0.0.1:8765/favicon.ico",
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)",
+  "404 http://127.0.0.1:8765/favicon.ico",
+  "error: Failed to load resource: the server responded with a status of 404 (File not found)"
+ ]
+}

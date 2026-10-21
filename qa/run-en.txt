@@ -1,0 +1,93 @@
+OK   튜토리얼 1장 aria — Tutorial step 1 of 3
+OK   튜토리얼 2장 aria — Tutorial step 2 of 3
+OK   튜토리얼 3장 aria — Tutorial step 3 of 3
+FAIL 튜토리얼 4장 aria — Tutorial step 4 of 3
+FAIL 튜토리얼 5장 aria — Tutorial step 5 of 3
+OK   튜토리얼 이전 버튼
+OK   튜토리얼 건너뛰기
+OK   홈 검색(일치) — 2건
+OK   검색 결과 탭 → 상세
+OK   상세 닫기(X)
+OK   홈 검색(불일치)
+OK   복습 타일(0장) → 안내 토스트 — Nothing to review right now
+OK   내가 찍은 간판 타일(0장) → 안내 토스트 — No cards here yet
+OK   저장한 카드 타일 → 저장 탭
+OK   저장(빈) → 학습 시작 버튼
+OK   카테고리 타일(음식) → 학습 — Food & Cafe
+OK   퀴즈 행 → 퀴즈
+OK   AI 선생님 행 → 찍기 탭
+OK   다음 카드 큰 사진 → 학습
+OK   학습 시작 버튼
+OK   홈 다음 카드 = 첫 카드 (#2) — food-001
+OK   확대 버튼 — z=1.37
+OK   축소 버튼
+OK   저장 버튼(책갈피) — Saved to your list
+OK   저장 버튼 다시 → 해제 — Removed from saved
+OK   위로 스와이프 → 저장 — Saved to your list
+OK   알아요(✓) 탈리 버튼 → 판정+정답 — ["know",1,true]
+OK   정답 패널 발음 버튼
+OK   정답 패널 AI 버튼 → 선생님
+OK   선생님 닫기 → 학습 복귀
+OK   되돌리기(판정 직후) — [0,null,0]
+OK   왼쪽 스와이프 → 알아요
+OK   탭 → 다음 카드
+OK   오른쪽 스와이프 → 아직 몰라요
+OK   판정 후 ✗ 버튼 → 다음
+OK   X(나가기) → 확인창
+OK   확인창 취소
+OK   세션 완료 → 결과 화면
+OK   연속 학습 축하 → 계속
+OK   결과: 다시 볼 카드 썸네일 → 상세
+OK   상세: 카드 저장 버튼 — Saved to your list
+OK   상세 바깥 탭 → 닫힘
+OK   결과: 모르는 카드 다시 하기 — 4장
+OK   결과: 퀴즈로 확인하기
+OK   퀴즈 오답 → AI 선생님 버튼
+OK   퀴즈 문제 유형 — mean,pron,enko
+OK   퀴즈 결과 화면
+OK   퀴즈 결과: 틀린 단어 학습하기
+OK   퀴즈 결과: 퀴즈 한 번 더
+OK   퀴즈 X(답 없음) → 바로 홈
+OK   퀴즈 X(답 1개) → 확인창
+OK   홈: 오늘 배운 간판 썸네일 → 상세
+OK   탭바: 찍기
+OK   거리 사진 예시 → 읽는 중
+OK   선생님 하단 버튼 화면 안 (#5) — [[16,374,390],[16,374,390]]
+OK   AI 선생님 설명 표시
+OK   선생님: 발음 버튼
+OK   선생님: 내 카드에 저장 — Saved to your list
+OK   선생님: 단어 가족 칩 → 다른 단어
+OK   선생님: 뒤로(스택)
+OK   선생님: 가족 단어 학습
+OK   최근에 물어본 단어 → 선생님
+OK   앨범에서 사진 고르기 → 단어 입력
+OK   앨범 사진 다시 → 단어 입력창
+OK   입력: 한글 아님 → 경고 — Type a Korean word (Hangul)
+OK   입력 추천 칩 → 설명
+OK   앨범 사진 → 카드에 없는 단어
+OK   탭바: 저장
+OK   저장: 카드 → 상세 → 저장 해제 — Removed from saved
+OK   저장: 학습 버튼
+OK   탭바: 진행도
+OK   진행도: 카테고리 행 → 학습
+OK   탭바: 설정
+OK   카드 수 30
+OK   카드 수 20
+OK   스위치 showRoman
+OK   스위치 autoPlay
+OK   스위치 sfx
+OK   로마자 끄면 정답에서 사라짐
+OK   목소리: 기기
+OK   목소리: Typecast
+OK   한국어 음성 테스트
+OK   튜토리얼 다시 보기
+OK   초기화 → 취소
+OK   초기화 → 확인 — Progress reset
+OK   언어 전환 버튼
+OK   탭바: 홈
+console: [
+  '404 http://127.0.0.1:8765/favicon.ico',
+  'error: Failed to load resource: the server responded with a status of 404 (File not found)',
+  '404 http://127.0.0.1:8765/favicon.ico',
+  'error: Failed to load resource: the server responded with a status of 404 (File not found)'
+]

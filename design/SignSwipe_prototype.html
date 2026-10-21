@@ -402,8 +402,8 @@ img.ph-main{object-fit:contain!important}
 .tu-card .phrase>span{flex:1;display:flex;flex-direction:column}
 .tu-card .phrase .tts{width:40px;height:40px}
 .tu-note{font-size:12px;line-height:17px;color:var(--ink3);text-align:center;padding:0 12px}
-.tu-foot{display:flex;gap:10px;padding:12px 16px calc(var(--sb) + 8px);background:var(--surface);border-top:1px solid var(--line)}
-.tu-foot .btn{height:50px;font-size:15px;white-space:nowrap;padding:0 10px}
+.tu-foot{display:flex;flex-wrap:wrap;gap:10px;padding:12px 16px calc(var(--sb) + 8px);background:var(--surface);border-top:1px solid var(--line)}
+.tu-foot .btn{flex:1 1 auto;width:auto;height:50px;font-size:15px;white-space:nowrap;padding:0 10px}
 .btn.ai{background:var(--ai);color:#fff}
 .tu-fix{position:absolute;right:12px;bottom:12px;z-index:3;height:34px;padding:0 14px;border-radius:17px;background:rgba(0,0,0,.75);color:#fff;font-size:13px;font-weight:700}
 .shots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:20px}
@@ -1340,7 +1340,7 @@ const I18N = {
     'set.lang':'Language','set.langSub':'App text language',
     'set.sound':'Sound','set.test':'Test Korean voice','set.using':v=>`Using “${v.name}”`,'set.plays':'Plays 안녕하세요 (hello)',
     'set.help':'Help','set.replay':'Replay tutorial','set.data':'Data','set.reset':'Reset all progress','set.resetSub':'Clears history, saved cards and streak',
-    'set.about':'About','set.ver':'SignSwipe 0.1 (prototype)','set.aboutSub':'Pictures in this prototype are AI images and illustrations. They will be replaced with 100+ real photos.',
+    'set.about':'About','set.ver':'SignSwipe 0.1 (prototype)','set.aboutSub':'Some example photos in this prototype were made with AI.',
     'detail.remove':'Remove from saved','detail.save':'Save card','detail.aria':v=>`${v.ko} details`,'common.close':'Close','common.cancel':'Cancel',
     'study.aria':'Study session','study.leave':'Leave session','study.zoomOut':'Show the whole photo','study.zoomIn':'Zoom in on the word','study.progress':'Session progress','study.undo':'Undo last card',
     'study.learn':'Still learning','study.save':'Save this card','study.know':'Know it','study.photo':'Photo with Korean text',
@@ -1355,7 +1355,7 @@ const I18N = {
     'dlg.resetT':'Reset all progress?','dlg.resetB':'This clears your study history, saved cards and streak. This can’t be undone.','dlg.reset':'Reset',
     'tab.scan':'Scan','home.scanT':'Snap a sign, ask the AI tutor','home.scanS':'Meaning, real pronunciation and related words',
     'scan.title':'AI Sign Tutor','scan.sub':'Take a photo of any Korean sign. The AI tutor explains the meaning, how it really sounds, and words that share its pieces.',
-    'scan.shoot':'Take a photo of a sign','scan.album':'Choose from your photo album','scan.samples':'Try a street photo','scan.samplesSub':'Real photos taken in Korea',
+    'scan.shoot':'Take a photo of a sign','scan.album':'Choose from your photo album','scan.samples':'Try a street photo','scan.samplesSub':'Example signs from Korean streets',
     'scan.recent':'Recently asked','scan.recentNone':'Words you ask about will show up here.',
     'tu.reading':'AI tutor is reading the sign','tu.found':v=>`I found <b>‘${v.ko}’</b> in this photo. It means <b>${v.en}</b>. `,
     'tu.about':v=>`Here’s what to know about <b>‘${v.ko}’</b> — <b>${v.en}</b>. `,
@@ -1402,7 +1402,7 @@ const I18N = {
     'home.quizT':'간판 퀴즈','home.search':'단어 검색 (한국어·영어)','home.noHit':'찾는 단어가 없어요.','home.brand':'간판스와이프','home.next':'다음 카드 · 읽을 수 있나요?','home.dueOf':v=>`복습 ${v.n}장`,'home.left':v=>`${v.n}장 남음`,'home.todayOf':v=>`오늘 / ${v.n}장`,'home.knownLbl':'아는 단어','home.dueLbl':'복습할 카드','home.quizShort':'10문제','home.aiT':'AI 간판 선생님','home.aiShort':'찍어서 물어보기','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'10문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
     'quiz.aria':'간판 퀴즈','quiz.leave':'퀴즈 그만하기','quiz.kMean':'뜻','quiz.kPron':'발음','quiz.kEnKo':'영어 → 한국어',
     'quiz.qMean':'이 간판은 무슨 뜻일까요?','quiz.qPron':'잘 들어 보고, 실제로<br>어떻게 소리 나는지 고르세요','quiz.qEnKo':v=>`<mark class="hl">${v.en}</mark>,<br>한국어 간판에는 어떻게 쓰여 있을까요?`,
-    'quiz.chosenIs':v=>`고른 <b lang="ko">${v.ko}</b>${josa(v.ko,'은','는')} ${v.en}라는 뜻이에요.`,
+    'quiz.chosenIs':v=>`고른 <b lang="ko">${v.ko}</b>의 뜻: ${v.en}`,
     'quiz.ok':'정답이에요!','quiz.no':'아쉬워요','quiz.next':'다음 문제','quiz.finish':'결과 보기','quiz.ai':'AI 선생님',
         'quiz.leaveT':'퀴즈를 그만할까요?','quiz.leaveB':'틀린 단어는 이미 복습 카드에 넣었어요.','quiz.leaveOk':'그만하기',
     'quiz.resT':v=>v.k===v.n?'만점이에요!':v.k>=v.n*.8?'아주 잘했어요!':v.k>=v.n*.5?'잘하고 있어요!':'조금 더 연습해 봐요!',
@@ -1424,7 +1424,7 @@ const I18N = {
     'set.lang':'언어','set.langSub':'앱 화면에 쓰는 언어',
     'set.sound':'소리','set.test':'한국어 음성 테스트','set.using':v=>`“${v.name}” 사용 중`,'set.plays':'“안녕하세요”를 들려줘요',
     'set.help':'도움말','set.replay':'튜토리얼 다시 보기','set.data':'데이터','set.reset':'학습 기록 초기화','set.resetSub':'학습 기록, 저장한 카드, 연속 학습일을 지워요',
-    'set.about':'정보','set.ver':'SignSwipe 0.1 (프로토타입)','set.aboutSub':'지금은 AI 이미지와 그림을 쓰고, 나중에 직접 찍은 실사진 100장 이상으로 바꿀 예정이에요.',
+    'set.about':'정보','set.ver':'SignSwipe 0.1 (프로토타입)','set.aboutSub':'예시 사진 가운데 일부는 AI로 만든 이미지예요.',
     'detail.remove':'저장 해제','detail.save':'카드 저장','detail.aria':v=>`${v.ko} 자세히 보기`,'common.close':'닫기','common.cancel':'취소',
     'study.aria':'학습 세션','study.leave':'학습 그만하기','study.zoomOut':'사진 전체 보기','study.zoomIn':'글자 확대해서 보기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
     'study.learn':'아직 몰라요','study.save':'이 카드 저장','study.know':'알아요','study.photo':'한국어가 쓰인 사진',
@@ -1439,14 +1439,14 @@ const I18N = {
     'dlg.resetT':'학습 기록을 모두 지울까요?','dlg.resetB':'학습 기록, 저장한 카드, 연속 학습일이 모두 지워지고 되돌릴 수 없어요.','dlg.reset':'초기화',
     'tab.scan':'찍기','home.scanT':'간판 찍고 AI 선생님에게 묻기','home.scanS':'뜻, 실제 발음, 비슷한 단어까지 알려 줘요',
     'scan.title':'AI 간판 선생님','scan.sub':'길에서 본 간판을 찍어 보세요. AI 선생님이 뜻과 실제 발음, 같은 글자가 들어간 단어까지 알려 줘요.',
-    'scan.shoot':'간판 사진 찍기','scan.album':'앨범에서 사진 고르기','scan.samples':'거리 사진으로 해 보기','scan.samplesSub':'한국에서 실제로 찍은 사진이에요',
+    'scan.shoot':'간판 사진 찍기','scan.album':'앨범에서 사진 고르기','scan.samples':'거리 사진으로 해 보기','scan.samplesSub':'한국 거리 간판 예시 사진이에요',
     'scan.recent':'최근에 물어본 단어','scan.recentNone':'물어본 단어가 여기에 모여요.',
-    'tu.reading':'AI 선생님이 간판을 읽는 중','tu.found':v=>`이 사진에서 <b>‘${v.ko}’</b>${josa(v.ko,'을','를')} 찾았어요. 뜻은 <b>${v.en}</b>예요. `,
-    'tu.about':v=>`<b>‘${v.ko}’</b>${josa(v.ko,'은','는')} <b>${v.en}</b>라는 뜻이에요. `,
+    'tu.reading':'AI 선생님이 간판을 읽는 중','tu.found':v=>`이 사진에서 <b>‘${v.ko}’</b>${josa(v.ko,'을','를')} 찾았어요. 뜻: <b>${v.en}</b>. `,
+    'tu.about':v=>`<b>‘${v.ko}’</b>의 뜻: <b>${v.en}</b>. `,
     'tu.sayLike':v=>`글자 그대로가 아니라 <b>[${v.p}]</b>처럼 소리 나요.`,'tu.asWritten':'쓰인 그대로 읽으면 돼요.',
     'tu.unknown':v=>`<b>‘${v.ko}’</b>${josa(v.ko,'은','는')} 아직 카드에 없는 단어예요. 실제 발음과, 같은 글자가 들어간 카드를 알려 줄게요.`,
     'tu.pron':'실제 발음','tu.same':'소리가 바뀌는 곳이 없어요. 쓰인 그대로 읽으면 돼요.',
-    'tu.parts':'글자 풀이','tu.family':'단어 가족','tu.famTip':v=>`간판에서 ‘${v.p}’${josa(v.p,'을','를')} 보면 “${v.g}”라는 뜻을 떠올려 보세요.`,
+    'tu.parts':'글자 풀이','tu.family':'단어 가족','tu.famTip':v=>`간판에서 ‘${v.p}’${josa(v.p,'을','를')} 보면 이 뜻을 떠올려 보세요: “${v.g}”`,
     'tu.confuse':'헷갈리기 쉬운 단어','tu.cfNote':v=>`같은 ‘${v.p}’지만 뜻이 달라요: 여기선 <b>${v.a}</b>, 저기선 <b>${v.b}</b>.`,
     'tu.opp':'반대말','tu.notInDeck':'카드에 없음','tu.use':'이렇게 써요',
     'tu.save':'내 카드에 저장','tu.saved':'저장됨','tu.study':v=>`가족 단어 ${v.n}개 학습`,'tu.unknownEn':'아직 카드에 없는 단어',
@@ -1505,8 +1505,12 @@ function buildQueue(mode, arg){
   } else if(mode==='retry' || mode==='list'){
     pool = arg.map(id=>byId[id]).filter(Boolean);
   }
-  return shuffle(pool).map(c=>c.id);
+  const ids = shuffle(pool).map(c=>c.id);
+  if(mode!=='today') return ids;
+  const first = homeNext().id;   // the card the home screen shows as "next" comes first
+  return [first, ...ids.filter(id=>id!==first)].slice(0, size);
 }
+const homeNext = () => [...dueCards()].sort(byDue)[0] || CARDS.find(c => !P(c.id)) || CARDS[0];
 function bumpStreak(){
   const t=today(), s=store.streak;
   if(s.last===t) return;
@@ -1660,7 +1664,7 @@ function viewHome(){   // design direction C "true-black flat": the next sign ph
   const learned = CARDS.filter(c => P(c.id) && P(c.id).last === today());
   const k = learned.length, known = CARDS.filter(c => isKnown(c.id)).length;
   const go = k>=size ? t('home.done') : k ? t('home.continue') : t('home.go');
-  const next = [...dueCards()].sort(byDue)[0] || CARDS.find(c => !P(c.id)) || CARDS[0];   // what the session most likely opens with
+  const next = homeNext();   // today's session opens with this card
   const tile = (act, arg, icon, name, sub) => `<button class="ctile" data-act="${act}" data-arg="${arg}">${icon}<span>${name}</span><small>${sub}</small></button>`;
   const row = (act, arg, name, sub) => `<button class="hc-row" data-act="${act}" data-arg="${arg}"><span>${name}</span><small>${sub}</small>${ico('chev',18)}</button>`;
   return `<div class="page hc">
@@ -2022,7 +2026,7 @@ function tutorAsk(){   // own photo: the prototype can't read it, so the user ty
 }
 function suggestHTML(q){
   q = q.replace(/\s/g, '');
-  const list = q ? CARDS.filter(c => c.ko.replace(/ /g,'').includes(q)) : CATS.map(cat => CARDS.find(c => c.cat === cat.id));
+  const list = q ? CARDS.filter(c => c.ko.replace(/ /g,'').includes(q)) : CATS.map(cat => CARDS.find(c => c.cat === cat.id)).filter(Boolean);   // "My signs" may have no card yet
   return list.slice(0, 10).map(c => `<button type="button" data-act="tu-pick" data-arg="${escH(c.ko)}" lang="ko">${escH(c.ko)}</button>`).join('');
 }
 function tutorAnswer(w){
