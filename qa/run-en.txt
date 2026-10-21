@@ -1,8 +1,8 @@
-OK   튜토리얼 1장 aria — Tutorial step 1 of 3
-OK   튜토리얼 2장 aria — Tutorial step 2 of 3
-OK   튜토리얼 3장 aria — Tutorial step 3 of 3
-FAIL 튜토리얼 4장 aria — Tutorial step 4 of 3
-FAIL 튜토리얼 5장 aria — Tutorial step 5 of 3
+OK   튜토리얼 1장 aria — Tutorial step 1 of 5
+OK   튜토리얼 2장 aria — Tutorial step 2 of 5
+OK   튜토리얼 3장 aria — Tutorial step 3 of 5
+OK   튜토리얼 4장 aria — Tutorial step 4 of 5
+OK   튜토리얼 5장 aria — Tutorial step 5 of 5
 OK   튜토리얼 이전 버튼
 OK   튜토리얼 건너뛰기
 OK   홈 검색(일치) — 2건

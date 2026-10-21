@@ -25,7 +25,7 @@ html,body{height:100%}
 body{font-family:var(--font);background:var(--stage);color:var(--ink);-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
 button:focus-visible{outline:3px solid var(--save);outline-offset:2px}
-[lang=ko]{word-break:keep-all}
+[lang=ko],.ans-desc,.tu-card p{word-break:keep-all}
 
 /* ===== Stage & device frame ===== */
 #stage{height:100%;display:flex;align-items:center;justify-content:center;gap:48px;padding:16px}
@@ -349,6 +349,7 @@ img.ph-main{object-fit:contain!important}
 .recent button{height:36px;padding:0 14px;border-radius:18px;background:var(--surface);font-weight:700;font-size:15px;box-shadow:0 1px 2px rgba(0,0,0,.06)}
 
 .tutor{position:absolute;inset:0;z-index:45;background:var(--bg);display:flex;flex-direction:column;animation:fade .2s}
+.tutor::before{content:'';position:absolute;top:0;left:0;right:0;height:calc(var(--st) + 64px);background:linear-gradient(var(--bg) 60%,transparent);z-index:1;pointer-events:none}   /* scrolled text fades out under the close button */
 .tu-scroll{flex:1;overflow-y:auto;scrollbar-width:none}
 .tu-scroll::-webkit-scrollbar{display:none}
 .tu-photo{position:relative;height:300px;background:#1a1d21;overflow:hidden;transition:height .5s cubic-bezier(.2,.8,.2,1)}
@@ -364,7 +365,7 @@ img.ph-main{object-fit:contain!important}
 .dots3{display:inline-flex;gap:3px}.dots3 i{width:5px;height:5px;border-radius:50%;background:#C4B5FD;animation:blink 1s infinite}
 .dots3 i:nth-child(2){animation-delay:.15s}.dots3 i:nth-child(3){animation-delay:.3s}
 @keyframes blink{50%{opacity:.25}}
-.tu-close{position:absolute;top:calc(var(--st) + 4px);left:12px;z-index:2;background:rgba(0,0,0,.45);color:#fff}
+.tu-close{position:absolute;top:calc(var(--st) + 4px);left:12px;z-index:2;background:rgba(0,0,0,.72);color:#fff;box-shadow:0 2px 10px rgba(0,0,0,.5)}
 .tu-body{padding:16px 16px 24px;display:flex;flex-direction:column;gap:12px}
 .tu-bubble{display:flex;gap:10px;align-items:flex-start}
 .tu-av{display:grid;place-items:center;width:36px;height:36px;border-radius:18px;background:var(--ai);color:#fff;font-size:13px;font-weight:800;flex:none}
@@ -607,7 +608,7 @@ mark.hl{background:none;color:var(--tone);padding:0}
   </div>
   <aside id="notes">
     <h2>SignSwipe</h2>
-    <div>인터랙션 프로토타입 · PRD_SRS v1.7 · Tinder식 학습 화면</div>
+    <div>인터랙션 프로토타입 · PRD_SRS v1.13 · Tinder식 학습 화면</div>
     <h3>화면 언어</h3>
     <button class="nbtn" data-lang="ko" aria-pressed="true">한국어</button><button class="nbtn" data-lang="en" aria-pressed="false">English</button>
     <h3>학습 화면 조작</h3>
@@ -615,7 +616,7 @@ mark.hl{background:none;color:var(--tone);padding:0}
       <li><span>알아요</span><span><kbd>←</kbd> 왼쪽 스와이프</span></li>
       <li><span>아직 몰라요</span><span><kbd>→</kbd> 오른쪽 스와이프</span></li>
       <li><span>저장 (판정 없음)</span><span><kbd>↑</kbd> 위로 스와이프</span></li>
-      <li><span>정답 보기</span><span><kbd>Space</kbd> 탭</span></li>
+      <li><span>다음 카드 (판정 후)</span><span><kbd>Space</kbd> 스와이프 · 탭</span></li>
       <li><span>되돌리기</span><span><kbd>Z</kbd></span></li>
       <li><span>발음 듣기</span><span><kbd>P</kbd></span></li>
       <li><span>학습 그만하기</span><span><kbd>Esc</kbd></span></li>
@@ -761,7 +762,7 @@ const MORE = [
   [`food-007`,`food`,`menu`,`냉면`,`naengmyeon`,`Cold noodles`,`Chilled buckwheat noodles. Popular in summer.`,`차가운 메밀국수예요. 여름에 인기가 많아요.`,`냉:naeng:cold|면:myeon:noodles`,`물냉면 두 개요.`,`Two cold noodle soups, please.`,`a paper menu on a stainless table in a noodle restaurant`],
   [`food-008`,`food`,`sign`,`삼겹살`,`samgyeopsal`,`Pork belly (BBQ)`,`Grilled at your table. Usually ordered for two or more.`,`식탁에서 직접 구워 먹어요. 보통 2인분 이상 주문해요.`,`삼:sam:three|겹:gyeop:layer|살:sal:meat`,`삼겹살 2인분 주세요.`,`Pork belly for two, please.`,`a glowing storefront sign of a Korean BBQ restaurant at night, smoke and grills inside`],
   [`food-009`,`food`,`sign`,`치킨`,`chikin`,`Fried chicken`,`Korean fried chicken, often with beer (치맥).`,`한국식 프라이드치킨이에요. 맥주와 함께 "치맥"으로 즐겨요.`,`치킨:chikin:chicken`,`반반 치킨 주세요.`,`Half-and-half chicken, please.`,`a bright fried-chicken shop sign on a Seoul side street at night`],
-  [`food-010`,`food`,`notice`,`물은 셀프`,`mureun selpeu`,`Water is self-service`,`Common in restaurants: get your own water from the dispenser.`,`식당에서 흔히 보는 안내예요. 물은 정수기에서 직접 떠 와요.`,`물은:mureun:water (topic)|셀프:selpeu:self(-service)`,`물 좀 주세요.`,`Some water, please.`,`a small printed notice taped above a water dispenser in a Korean restaurant`],
+  [`food-010`,`food`,`notice`,`물은 셀프`,`mureun selpeu`,`Water is self-service`,`Common in restaurants: get your own water from the dispenser.`,`식당에서 흔히 보는 안내예요. 물은 정수기에서 직접 떠 와요.`,`물은:mureun:water (topic)|셀프:selpeu:self(-service)`,`물은 어디 있어요?`,`Where is the water?`,`a small printed notice taped above a water dispenser in a Korean restaurant`],
   [`food-011`,`food`,`notice`,`포장 가능`,`pojang ganeung`,`Takeout available`,`You can take the food with you.`,`음식을 싸 갈 수 있다는 뜻이에요.`,`포장:pojang:takeout|가능:ganeung:possible`,`포장해 주세요.`,`To go, please.`,`a window sticker on a Korean snack shop`],
   [`food-012`,`food`,`notice`,`매진`,`maejin`,`Sold out`,`Shown on menus and ticket booths.`,`메뉴나 매표소에 붙어요. 다 팔렸다는 뜻이에요.`,`매:mae:sell|진:jin:exhausted`,`오늘 매진이에요?`,`Is it sold out today?`,`a handwritten paper note stuck on a bakery display`],
   [`food-013`,`food`,`menu`,`1인분`,`irinbun`,`One serving`,`BBQ menus list the price per serving; some require two.`,`BBQ 메뉴는 1인분 가격이 적혀 있고 2인분부터 주문받기도 해요.`,`1:il:one|인분:inbun:serving(s)`,`1인분도 돼요?`,`Can I order just one serving?`,`a Korean BBQ restaurant wall menu with prices`],
@@ -1308,7 +1309,7 @@ const I18N = {
     'ob.t4':'Zoom with two fingers','ob.d4':'Spread to zoom in, pinch to zoom out. Drag to move a zoomed photo; to go on, zoom out or tap ✓ / ✗.','ob.pinch':'Two-finger zoom',
     'ob.t3':'Swipe to sort','ob.d3':'Left if you know it, right if you’re still learning. Cards you miss come back for review.',
     'ob.still':'Still learning','ob.know':'Know it','ob.save':'Save','ob.skip':'Skip','ob.back':'Back','ob.next':'Next','ob.start':'Start learning',
-    'ob.aria':v=>`Tutorial step ${v.i} of 3`,
+    'ob.aria':v=>`Tutorial step ${v.i} of ${v.n}`,
     'home.streak':v=>`${v.n} day streak`,'home.title':'Ready to read<br>Korean words in Korea?','home.sub':'Signs, menus, labels and notices \u2014 3 minutes at a time.',
     'home.today':'Today’s cards','home.meta':v=>`${v.size} cards · about ${v.min} min`,'home.start':'Start',
     'home.review':v=>`Review ${plural(v.n,'card')}`,'home.reviewSub':'Ones you’re still learning','home.cats':'Categories','home.known':v=>`${v.k} / ${v.n} known`,
@@ -1325,7 +1326,7 @@ const I18N = {
     'quiz.score':v=>`You got ${v.k} of ${v.n} right`,'quiz.wrongList':'Words to review','quiz.studyWrong':v=>`Study ${plural(v.n,'missed word')}`,'quiz.again':'Another quiz',
     'quiz.byType':'By question type','quiz.right':'Correct','quiz.missed':'Missed',
     'res.perfect':'Perfect round!','res.great':'Great job!','res.nice':'Nice progress!','res.every':'Every card counts!',
-    'res.sorted':v=>`You sorted ${plural(v.n,'card')} in ${v.time}`,'res.time':'Time','res.acc':'Accuracy','res.streak':'Day streak',
+    'res.sorted':v=>`You sorted ${plural(v.n,'card')} in ${v.time}`,'res.time':'Time','res.acc':'Known','res.streak':'Day streak',
     'res.toPractice':'Cards to practice','res.practice':v=>`Practice ${plural(v.n,'missed card')}`,'res.again':'Start another round','res.home':'Back to Home',
     'res.knownAria':v=>`${v.p}% known`,
     'streak.title':v=>`${v.n} day streak!`,'streak.first':'You started a streak. Come back tomorrow to keep it going.',
@@ -1336,7 +1337,7 @@ const I18N = {
     'prog.empty':'Start your first session to see progress here.','prog.studied':'Studied','prog.mastered':'Mastered','prog.streak':'Day streak',
     'prog.stages':'Learning stages','prog.new':'New','prog.byCat':'By category',
     'set.title':'Settings','set.study':'Study','set.size':'Cards per session','set.sizeSub':'Shorter sessions are easier to fit in',
-    'set.roman':'Show romanization','set.romanSub':'e.g. yakguk under 약국','set.auto':'Auto-play pronunciation','set.autoSub':'Play audio when the answer opens','set.sfx':'Swipe sounds','set.sfxSub':'A short sound for know, still learning and save','set.voice':'Voice','set.voiceSub':'Recorded AI voice for card words','set.voiceDevice':'Device',
+    'set.roman':'Show romanization','set.romanSub':'e.g. yakguk under 약국','set.auto':'Auto-play pronunciation','set.autoSub':'Play audio when the answer opens','set.sfx':'Swipe sounds','set.sfxSub':'A short sound for know, still learning and save','set.voice':'Voice','set.voiceSub':'Recorded AI voice for card words','set.voiceDevice':'Device','set.voiceAi':'AI voice','set.voiceName':'Hyoeun',
     'set.lang':'Language','set.langSub':'App text language',
     'set.sound':'Sound','set.test':'Test Korean voice','set.using':v=>`Using “${v.name}”`,'set.plays':'Plays 안녕하세요 (hello)',
     'set.help':'Help','set.replay':'Replay tutorial','set.data':'Data','set.reset':'Reset all progress','set.resetSub':'Clears history, saved cards and streak',
@@ -1392,7 +1393,7 @@ const I18N = {
     'ob.t4':'두 손가락으로 확대·축소','ob.d4':'벌리면 확대, 오므리면 축소돼요. 확대한 사진은 끌어서 움직이고, 다음 카드로 가려면 축소하거나 ✓ / ✗ 버튼을 눌러요.','ob.pinch':'두 손가락으로 확대',
     'ob.t3':'스와이프로 분류하기','ob.d3':'알면 왼쪽, 아직 모르면 오른쪽으로 넘기세요. 모르는 카드는 나중에 다시 나와요.',
     'ob.still':'아직 몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.back':'이전','ob.next':'다음','ob.start':'학습 시작',
-    'ob.aria':v=>`튜토리얼 ${v.i} / 3단계`,
+    'ob.aria':v=>`튜토리얼 ${v.i} / ${v.n}단계`,
     'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국 곳곳의 한국어 단어,<br>읽어 볼까요?','home.sub':'간판, 메뉴판, 라벨, 안내문까지 하루 3분이면 돼요.',
     'home.today':'오늘의 카드','home.meta':v=>`${v.size}장 · 약 ${v.min}분`,'home.start':'시작',
     'home.review':v=>`복습할 카드 ${v.n}개`,'home.reviewSub':'아직 익히는 중인 카드','home.cats':'카테고리','home.known':v=>`${v.n}개 중 ${v.k}개 알아요`,
@@ -1409,7 +1410,7 @@ const I18N = {
     'quiz.score':v=>`${v.n}문제 중 ${v.k}문제를 맞혔어요`,'quiz.wrongList':'다시 볼 단어','quiz.studyWrong':v=>`틀린 단어 ${v.n}개 학습하기`,'quiz.again':'퀴즈 한 번 더',
     'quiz.byType':'문제 종류별','quiz.right':'맞힘','quiz.missed':'틀림',
     'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
-    'res.sorted':v=>`${v.time} 동안 카드 ${v.n}장을 넘겼어요`,'res.time':'걸린 시간','res.acc':'정답률','res.streak':'연속 학습',
+    'res.sorted':v=>`${v.time} 동안 카드 ${v.n}장을 넘겼어요`,'res.time':'걸린 시간','res.acc':'아는 비율','res.streak':'연속 학습',
     'res.toPractice':'다시 볼 카드','res.practice':v=>`모르는 카드 ${v.n}장 다시 하기`,'res.again':'한 번 더 하기','res.home':'홈으로',
     'res.knownAria':v=>`${v.p}% 알아요`,
     'streak.title':v=>`${v.n}일 연속 학습!`,'streak.first':'연속 학습을 시작했어요. 내일도 와서 이어 가세요.',
@@ -1420,11 +1421,11 @@ const I18N = {
     'prog.empty':'첫 학습을 마치면 여기에 진행도가 나와요.','prog.studied':'학습함','prog.mastered':'완전히 익힘','prog.streak':'연속 학습일',
     'prog.stages':'학습 단계','prog.new':'새 카드','prog.byCat':'카테고리별',
     'set.title':'설정','set.study':'학습','set.size':'한 번에 볼 카드 수','set.sizeSub':'짧게 할수록 틈틈이 하기 좋아요',
-    'set.roman':'로마자 표기 보기','set.romanSub':'예: 약국 아래 yakguk','set.auto':'발음 자동 재생','set.autoSub':'정답을 열면 발음을 들려줘요','set.sfx':'스와이프 효과음','set.sfxSub':'알아요 · 아직 몰라요 · 저장할 때 짧은 소리가 나요','set.voice':'목소리','set.voiceSub':'카드 단어를 AI가 녹음한 목소리로 들려줘요','set.voiceDevice':'기기',
+    'set.roman':'로마자 표기 보기','set.romanSub':'예: 약국 아래 yakguk','set.auto':'발음 자동 재생','set.autoSub':'정답을 열면 발음을 들려줘요','set.sfx':'스와이프 효과음','set.sfxSub':'알아요 · 아직 몰라요 · 저장할 때 짧은 소리가 나요','set.voice':'목소리','set.voiceSub':'카드 단어를 AI가 녹음한 목소리로 들려줘요','set.voiceDevice':'기기','set.voiceAi':'AI 목소리','set.voiceName':'효은',
     'set.lang':'언어','set.langSub':'앱 화면에 쓰는 언어',
     'set.sound':'소리','set.test':'한국어 음성 테스트','set.using':v=>`“${v.name}” 사용 중`,'set.plays':'“안녕하세요”를 들려줘요',
     'set.help':'도움말','set.replay':'튜토리얼 다시 보기','set.data':'데이터','set.reset':'학습 기록 초기화','set.resetSub':'학습 기록, 저장한 카드, 연속 학습일을 지워요',
-    'set.about':'정보','set.ver':'SignSwipe 0.1 (프로토타입)','set.aboutSub':'예시 사진 가운데 일부는 AI로 만든 이미지예요.',
+    'set.about':'정보','set.ver':'간판스와이프 0.1 (프로토타입)','set.aboutSub':'예시 사진 가운데 일부는 AI로 만든 이미지예요.',
     'detail.remove':'저장 해제','detail.save':'카드 저장','detail.aria':v=>`${v.ko} 자세히 보기`,'common.close':'닫기','common.cancel':'취소',
     'study.aria':'학습 세션','study.leave':'학습 그만하기','study.zoomOut':'사진 전체 보기','study.zoomIn':'글자 확대해서 보기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
     'study.learn':'아직 몰라요','study.save':'이 카드 저장','study.know':'알아요','study.photo':'한국어가 쓰인 사진',
@@ -1649,7 +1650,7 @@ function viewOnboarding(){
      t:t('ob.t5'), d:t('ob.d5')},
   ];
   const s = steps[obStep], last = obStep===steps.length-1;
-  return `<section class="ob" aria-label="${t('ob.aria',{i:obStep+1})}">
+  return `<section class="ob" aria-label="${t('ob.aria',{i:obStep+1, n:steps.length})}">
     <div class="ob-top">${obStep>0?`<button class="ob-back" data-act="ob-back" aria-label="${t('ob.back')}">${ico('back',26)}</button>`:'<span></span>'}${last?'':`<button class="ob-skip" data-act="ob-done">${t('ob.skip')}</button>`}</div>
     <div class="ob-vis">${s.vis}</div>
     <div class="ob-text"><h1 class="h1">${s.t}</h1><p class="sub">${s.d}</p></div>
@@ -1770,12 +1771,12 @@ function viewSettings(){
       ${sw('autoPlay',t('set.auto'),t('set.autoSub'))}
       ${sw('sfx',t('set.sfx'),t('set.sfxSub'))}
       <div class="row"><span class="mid"><b>${t('set.voice')}</b><small>${t('set.voiceSub')}</small></span>
-        <div class="seg" role="radiogroup" aria-label="${t('set.voice')}">${[['typecast','Typecast'],['device',t('set.voiceDevice')]].map(([v,l])=>`<button role="radio" aria-checked="${st.ttsVoice===v}" class="${st.ttsVoice===v?'on':''}" data-act="voice" data-arg="${v}">${l}</button>`).join('')}</div></div>
+        <div class="seg" role="radiogroup" aria-label="${t('set.voice')}">${[['typecast',t('set.voiceAi')],['device',t('set.voiceDevice')]].map(([v,l])=>`<button role="radio" aria-checked="${st.ttsVoice===v}" class="${st.ttsVoice===v?'on':''}" data-act="voice" data-arg="${v}">${l}</button>`).join('')}</div></div>
       <div class="row"><span class="mid"><b>${t('set.lang')}</b><small>${t('set.langSub')}</small></span>
         <div class="seg" role="radiogroup" aria-label="${t('set.lang')}">${[['ko','한국어'],['en','English']].map(([v,l])=>`<button role="radio" aria-checked="${lang()===v}" class="${lang()===v?'on':''}" data-act="lang" data-arg="${v}">${l}</button>`).join('')}</div></div>
     </div>
     <div class="group-title">${t('set.sound')}</div>
-    <div class="rows"><button class="row" data-act="tts" data-arg="${st.ttsVoice==='typecast'?'약국':'안녕하세요'}"><span class="emo">${ico('volume',22)}</span><span class="mid"><b>${t('set.test')}</b><small>${st.ttsVoice==='typecast'?t('set.using',{name:'Typecast 효은'}):koVoice?t('set.using',{name:koVoice.name}):t('set.plays')}</small></span>${ico('chev',20)}</button></div>
+    <div class="rows"><button class="row" data-act="tts" data-arg="${st.ttsVoice==='typecast'?'약국':'안녕하세요'}"><span class="emo">${ico('volume',22)}</span><span class="mid"><b>${t('set.test')}</b><small>${st.ttsVoice==='typecast'?t('set.using',{name:t('set.voiceName')}):koVoice?t('set.using',{name:koVoice.name}):t('set.plays')}</small></span>${ico('chev',20)}</button></div>
     <div class="group-title">${t('set.help')}</div>
     <div class="rows"><button class="row" data-act="replay"><span class="emo">${ico('help',22)}</span><span class="mid"><b>${t('set.replay')}</b></span>${ico('chev',20)}</button></div>
     <div class="group-title">${t('set.data')}</div>
