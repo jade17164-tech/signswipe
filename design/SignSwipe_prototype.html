@@ -586,6 +586,15 @@ mark.hl{background:none;color:var(--tone);padding:0}
 .celebrate .flame{font-size:64px;font-weight:800;color:var(--tone);animation:none}
 .tts:not(.ai){color:#000}
 .qz-opt.ok{border-color:var(--know);box-shadow:none}.qz-badge.ok,.qz-sheet.ok .st span{background:var(--know)}.qz-sheet.ok .st{color:var(--know)}
+/* ===== Launch splash: the app's own loading screen, a sign word framed by the study card's yellow box ===== */
+.splash{position:absolute;inset:0;z-index:54;background:#0e0d0c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;transition:opacity .4s}
+.splash.out{opacity:0;pointer-events:none}
+.sp-mark{position:relative;padding:12px 24px;margin-bottom:10px;font-size:60px;font-weight:900;line-height:1;letter-spacing:-.02em}
+.sp-mark::after{content:"";position:absolute;inset:0;border:5px solid #FFE14D;border-radius:14px;background:rgba(255,225,77,.16);box-shadow:0 0 30px 6px rgba(255,225,77,.45);animation:spbox .7s .15s ease-out both}
+@keyframes spbox{from{opacity:0;transform:scale(1.35)}}
+.splash b{font-size:24px;font-weight:800;animation:sprise .5s .55s both}
+.splash small{font-size:14px;color:#949494;animation:sprise .5s .7s both}
+@keyframes sprise{from{opacity:0;transform:translateY(8px)}}
 </style>
 </head>
 <body>
@@ -604,6 +613,7 @@ mark.hl{background:none;color:var(--tone);padding:0}
       <div id="app"></div>
       <div id="layer"></div>
       <div class="sr" id="live" aria-live="polite"></div>
+      <div class="splash" id="splash" aria-hidden="true"><div class="sp-mark" lang="ko">간판</div><b id="spName"></b><small id="spSub"></small></div>
     </div>
   </div>
   <aside id="notes">
@@ -1316,7 +1326,7 @@ const I18N = {
     'home.hi':'Hello!','home.h':v=>`Ready to read<br>${v.n} <mark class="hl">signs</mark> today?`,'home.goal':'Today’s goal','home.goalN':v=>`${v.k} / ${v.n} cards`,
     'home.go':'Start learning','home.continue':'Keep going','home.done':'Goal done! One more round','home.todaySigns':'Signs you learned today','home.preview':'Signs you’ll learn',
     'home.cnt':v=>plural(v.n,'card'),'home.reviewTile':'Review','home.savedTile':'Saved',
-    'home.quizT':'Sign quiz','home.search':'Search a word (Korean or English)','home.noHit':'No word matches that yet.','home.brand':'SignSwipe','home.next':'Next card · Can you read it?','home.dueOf':v=>`${v.n} to review`,'home.left':v=>`${v.n} left`,'home.todayOf':v=>`Today / ${v.n}`,'home.knownLbl':'Known words','home.dueLbl':'To review','home.quizShort':'10 questions','home.aiT':'AI sign tutor','home.aiShort':'Snap and ask','home.quizS':v=>v.n?`Check the ${plural(v.n,'card')} you learned today`:'10 questions to check what you really know','res.quiz':'Check with a quiz',
+    'splash.sub':'Read Korean signs, 3 minutes a day','home.quizT':'Sign quiz','home.search':'Search a word (Korean or English)','home.noHit':'No word matches that yet.','home.brand':'SignSwipe','home.next':'Next card · Can you read it?','home.dueOf':v=>`${v.n} to review`,'home.left':v=>`${v.n} left`,'home.todayOf':v=>`Today / ${v.n}`,'home.knownLbl':'Known words','home.dueLbl':'To review','home.quizShort':'10 questions','home.aiT':'AI sign tutor','home.aiShort':'Snap and ask','home.quizS':v=>v.n?`Check the ${plural(v.n,'card')} you learned today`:'10 questions to check what you really know','res.quiz':'Check with a quiz',
     'quiz.aria':'Sign quiz','quiz.leave':'Leave quiz','quiz.kMean':'Meaning','quiz.kPron':'Pronunciation','quiz.kEnKo':'English → Korean',
     'quiz.qMean':'What does this sign mean?','quiz.qPron':'Listen, then pick<br>how it really sounds','quiz.qEnKo':v=>`How is <mark class="hl">${v.en}</mark><br>written on Korean signs?`,
     'quiz.chosenIs':v=>`The one you picked, <b lang="ko">${v.ko}</b>, means ${v.en}.`,
@@ -1400,7 +1410,7 @@ const I18N = {
     'home.hi':'안녕하세요','home.h':v=>`오늘도 <mark class="hl">간판</mark><br>${v.n}장 읽어 볼까요?`,'home.goal':'오늘의 목표','home.goalN':v=>`${v.k} / ${v.n}장`,
     'home.go':'학습 시작','home.continue':'이어서 학습하기','home.done':'목표 달성! 한 번 더','home.todaySigns':'오늘 배운 간판','home.preview':'이런 간판을 배워요',
     'home.cnt':v=>`${v.n}장`,'home.reviewTile':'복습','home.savedTile':'저장한 카드',
-    'home.quizT':'간판 퀴즈','home.search':'단어 검색 (한국어·영어)','home.noHit':'찾는 단어가 없어요.','home.brand':'간판스와이프','home.next':'다음 카드 · 읽을 수 있나요?','home.dueOf':v=>`복습 ${v.n}장`,'home.left':v=>`${v.n}장 남음`,'home.todayOf':v=>`오늘 / ${v.n}장`,'home.knownLbl':'아는 단어','home.dueLbl':'복습할 카드','home.quizShort':'10문제','home.aiT':'AI 간판 선생님','home.aiShort':'찍어서 물어보기','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'10문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
+    'splash.sub':'하루 3분, 한국 간판 읽기','home.quizT':'간판 퀴즈','home.search':'단어 검색 (한국어·영어)','home.noHit':'찾는 단어가 없어요.','home.brand':'간판스와이프','home.next':'다음 카드 · 읽을 수 있나요?','home.dueOf':v=>`복습 ${v.n}장`,'home.left':v=>`${v.n}장 남음`,'home.todayOf':v=>`오늘 / ${v.n}장`,'home.knownLbl':'아는 단어','home.dueLbl':'복습할 카드','home.quizShort':'10문제','home.aiT':'AI 간판 선생님','home.aiShort':'찍어서 물어보기','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'10문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
     'quiz.aria':'간판 퀴즈','quiz.leave':'퀴즈 그만하기','quiz.kMean':'뜻','quiz.kPron':'발음','quiz.kEnKo':'영어 → 한국어',
     'quiz.qMean':'이 간판은 무슨 뜻일까요?','quiz.qPron':'잘 들어 보고, 실제로<br>어떻게 소리 나는지 고르세요','quiz.qEnKo':v=>`<mark class="hl">${v.en}</mark>,<br>한국어 간판에는 어떻게 쓰여 있을까요?`,
     'quiz.chosenIs':v=>`고른 <b lang="ko">${v.ko}</b>의 뜻: ${v.en}`,
@@ -2786,6 +2796,14 @@ function fit(){
 addEventListener('resize', fit); fit();
 document.fonts && document.fonts.ready.then(()=>{ if(route!=='study') render(); });
 render();
+/* Launch splash: stays until the first photos have loaded (at least 1.3 s so it reads as an app opening, at most 2.5 s) */
+(() => {
+  const sp = $('#splash'), t0 = performance.now();
+  $('#spName').textContent = t('home.brand'); $('#spSub').textContent = t('splash.sub');
+  const hide = () => { sp.classList.add('out'); setTimeout(() => sp.remove(), 450); };
+  Promise.race([new Promise(r => addEventListener('load', r, {once:true})), new Promise(r => setTimeout(r, 2500))])
+    .then(() => setTimeout(hide, Math.max(0, (RM.matches ? 300 : 1300) - (performance.now() - t0))));
+})();
 </script>
 </body>
 </html>
