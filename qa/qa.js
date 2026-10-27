@@ -72,6 +72,7 @@ async function tryStep(name, fn) { try { const r = await fn(); step(name, r !== 
   await page.goto(URL);
   await ev(l => { localStorage.clear(); localStorage.setItem('signswipe.v1', JSON.stringify({ version: 1, progress: {}, bookmarks: [], settings: { lang: l, sessionSize: 10 } })); }, LANG);
   await page.goto(URL, { waitUntil: 'networkidle0' });
+  await page.waitForFunction(() => !document.querySelector('#splash'), { timeout: 10000 });   // launch splash covers the screen for ~3 s
 
   // --- S0 onboarding
   for (let i = 1; i <= 5; i++) {
