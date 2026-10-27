@@ -10,6 +10,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await p.goto('http://127.0.0.1:8765/SignSwipe_prototype.html');
   await p.evaluate(() => localStorage.setItem('signswipe.v1', JSON.stringify({ version: 1, progress: {}, bookmarks: [], settings: { lang: 'ko' }, onboardingDone: true, hintSeen: true })));
   await p.goto('http://127.0.0.1:8765/SignSwipe_prototype.html', { waitUntil: 'networkidle0' });
+  await p.waitForFunction(() => !document.querySelector('#splash'), { timeout: 10000 });   // launch splash covers the home card
   const ids = only || await p.evaluate(() => CARDS.filter(c => !c.id.startsWith('my-')).map(c => c.id));
   const shots = { home: [], quiz: [] };
   for (const id of ids) {
