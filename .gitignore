@@ -2,3 +2,8 @@
 .env.local
 .env
 .taste-skill/
+
+# Android app build output, signing key and the built APK
+app-android/out/
+app-android/debug.keystore
+SignSwipe.apk

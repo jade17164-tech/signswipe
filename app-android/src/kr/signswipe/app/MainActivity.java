@@ -1,0 +1,103 @@
+package kr.signswipe.app;
+
+import android.app.Activity;
+import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.net.Uri;
+import android.os.Bundle;
+import android.provider.MediaStore;
+import android.webkit.ValueCallback;
+import android.webkit.WebChromeClient;
+import android.webkit.WebSettings;
+import android.webkit.WebResourceRequest;
+import android.webkit.WebResourceResponse;
+import android.webkit.WebView;
+import android.webkit.WebViewClient;
+import java.io.File;
+import java.io.FileOutputStream;
+
+/* SignSwipe as an Android app: the same prototype page (design/SignSwipe_prototype.html), its photos and voice files
+   ship in assets/ and run in a full-screen WebView. */
+public class MainActivity extends Activity {
+    private static final int PICK = 1, SHOOT = 2;
+    private static final String APP_HOST = "appassets.androidplatform.net";   // reserved for app-local content
+    private WebView web;
+    private ValueCallback<Uri[]> pending;
+
+    @Override
+    protected void onCreate(Bundle saved) {
+        super.onCreate(saved);
+        getWindow().setStatusBarColor(Color.parseColor("#0e0d0c"));
+        getWindow().setNavigationBarColor(Color.parseColor("#0e0d0c"));
+        WebView.setWebContentsDebuggingEnabled(true);   // test build: lets the PC inspect the page (chrome://inspect)
+        web = new WebView(this);
+        web.setBackgroundColor(Color.parseColor("#0e0d0c"));
+        WebSettings s = web.getSettings();
+        s.setJavaScriptEnabled(true);
+        s.setDomStorageEnabled(true);                    // progress, saved cards, settings (localStorage)
+        s.setMediaPlaybackRequiresUserGesture(false);    // pronunciation plays when the answer opens
+        web.setWebChromeClient(new WebChromeClient() {
+            @Override
+            public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
+                if (pending != null) pending.onReceiveValue(null);
+                pending = cb;
+                try {
+                    if (p.isCaptureEnabled()) startActivityForResult(new Intent(MediaStore.ACTION_IMAGE_CAPTURE), SHOOT);
+                    else startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE), PICK);
+                } catch (Exception e) { pending = null; return false; }
+                return true;
+            }
+        });
+        // The app's files are served from an https address inside the app, not file://: a file:// page can't show
+        // photos picked from the album (blob: URLs fail there). Requests to APP never leave the phone.
+        web.setWebViewClient(new WebViewClient() {
+            @Override
+            public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest r) {
+                Uri u = r.getUrl();
+                if (!APP_HOST.equals(u.getHost())) return null;   // fonts etc. load normally
+                String path = u.getPath().substring(1);
+                if (path.isEmpty()) path = "index.html";
+                String type = path.endsWith(".html") ? "text/html" : path.endsWith(".jpg") ? "image/jpeg" : path.endsWith(".mp3") ? "audio/mpeg" : "application/octet-stream";
+                try { return new WebResourceResponse(type, path.endsWith(".html") ? "utf-8" : null, getAssets().open(path)); }
+                catch (Exception e) { return new WebResourceResponse("text/plain", "utf-8", 404, "Not found", null, null); }
+            }
+        });
+        if (saved != null) web.restoreState(saved);
+        else web.loadUrl("https://" + APP_HOST + "/index.html");
+        setContentView(web);
+    }
+
+    @Override
+    protected void onActivityResult(int req, int res, Intent data) {
+        if (pending == null) return;
+        Uri[] out = null;
+        if (res == RESULT_OK && data != null) {
+            if (req == PICK && data.getData() != null) out = new Uri[]{data.getData()};
+            // shortcut: the camera hands back only a small preview bitmap, enough to show the sign; a full-size photo needs a FileProvider
+            if (req == SHOOT && data.getExtras() != null && data.getExtras().get("data") instanceof Bitmap) {
+                try {
+                    File f = new File(getCacheDir(), "shot.jpg");
+                    try (FileOutputStream o = new FileOutputStream(f)) { ((Bitmap) data.getExtras().get("data")).compress(Bitmap.CompressFormat.JPEG, 92, o); }
+                    out = new Uri[]{Uri.fromFile(f)};
+                } catch (Exception e) { out = null; }
+            }
+        }
+        pending.onReceiveValue(out);
+        pending = null;
+    }
+
+    /* Back: close what is open in the app (Escape does that); on the home screen leave the app */
+    @Override
+    public void onBackPressed() {
+        web.evaluateJavascript("(route==='home'||route==='onboarding')&&!document.getElementById('layer').innerHTML", new ValueCallback<String>() {
+            @Override public void onReceiveValue(String v) {   // a class, not a lambda: android.jar has no LambdaMetafactory for javac
+                if ("true".equals(v)) finish();
+                else web.evaluateJavascript("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));void 0", null);
+            }
+        });
+    }
+
+    @Override
+    protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
+}

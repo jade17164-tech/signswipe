@@ -2812,7 +2812,7 @@ setLang(lang());
    10. Layout: phone frame on desktop, full screen on phones
    ========================================================= */
 function fit(){
-  const bare = innerWidth <= 500;
+  const bare = innerWidth <= 500 || matchMedia('(pointer: coarse)').matches;   // touch phones never get the desktop phone frame (an app WebView can report a wide width for its first frame)
   document.body.classList.toggle('bare', bare);
   const d = $('#device');
   if(bare){ scale=1; d.style.transform=''; return; }
@@ -2826,7 +2826,7 @@ render();
 /* Launch splash: shown for 3 s from page start (performance.now() counts from there), so it reads as an app opening.
    The background is a different card photo on every launch. */
 (() => {
-  const sp = $('#splash'), left = Math.max(0, 3000 - performance.now());
+  const sp = $('#splash'), left = Math.max(2400, 3000 - performance.now());   // 3 s from page start, but the scan always plays fully when the app is slow to start
   const pool = CARDS.filter(c => !c.id.startsWith('my-')), c = pool[Math.floor(Math.random() * pool.length)];
   $('.sp-bg', sp).style.backgroundImage = `url("${photoSources(c)[0]}")`;
   $('#spName').textContent = t('home.brand'); $('#spSub').textContent = t('splash.sub');
