@@ -24,10 +24,12 @@ public class MainActivity extends Activity {
     private static final String APP_HOST = "appassets.androidplatform.net";   // reserved for app-local content
     private WebView web;
     private ValueCallback<Uri[]> pending;
+    private Uri shotUri;
 
     @Override
     protected void onCreate(Bundle saved) {
         super.onCreate(saved);
+        if (saved != null && saved.getString("shotUri") != null) shotUri = Uri.parse(saved.getString("shotUri"));
         getWindow().setStatusBarColor(Color.parseColor("#0e0d0c"));
         getWindow().setNavigationBarColor(Color.parseColor("#0e0d0c"));
         WebView.setWebContentsDebuggingEnabled(true);   // test build: lets the PC inspect the page (chrome://inspect)
@@ -43,7 +45,12 @@ public class MainActivity extends Activity {
                 if (pending != null) pending.onReceiveValue(null);
                 pending = cb;
                 try {
-                    if (p.isCaptureEnabled()) startActivityForResult(new Intent(MediaStore.ACTION_IMAGE_CAPTURE), SHOOT);
+                    if (p.isCaptureEnabled()) {
+                        Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+                        shotUri = newGalleryPhoto();   // full-size photo goes here; null = only the small preview comes back
+                        if (shotUri != null) cam.putExtra(MediaStore.EXTRA_OUTPUT, shotUri).addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                        startActivityForResult(cam, SHOOT);
+                    }
                     else startActivityForResult(new Intent(Intent.ACTION_GET_CONTENT).setType("image/*").addCategory(Intent.CATEGORY_OPENABLE), PICK);
                 } catch (Exception e) { pending = null; return false; }
                 return true;
@@ -72,9 +79,13 @@ public class MainActivity extends Activity {
     protected void onActivityResult(int req, int res, Intent data) {
         if (pending == null) return;
         Uri[] out = null;
-        if (res == RESULT_OK && data != null) {
+        if (req == SHOOT && shotUri != null) {   // the camera wrote the full photo into the gallery entry we made
+            if (res == RESULT_OK) out = new Uri[]{shotUri};
+            else try { getContentResolver().delete(shotUri, null, null); } catch (Exception e) {}   // cancelled: no empty photo left in the gallery
+            shotUri = null;
+        } else if (res == RESULT_OK && data != null) {
             if (req == PICK && data.getData() != null) out = new Uri[]{data.getData()};
-            // shortcut: the camera hands back only a small preview bitmap, enough to show the sign; a full-size photo needs a FileProvider
+            // fallback when no gallery entry could be made: the camera hands back only a small preview bitmap
             if (req == SHOOT && data.getExtras() != null && data.getExtras().get("data") instanceof Bitmap) {
                 try {
                     File f = new File(getCacheDir(), "shot.jpg");
@@ -98,6 +109,20 @@ public class MainActivity extends Activity {
         });
     }
 
+    /* A new photo entry in the gallery (Pictures/SignSwipe). Android 10+ allows this without a storage permission. */
+    private Uri newGalleryPhoto() {
+        try {
+            android.content.ContentValues v = new android.content.ContentValues();
+            v.put(MediaStore.Images.Media.DISPLAY_NAME, "signswipe_" + System.currentTimeMillis() + ".jpg");
+            v.put(MediaStore.Images.Media.MIME_TYPE, "image/jpeg");
+            if (android.os.Build.VERSION.SDK_INT >= 29) v.put(MediaStore.Images.Media.RELATIVE_PATH, "Pictures/SignSwipe");
+            return getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
+        } catch (Exception e) { return null; }
+    }
+
     @Override
-    protected void onSaveInstanceState(Bundle out) { super.onSaveInstanceState(out); web.saveState(out); }
+    protected void onSaveInstanceState(Bundle out) {
+        super.onSaveInstanceState(out); web.saveState(out);
+        if (shotUri != null) out.putString("shotUri", shotUri.toString());   // the camera can outlive this activity
+    }
 }
