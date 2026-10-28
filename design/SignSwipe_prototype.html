@@ -629,6 +629,7 @@ mark.hl{background:none;color:var(--tone);padding:0}
 </style>
 </head>
 <body>
+<script>if(innerWidth<=500||matchMedia('(pointer: coarse)').matches)document.body.classList.add('bare')</script>   <!-- decide phone layout before the first paint; fit() at the end keeps it in sync -->
 <div id="stage">
   <div class="device" id="device">
     <div class="screen" id="screen">
