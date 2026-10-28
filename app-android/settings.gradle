@@ -1,0 +1,8 @@
+// Maven Central through Google's mirror first: on this PC Java's TLS handshake with repo.maven.apache.org fails
+pluginManagement {
+    repositories { google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral(); gradlePluginPortal() }
+}
+dependencyResolutionManagement {
+    repositories { google(); maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }; mavenCentral() }
+}
+rootProject.name = 'SignSwipe'

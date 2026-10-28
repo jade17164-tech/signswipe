@@ -1966,10 +1966,49 @@ const markPiece = (w, p) => escH(w).replace(escH(p), `<mark>${escH(p)}</mark>`);
 
 /* Reading the learner's own photo: on the published artifact the page asks Claude (sample capability, the viewer's own
    Claude usage) to read the sign. Opened as a plain file there is no Claude to ask, so the learner types the word instead. */
+/* In the Android app the phone reads the sign itself (ML Kit Korean text recognition, on the device, no network).
+   Lines come back as {text, box:[l,t,r,b]} in pixels of the image we send; card words found in a line win. */
+const ocrWait = {};
+window.__ocrDone = (id, json) => { const f = ocrWait[id]; delete ocrWait[id]; if(f) f(json); };
+/* The card word written in a line of recognized text. OCR often gets one letter wrong (출귀 for 출구, 면체점 for 면세점),
+   so a window of the line may differ from the word by one jamo (two for words of 3+ syllables). */
+const jamoDiff = (x, y) => { if(x === y) return 0; if(!isSyl(x) || !isSyl(y)) return 3; const a = dec(x), b = dec(y); return (a.l !== b.l) + (a.v !== b.v) + (a.t !== b.t); };
+function cardInText(flat, conf){
+  let best = null, bestD = 99;
+  for(const c of CARDS){
+    if(c.id.startsWith('my-')) continue;
+    const w = [...c.ko.replace(/ /g, '')], t = [...flat];
+    // fuzzy only on a confident line about the word's length: on long or blurry background lines it finds words that aren't there
+    const trust = t.length <= w.length + 1 || (conf >= .6 && t.length <= w.length + 3);   // a short line about the word's size, or a confident one
+    const max = !trust ? 0 : w.length >= 3 ? 2 : w.length === 2 ? 1 : 0;   // one-syllable words (역) only when exact
+    for(let i = 0; i + w.length <= t.length; i++){
+      let d = 0; for(let j = 0; j < w.length && d <= max; j++) d += jamoDiff(w[j], t[i + j]);
+      if(d <= max && (d < bestD || (d === bestD && w.length > [...best.ko].length))){ best = c; bestD = d; }
+    }
+  }
+  return best && {card:best, d:bestD};
+}
+async function readOnPhone(blob, W, H){
+  const b64 = await new Promise(ok => { const fr = new FileReader(); fr.onload = () => ok(String(fr.result).split(',')[1]); fr.readAsDataURL(blob); });
+  const id = 'o' + Date.now();
+  const json = await new Promise(ok => { ocrWait[id] = ok; SignSwipeApp.recognize(b64, id); setTimeout(() => ok(null), 15000); });
+  let lines = []; try{ lines = JSON.parse(json) || []; }catch(e){}
+  const area = l => (l.box[2] - l.box[0]) * (l.box[3] - l.box[1]), found = [], other = [];
+  for(const l of lines){
+    const flat = (l.text.match(/[가-힣0-9]/g) || []).join('');   // digits kept for 3층, 1인분
+    if(flat.length < 1) continue;
+    const m = cardInText(flat, l.conf);
+    if(m) found.push({word:m.card.ko, en:m.card.en, box:l.box, a:area(l), d:m.d});
+    else if(l.conf >= .8 && flat.length >= 2 && flat.length <= 8) other.push({word:(l.text.match(/[가-힣 ]/g) || []).join('').trim(), en:'', box:l.box, a:area(l)});   // unsure or long lines are mostly background noise
+  }
+  const items = [...found.sort((x, y) => y.a * (y.d ? .6 : 1) - x.a * (x.d ? .6 : 1)), ...other.sort((x, y) => y.a - x.a)];   // card words by size (corrected ones count a bit less), then other lettering
+  return {items};
+}
 async function readSign(file){
-  const sample = window.claude ? await claude.use('sample') : null;
-  if(!sample || !file) return null;
-  const caps = await sample.limits().catch(() => null);
+  const phone = window.SignSwipeApp && SignSwipeApp.recognize;
+  const sample = !phone && window.claude ? await claude.use('sample') : null;
+  if((!phone && !sample) || !file) return null;
+  const caps = phone ? {images:true} : await sample.limits().catch(() => null);
   if(!caps || !caps.images) return null;
   // send a copy of known size so the box can come back in pixels, which Claude places far better than percentages
   const url = URL.createObjectURL(file);
@@ -1982,7 +2021,7 @@ async function readSign(file){
     blob = await new Promise(ok => cv.toBlob(ok, 'image/jpeg', .88));
   } finally { URL.revokeObjectURL(url); }
   if(!blob) return null;
-  const r = await sample.json(`This photo (${W}×${H} pixels) was taken by a tourist in South Korea. Read every Korean word or short phrase on it (up to 8), largest lettering first. `
+  const r = phone ? await readOnPhone(blob, W, H) : await sample.json(`This photo (${W}×${H} pixels) was taken by a tourist in South Korea. Read every Korean word or short phrase on it (up to 8), largest lettering first. `
     + 'Reply with only JSON like {"cat":"health","items":[{"word":"약국","en":"Pharmacy","box":[410,300,820,470],"desc_ko":"약을 파는 곳이에요. 초록 십자가 표시를 찾으세요.","desc_en":"A shop that sells medicine; look for the green cross.","ex_ko":"약국이 어디예요?","ex_en":"Where is the pharmacy?"}]}. '
     + '"word": the Korean exactly as written (Hangul, keep spaces, no other characters); one item per word or phrase, no duplicates, skip single loose syllables. Read each syllable carefully; similar letters are easy to confuse (ㅎ/ㅇ, ㅂ/ㅍ, ㄱ/ㅋ, ㅓ/ㅏ). '
     + `"box": [left, top, right, bottom] in pixels of this ${W}×${H} image, tight around only the letters of that word. `

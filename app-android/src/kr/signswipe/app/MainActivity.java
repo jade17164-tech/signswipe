@@ -14,6 +14,17 @@ import android.webkit.WebResourceRequest;
 import android.webkit.WebResourceResponse;
 import android.webkit.WebView;
 import android.webkit.WebViewClient;
+import android.graphics.BitmapFactory;
+import android.graphics.Rect;
+import android.util.Base64;
+import android.webkit.JavascriptInterface;
+import com.google.mlkit.vision.common.InputImage;
+import com.google.mlkit.vision.text.Text;
+import com.google.mlkit.vision.text.TextRecognition;
+import com.google.mlkit.vision.text.TextRecognizer;
+import com.google.mlkit.vision.text.korean.KoreanTextRecognizerOptions;
+import org.json.JSONArray;
+import org.json.JSONObject;
 import java.io.File;
 import java.io.FileOutputStream;
 
@@ -39,6 +50,7 @@ public class MainActivity extends Activity {
         s.setJavaScriptEnabled(true);
         s.setDomStorageEnabled(true);                    // progress, saved cards, settings (localStorage)
         s.setMediaPlaybackRequiresUserGesture(false);    // pronunciation plays when the answer opens
+        web.addJavascriptInterface(new Ocr(), "SignSwipeApp");   // the page calls SignSwipeApp.recognize(jpegBase64, id)
         web.setWebChromeClient(new WebChromeClient() {
             @Override
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
@@ -107,6 +119,36 @@ public class MainActivity extends Activity {
                 else web.evaluateJavascript("document.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape'}));void 0", null);
             }
         });
+    }
+
+    /* Reads Korean on a sign photo on the phone (ML Kit, bundled model, offline).
+       Answers window.__ocrDone(id, '[{"text":"출구","box":[l,t,r,b]}, …]') with one entry per text line, in the photo's pixels. */
+    private final TextRecognizer reader = TextRecognition.getClient(new KoreanTextRecognizerOptions.Builder().build());
+    private class Ocr {
+        @JavascriptInterface
+        public void recognize(String jpegBase64, final String id) {
+            final String safeId = id.replaceAll("[^A-Za-z0-9]", "");   // the id goes back into a JS call
+            try {
+                byte[] b = Base64.decode(jpegBase64, Base64.DEFAULT);
+                reader.process(InputImage.fromBitmap(BitmapFactory.decodeByteArray(b, 0, b.length), 0))
+                    .addOnSuccessListener(t -> reply(safeId, lines(t)))
+                    .addOnFailureListener(e -> reply(safeId, "[]"));
+            } catch (Exception e) { reply(safeId, "[]"); }
+        }
+    }
+    private static String lines(Text t) {
+        JSONArray out = new JSONArray();
+        try {
+            for (Text.TextBlock blk : t.getTextBlocks()) for (Text.Line ln : blk.getLines()) {
+                Rect r = ln.getBoundingBox(); if (r == null) continue;
+                out.put(new JSONObject().put("text", ln.getText()).put("conf", ln.getConfidence())
+                    .put("box", new JSONArray().put(r.left).put(r.top).put(r.right).put(r.bottom)));
+            }
+        } catch (Exception e) {}
+        return out.toString();
+    }
+    private void reply(String id, String json) {
+        runOnUiThread(() -> web.evaluateJavascript("window.__ocrDone&&__ocrDone('" + id + "'," + JSONObject.quote(json) + ")", null));
     }
 
     /* A new photo entry in the gallery (Pictures/SignSwipe). Android 10+ allows this without a storage permission. */

@@ -1,0 +1,44 @@
+// SignSwipe Android app: the same web app (design/SignSwipe_prototype.html) with its photos and voice files,
+// plus ML Kit Korean text recognition so the phone reads sign photos itself.
+// Build: gradle assembleRelease  (or run build.ps1 / build.sh, which also copies the APK to the project root)
+plugins { id 'com.android.application' version '8.7.3' }
+
+android {
+    namespace 'kr.signswipe.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'kr.signswipe.app'
+        minSdk 24
+        targetSdk 34
+        versionCode 2
+        versionName '0.2'
+    }
+    sourceSets.main {
+        manifest.srcFile 'AndroidManifest.xml'
+        java.srcDirs = ['src']
+        res.srcDirs = ['res']
+        assets.srcDirs = ["$buildDir/webassets"]
+    }
+    signingConfigs {
+        // the same key the earlier APKs used, so a new APK installs over the old one and keeps the learner's progress
+        debugKey { storeFile file('debug.keystore'); storePassword 'android'; keyAlias 'signswipe'; keyPassword 'android' }
+    }
+    buildTypes {
+        release { signingConfig signingConfigs.debugKey; minifyEnabled false }
+    }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_1_8; targetCompatibility JavaVersion.VERSION_1_8 }
+    androidResources { noCompress 'jpg', 'mp3' }
+}
+
+dependencies {
+    implementation 'com.google.mlkit:text-recognition-korean:16.0.1'   // bundled model: works offline, no Play Store download
+}
+
+// the web app, photos and voices come straight from design/
+tasks.register('copyWebAssets', Copy) {
+    from('../design/SignSwipe_prototype.html') { rename { 'index.html' } }
+    from('../design/photos') { include '*.jpg'; into 'photos' }
+    from('../design/audio/typecast') { into 'audio/typecast' }
+    into "$buildDir/webassets"
+}
+preBuild.dependsOn copyWebAssets
