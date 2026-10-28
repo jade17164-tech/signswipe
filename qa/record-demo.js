@@ -1,5 +1,5 @@
-// Records the 60-second demo on the emulator: launcher icon → splash → swipe study → album photo read on the phone → quiz miss → AI tutor.
-// usage (emulator running, puppeteer-core installed): node qa/record-demo.js rec C:pathdemo.webm   — taps in the photo picker and app drawer are Pixel 7 emulator positions
+// Records the 60-second demo on the emulator: launcher icon → splash → language pick + tutorial → swipe study → album photo read on the phone → quiz miss → AI tutor.
+// usage (emulator running, puppeteer-core installed): node qa/record-demo.js rec C:/path/demo.webm   — taps in the photo picker and app drawer are Pixel 7 emulator positions
 const puppeteer = require('puppeteer-core'); const { execFileSync, spawn } = require('child_process');
 const ADB = process.env.LOCALAPPDATA + '/Android/Sdk/platform-tools/adb.exe';
 const adb = (...a) => execFileSync(ADB, a, { encoding: 'utf8' }); const sleep = ms => new Promise(r => setTimeout(r, ms));
