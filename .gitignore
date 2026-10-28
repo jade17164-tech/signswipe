@@ -12,3 +12,4 @@ SignSwipe.apk
 app-android/build/
 app-android/.gradle/
 app-android/local.properties
+qa/demo-emulator.*
