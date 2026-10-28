@@ -245,6 +245,16 @@ img.ph-main{object-fit:contain!important}
 .ob-back{display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;color:var(--ink)}
 .ob-skip{font-weight:600;color:var(--ink2);padding:0 8px;height:44px}
 .ob-vis{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
+.lp{justify-content:center;align-items:center;gap:28px;text-align:center}
+.lp-mark{position:relative;padding:10px 22px;font-size:52px;font-weight:900;line-height:1;color:#fff}
+.lp-mark::after{content:"";position:absolute;inset:0;border:5px solid #FFE14D;border-radius:14px;background:rgba(255,225,77,.16);box-shadow:0 0 26px 5px rgba(255,225,77,.4)}
+.lp-text .sub{margin-top:6px}
+.lp-opts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;margin-top:8px}
+.lp-opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px;border-radius:18px;background:var(--surface);border:2px solid var(--line);color:var(--ink)}
+.lp-opt b{font-size:24px;font-weight:800}.lp-opt small{font-size:14px;color:var(--ink3)}
+.lp-opt.on{border-color:#FFE14D}
+.lp-opt:active{transform:scale(.98)}
+.lp-note{font-size:13px;color:var(--ink3)}
 .ob-vis>.mini,.ob-card{height:min(460px,94%);width:auto;aspect-ratio:11/16;max-width:100%}   /* tutorial photo fills the free space, like the real study card */
 .mini{position:relative;width:220px;height:320px;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(17,24,39,.25);background:#222}
 .mini svg{position:absolute;inset:0;width:100%;height:100%}
@@ -1667,7 +1677,18 @@ function answerHTML(c){
 }
 
 /* ---------- S0 Onboarding ---------- */
+/* First launch only: pick the app language before the tutorial (written in both languages, since none is chosen yet) */
+function viewLangPick(){
+  const opt = (v, big, small) => `<button class="lp-opt ${lang()===v?'on':''}" data-act="ob-lang" data-arg="${v}" lang="${v}"><b>${big}</b><small>${small}</small></button>`;
+  return `<section class="ob lp" aria-label="언어 선택 · Choose your language">
+    <div class="lp-mark" lang="ko">간판</div>
+    <div class="lp-text"><h1 class="h1" lang="ko">언어를 선택하세요</h1><p class="sub" lang="en">Choose your language</p></div>
+    <div class="lp-opts">${opt('ko','한국어','Korean')}${opt('en','English','영어')}</div>
+    <p class="lp-note"><span lang="ko">설정에서 언제든 바꿀 수 있어요</span> · <span lang="en">You can change it later in Settings</span></p>
+  </section>`;
+}
 function viewOnboarding(){
+  if(!store.onboardingDone && !store.langPicked) return viewLangPick();
   const pharm = byId['health-001'];
   const steps = [
     {vis:`<div class="mini">${scene(pharm,'full')}<div class="mini-pill">${t('ob.read')}</div></div>`,
@@ -2707,6 +2728,7 @@ $('#screen').addEventListener('click', async e=>{
     case 'q-exit': quizExit(); break;
     case 'q-ai': openTutor({cardId:arg, from:'quiz', instant:true}); break;
     case 'q-wrong': startSession('retry', arg.split(',')); break;
+    case 'ob-lang': store.langPicked = true; setLang(arg); break;   // setLang saves and re-renders into tutorial step 1
     case 'ob-next': obStep++; render(); break;
     case 'ob-back': obStep = Math.max(0, obStep-1); render(); break;
     case 'ob-done': store.onboardingDone=true; save(); obStep=0; go('home'); break;

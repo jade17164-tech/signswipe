@@ -70,7 +70,7 @@ async function tryStep(name, fn) { try { const r = await fn(); step(name, r !== 
   page.on('pageerror', e => log.console.push('pageerror: ' + e.message));
   page.on('dialog', d => { log.console.push('native dialog: ' + d.message()); d.dismiss(); });
   await page.goto(URL);
-  await ev(l => { localStorage.clear(); localStorage.setItem('signswipe.v1', JSON.stringify({ version: 1, progress: {}, bookmarks: [], settings: { lang: l, sessionSize: 10 } })); }, LANG);
+  await ev(l => { localStorage.clear(); localStorage.setItem('signswipe.v1', JSON.stringify({ version: 1, progress: {}, bookmarks: [], settings: { lang: l, sessionSize: 10 }, langPicked: true })); }, LANG);
   await page.goto(URL, { waitUntil: 'networkidle0' });
   await page.waitForFunction(() => !document.querySelector('#splash'), { timeout: 10000 });   // launch splash covers the screen for ~3 s
 
