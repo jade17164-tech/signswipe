@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>판이 캐릭터 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0e0d0c;--card:#181716;--raised:#2a2928;--ink:#fff;--muted:#b4b4b4;--y:#FFE14D;--know:#4ADE80;--learn:#FB923C}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Pretendard,system-ui,sans-serif;padding:32px 16px 64px}
+.wrap{max-width:880px;margin:0 auto}
+h1{font-size:28px;font-weight:800}
+h2{font-size:18px;font-weight:800;margin:44px 0 14px;color:var(--y)}
+.lead{color:var(--muted);margin-top:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.emo{background:var(--card);border-radius:20px;padding:14px 10px 16px;text-align:center;overflow:hidden;position:relative}
+.emo .st{height:170px;display:grid;place-items:center;position:relative}
+.emo b{display:block;font-size:17px;font-weight:800;margin-top:6px}
+.emo small{color:var(--muted);font-size:13px}
+svg.pan{width:130px;height:130px;overflow:visible;position:relative;z-index:1}
+.id{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.box{background:var(--card);border-radius:20px;padding:18px}
+.box p{color:var(--muted);font-size:14px;line-height:1.6;margin-top:6px}
+.box h3{font-size:16px}
+.sw{display:flex;gap:8px;margin-top:10px}.sw i{width:40px;height:40px;border-radius:12px;display:block;border:1px solid #333}
+.logo{display:flex;align-items:center;gap:12px}
+.logo .t{font-size:24px;font-weight:900}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.cmp .box s{color:#777}
+.cmp ul{padding-left:18px;color:var(--muted);font-size:14px;line-height:1.8;margin-top:8px}
+.tag{display:inline-block;font-size:12px;padding:3px 9px;border-radius:99px;background:var(--raised);color:var(--muted)}
+.tag.y{background:var(--y);color:#111;font-weight:700}
+
+/* ---- animations (Kakao-style loops) ---- */
+@keyframes bounce{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(4px) scale(1.08,.9)}35%{transform:translateY(-34px) scale(.95,1.06) rotate(-6deg)}55%{transform:translateY(-34px) rotate(6deg)}80%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes conf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--x),var(--y2)) rotate(540deg);opacity:0}}
+@keyframes pop{0%,100%{transform:scale(1)}50%{transform:scale(1.25)}}
+@keyframes droop{0%,15%{transform:translateY(0) scale(1)}45%,85%{transform:translateY(10px) scale(1.08,.86)}100%{transform:translateY(0) scale(1)}}
+@keyframes tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(46px);opacity:0}}
+@keyframes rain{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(26px);opacity:0}}
+@keyframes cloud{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes nod{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg) translateY(-4px)}40%{transform:rotate(0)}60%{transform:rotate(-10deg) translateY(-4px)}80%{transform:rotate(0)}}
+@keyframes spark{0%,100%{transform:scale(0) rotate(0);opacity:0}40%{transform:scale(1) rotate(90deg);opacity:1}70%{opacity:0}}
+@keyframes shake{0%,100%{transform:translateX(0)}10%,30%,50%{transform:translateX(-9px) rotate(-4deg)}20%,40%{transform:translateX(9px) rotate(4deg)}60%{transform:translateX(0)}}
+@keyframes sweat{0%,40%{transform:translateY(0);opacity:0}50%{opacity:1}100%{transform:translateY(18px);opacity:0}}
+@keyframes wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-28deg)}75%{transform:rotate(18deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes flame{0%,100%{transform:scale(1,1)}50%{transform:scale(.9,1.12)}}
+@keyframes zz{0%{transform:translate(0,0) scale(.6);opacity:0}30%{opacity:1}100%{transform:translate(18px,-30px) scale(1.1);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.03,.97)}}
+@keyframes stamp{0%{transform:scale(2.4) rotate(-14deg);opacity:0}25%{transform:scale(.92) rotate(-14deg);opacity:1}35%,85%{transform:scale(1) rotate(-14deg);opacity:1}100%{opacity:0}}
+.a-bounce{animation:bounce 1.4s cubic-bezier(.4,0,.3,1) infinite;transform-origin:60px 104px}
+.a-droop{animation:droop 2.6s ease-in-out infinite;transform-origin:60px 104px}
+.a-nod{animation:nod 1.6s ease-in-out infinite;transform-origin:60px 104px}
+.a-shake{animation:shake 1.6s ease-in-out infinite;transform-origin:60px 104px}
+.a-float{animation:float 2.4s ease-in-out infinite}
+.a-breathe{animation:breathe 3s ease-in-out infinite;transform-origin:60px 104px}
+.eyes{animation:blink 3.4s infinite;transform-origin:60px 50px}
+.arm-wave{animation:wave .9s ease-in-out infinite;transform-origin:100px 66px}
+.fx{position:absolute;inset:0;pointer-events:none}
+.c{position:absolute;left:50%;top:40%;width:9px;height:14px;border-radius:2px;animation:conf 1.4s ease-out infinite}
+.big{position:absolute;font-weight:900;color:var(--y);font-size:30px;left:50%;top:2px;transform:translateX(-50%);animation:pop .7s ease-in-out infinite;text-shadow:0 0 18px rgba(255,225,77,.6)}
+.zero{position:absolute;font-weight:900;color:#93c5fd;font-size:30px;right:16px;top:18px;animation:stamp 2.6s ease-out infinite}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div class="wrap">
+<h1>판이 · 간판스와이프 캐릭터 시안</h1>
+<p class="lead">앱 로고인 노란 간판이 살아 움직이는 캐릭터예요. 이름은 <b>판이</b>(간<b>판</b> + 이).</p>
+
+<h2>1. 서비스 아이덴티티</h2>
+<div class="id">
+  <div class="box"><h3>한 줄 정체성</h3><p style="color:#fff;font-size:17px;font-weight:700;margin-top:8px">“한국 간판, 밀어서 읽는다”</p><p>읽기 → 밀기 → 맞히기. 길에서 보는 진짜 간판으로 한글을 익혀요.</p></div>
+  <div class="box"><h3>로고</h3><div class="logo" style="margin-top:12px"><svg class="pan" style="width:56px;height:56px" data-e="happy" data-m="smile"></svg><span class="t">간판<span style="color:var(--y)">스와이프</span></span></div><p>판이 얼굴 + 이름. 앱 아이콘도 판이 얼굴 하나.</p></div>
+  <div class="box"><h3>색</h3><div class="sw"><i style="background:#FFE14D"></i><i style="background:#0e0d0c"></i><i style="background:#4ADE80"></i><i style="background:#FB923C"></i></div><p>밤거리 간판 노랑 + 어둠. 초록 = 알아요, 주황 = 몰라요. 이 4가지만 써요.</p></div>
+  <div class="box"><h3>말투</h3><p>짧게, 반말 아닌 해요체, 한 화면에 한 문장. 설명 대신 판이 표정으로 말해요.</p></div>
+</div>
+
+<h2>2. 판이 감정 이모티콘 (카톡 스타일)</h2>
+<div class="grid" id="emos"></div>
+
+<h2>3. 글자 줄이기 (예시)</h2>
+<div class="cmp">
+  <div class="box"><span class="tag">지금 · 퀴즈 결과</span><ul><li>아주 잘했어요!</li><li>10문제 중 8문제를 맞혔어요</li><li>도넛 차트 + 맞힘 8 / 틀림 2</li><li>문제 종류별: 뜻 / 발음 / 영어→한국어</li><li>다시 볼 단어 / 틀린 단어 2개 학습하기 / 퀴즈 한 번 더 / 홈으로</li></ul></div>
+  <div class="box"><span class="tag y">바꾼 뒤</span><ul><li><b style="color:#fff">판이 애니메이션</b> (100점·잘함·0점)</li><li><b style="color:#fff;font-size:22px">8 / 10</b></li><li>틀린 단어 사진들</li><li>버튼 2개: <b style="color:#fff">틀린 것 다시</b> · <b style="color:#fff">홈</b></li></ul></div>
+  <div class="box"><span class="tag">지금 · 홈</span><ul><li>다음 카드 · 읽을 수 있나요?</li><li>학습 시작 · 20장 남음</li><li>오늘 / 20장 · 아는 단어 · 복습할 카드</li><li>간판 퀴즈 10문제 · AI 간판 선생님 찍어서 물어보기</li></ul></div>
+  <div class="box"><span class="tag y">바꾼 뒤</span><ul><li>판이가 인사 + 사진 카드</li><li><b style="color:#fff">시작 · 20</b></li><li>숫자 3개 (아이콘 + 숫자만)</li><li><b style="color:#fff">퀴즈</b> · <b style="color:#fff">AI 선생님</b></li></ul></div>
+</div>
+</div>
+
+<script>
+// one face, many moods: eyes e = dot|happy|star|x|cry|wide, mouth m = smile|open|sad|wobble|o|flat
+function pan(e='dot', m='smile', o={}){
+  const ink='#0e0d0c', y='#FFE14D';
+  const eye = {
+    dot:   `<circle cx="45" cy="50" r="6" fill="${ink}"/><circle cx="75" cy="50" r="6" fill="${ink}"/><circle cx="47" cy="48" r="2" fill="#fff"/><circle cx="77" cy="48" r="2" fill="#fff"/>`,
+    happy: `<path d="M38 52q7-9 14 0M68 52q7-9 14 0" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    star:  [45,75].map(x=>`<path transform="translate(${x} 50)" d="M0-10L3-3 10-3 4 2 6 9 0 5-6 9-4 2-10-3-3-3Z" fill="#FF5A5F" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`).join(''),
+    x:     `<path d="M39 44l12 12M51 44 39 56M69 44l12 12M81 44 69 56" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>`,
+    cry:   `<path d="M38 46l13 5-13 5M82 46l-13 5 13 5" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`,
+    wide:  `<circle cx="45" cy="50" r="8" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="75" cy="50" r="8" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="45" cy="51" r="3.5" fill="${ink}"/><circle cx="75" cy="51" r="3.5" fill="${ink}"/>`,
+    sleep: `<path d="M38 51q7 6 14 0M68 51q7 6 14 0" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  }[e];
+  const mouth = {
+    smile: `<path d="M52 63q8 8 16 0" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    open:  `<path d="M48 61h24q0 16-12 16t-12-16Z" fill="${ink}"/><path d="M53 72q7-5 14 0q-3 5-7 5t-7-5Z" fill="#FF6B6B"/>`,
+    sad:   `<path d="M51 71q9-10 18 0" stroke="${ink}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+    wobble:`<path d="M48 70q3-4 6 0t6 0 6 0 6 0" stroke="${ink}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+    o:     `<ellipse cx="60" cy="68" rx="5" ry="6" fill="${ink}"/>`,
+    flat:  `<path d="M53 67h14" stroke="${ink}" stroke-width="5" stroke-linecap="round"/>`,
+  }[m];
+  const armL = o.armsUp ? `<path d="M22 60 8 40" stroke="#E8C32A" stroke-width="6" stroke-linecap="round"/>` : `<path d="M22 64 10 74" stroke="#E8C32A" stroke-width="6" stroke-linecap="round"/>`;
+  const armR = o.armsUp ? `<path d="M98 60 112 40" stroke="#E8C32A" stroke-width="6" stroke-linecap="round"/>`
+             : o.wave ? `<g class="arm-wave"><path d="M98 64 112 46" stroke="#E8C32A" stroke-width="6" stroke-linecap="round"/></g>`
+             : `<path d="M98 64 110 74" stroke="#E8C32A" stroke-width="6" stroke-linecap="round"/>`;
+  const cheeks = o.pale ? '' : `<ellipse cx="33" cy="63" rx="6" ry="4" fill="#FF8A65" opacity=".7"/><ellipse cx="87" cy="63" rx="6" ry="4" fill="#FF8A65" opacity=".7"/>`;
+  const body = o.pale ? '#E9DFA0' : y;
+  return `<g class="${o.anim||''}"><rect x="40" y="84" width="7" height="18" rx="2" fill="${ink}" stroke="#555" stroke-width="1.5"/><rect x="73" y="84" width="7" height="18" rx="2" fill="${ink}" stroke="#555" stroke-width="1.5"/>
+    ${armL}${armR}
+    <rect x="20" y="24" width="80" height="62" rx="18" fill="${body}" stroke="${ink}" stroke-width="5"/>
+    <rect x="20" y="24" width="80" height="62" rx="18" fill="none" stroke="#fff" stroke-opacity=".0"/>
+    <rect x="26" y="29" width="22" height="6" rx="3" fill="#fff" opacity=".55"/>
+    ${cheeks}<g class="${o.noBlink?'':'eyes'}">${eye}</g>${mouth}${o.extra||''}</g>`;
+}
+const svg = inner => `<svg class="pan" viewBox="0 0 120 120">${inner}</svg>`;
+const confetti = n => Array.from({length:n},(_,i)=>{const a=i/n*Math.PI*2, r=70+Math.random()*30;
+  return `<i class="c" style="background:${['#FFE14D','#4ADE80','#FB923C','#60A5FA','#F472B6'][i%5]};--x:${Math.cos(a)*r}px;--y2:${Math.sin(a)*r+30}px;animation-delay:${(i%6)*.12}s"></i>`}).join('');
+const tears = `<g><path d="M40 58q-3 6 0 9t3-9Z" fill="#60A5FA" style="animation:tear 1s ease-in infinite"/><path d="M80 58q-3 6 0 9t3-9Z" fill="#60A5FA" style="animation:tear 1s ease-in .5s infinite"/></g>`;
+const cloud = `<g style="animation:cloud 2s ease-in-out infinite"><ellipse cx="60" cy="2" rx="30" ry="11" fill="#6b7280"/><ellipse cx="46" cy="-4" rx="13" ry="10" fill="#6b7280"/><ellipse cx="70" cy="-6" rx="15" ry="12" fill="#6b7280"/>
+  ${[42,54,66,78].map((x,i)=>`<path d="M${x} 14l-3 7" stroke="#93c5fd" stroke-width="3" stroke-linecap="round" style="animation:rain .8s linear ${i*.2}s infinite"/>`).join('')}</g>`;
+const sparks = [[14,20],[104,16],[110,70]].map(([x,y],i)=>`<path transform="translate(${x} ${y})" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#FFE14D" style="transform-box:fill-box;transform-origin:center;animation:spark 1.2s ${i*.3}s infinite"/>`).join('');
+const sweat = `<path d="M96 30q-4 7 0 10t4-10Z" fill="#60A5FA" style="animation:sweat 1.6s infinite"/>`;
+const flame = `<g style="transform-origin:60px 22px;animation:flame .5s ease-in-out infinite"><path d="M60 -4q14 14 6 26-6 6-12 0-8-12 6-26Z" fill="#FB923C"/><path d="M60 8q6 7 2 13-2 3-4 0-3-6 2-13Z" fill="#FFE14D"/></g>`;
+const zzz = `<text x="92" y="22" font-size="16" font-weight="900" fill="#b4b4b4" style="animation:zz 2s infinite">Z</text><text x="100" y="12" font-size="12" font-weight="900" fill="#b4b4b4" style="animation:zz 2s 1s infinite">z</text>`;
+
+const EMOS = [
+  {name:'100점!', sub:'퀴즈 만점', st:`<span class="big">100</span><div class="fx">${confetti(16)}</div>`+svg(pan('star','open',{armsUp:true,anim:'a-bounce',noBlink:true}))},
+  {name:'0점…', sub:'퀴즈 0점', st:`<span class="zero">0</span>`+svg(cloud+pan('cry','wobble',{anim:'a-droop',pale:true,noBlink:true,extra:tears}))},
+  {name:'정답!', sub:'맞혔을 때', st:svg(sparks+pan('happy','open',{anim:'a-nod',noBlink:true}))},
+  {name:'앗, 틀렸다', sub:'틀렸을 때', st:svg(pan('x','flat',{anim:'a-shake',noBlink:true,extra:sweat}))},
+  {name:'안녕!', sub:'홈 인사 (앱 아이콘)', st:svg(pan('dot','smile',{wave:true,anim:'a-float'}))},
+  {name:'연속 학습!', sub:'불타는 연속일', st:svg(flame+pan('wide','open',{armsUp:true,anim:'a-bounce',noBlink:true}))},
+  {name:'잘했어요', sub:'퀴즈 50~90점', st:svg(pan('happy','smile',{wave:true,anim:'a-float',noBlink:true}))},
+  {name:'쿨쿨', sub:'오랜만에 왔을 때', st:svg(zzz+pan('sleep','o',{anim:'a-breathe',noBlink:true}))},
+];
+document.getElementById('emos').innerHTML = EMOS.map(x=>`<div class="emo"><div class="st">${x.st}</div><b>${x.name}</b><small>${x.sub}</small></div>`).join('');
+document.querySelectorAll('svg.pan[data-e]').forEach(s=>{s.setAttribute('viewBox','0 0 120 120');s.innerHTML=pan(s.dataset.e,s.dataset.m)});
+</script>
+</body></html>

@@ -154,7 +154,7 @@ async function tryStep(name, fn) { try { const r = await fn(); step(name, r !== 
   await tryStep('퀴즈 결과 화면', async () => (await route()) === 'quizResult');
   await shot('quiz-result'); await ev(() => document.querySelector('.page.result')?.scrollTo(0, 9999)); await shot('quiz-result-bottom');
   await tryStep('퀴즈 결과: 틀린 단어 학습하기', async () => { await click('[data-act=q-wrong]'); const r = await route(); await ev(() => { route = 'quizResult'; render(); }); return r === 'study'; });
-  await tryStep('퀴즈 결과: 퀴즈 한 번 더', async () => { await click('.footer-actions [data-act=quiz]'); return (await route()) === 'quiz'; });
+  await tryStep('퀴즈 결과: 만점이면 한 번 더', async () => { await ev(() => { QZ.items.forEach(x => x.picked = x.opts.indexOf(x.ans)); render(); }); await click('.footer-actions [data-act=quiz]'); return (await route()) === 'quiz'; });
   await tryStep('퀴즈 X(답 없음) → 바로 홈', async () => { await click('[data-act=q-exit]'); return (await route()) === 'home'; });
   await tryStep('퀴즈 X(답 1개) → 확인창', async () => { await click('.hc-row[data-act=quiz]'); await click('[data-act=q-pick]', 0); await click('[data-act=q-exit]'); await sleep(300); await shot('quiz-leave-dialog'); const ok = await ev(() => !!document.querySelector('.dialog')); const b = await page.$$('.dialog button'); await b[1].click(); await sleep(300); return ok && (await route()) === 'home'; });
   await sleep(800); await shot('home-after-study');

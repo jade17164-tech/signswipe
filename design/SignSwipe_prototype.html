@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>SignSwipe Prototype</title>
+<link rel="icon" href="icon-pani.svg"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -246,8 +247,6 @@ img.ph-main{object-fit:contain!important}
 .ob-skip{font-weight:600;color:var(--ink2);padding:0 8px;height:44px}
 .ob-vis{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
 .lp{justify-content:center;align-items:center;gap:28px;text-align:center}
-.lp-mark{position:relative;padding:10px 22px;font-size:52px;font-weight:900;line-height:1;color:#fff}
-.lp-mark::after{content:"";position:absolute;inset:0;border:5px solid #FFE14D;border-radius:14px;background:rgba(255,225,77,.16);box-shadow:0 0 26px 5px rgba(255,225,77,.4)}
 .lp-text .sub{margin-top:6px}
 .lp-opts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;margin-top:8px}
 .lp-opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px;border-radius:18px;background:var(--surface);border:2px solid var(--line);color:var(--ink)}
@@ -626,6 +625,52 @@ mark.hl{background:none;color:var(--tone);padding:0}
 @keyframes splock{from{opacity:0;transform:scale(1.6)}}
 @keyframes sprise{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
 @keyframes spfill{to{width:100%}}
+/* ===== 판이: the sign mascot (design/character-samples.html) ===== */
+.pn{display:inline-block;width:120px;height:120px;flex:none}
+.pn svg{width:100%;height:100%;overflow:visible;display:block}
+.pn-stage{display:grid;place-items:center;height:200px;margin-top:max(40px,10vh)}
+.pn-stage .pn{width:150px;height:150px}
+.res-big{text-align:center;font-size:44px;font-weight:900;font-variant-numeric:tabular-nums;margin:0 0 8px}
+.res-big small{font-size:24px;color:var(--ink3);font-weight:800}
+.hc-top h1{display:flex;align-items:center;gap:8px}.hc-top .pn{width:40px;height:40px}
+.qz-sheet .st .pn{width:44px;height:44px;margin:-6px 0}
+.celebrate .pn{width:120px;height:120px;margin:-6px auto 6px;display:block}
+.celebrate b{display:block;margin-bottom:20px}
+.lp .pn{width:130px;height:130px}
+@keyframes pn-bounce{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(4px) scale(1.08,.9)}35%{transform:translateY(-30px) scale(.95,1.06) rotate(-6deg)}55%{transform:translateY(-30px) rotate(6deg)}80%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes pn-conf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+@keyframes pn-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes pn-droop{0%,15%{transform:translateY(0) scale(1)}45%,85%{transform:translateY(8px) scale(1.08,.88)}100%{transform:translateY(0) scale(1)}}
+@keyframes pn-tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(44px);opacity:0}}
+@keyframes pn-rain{0%{transform:translateY(-6px);opacity:0}30%{opacity:1}100%{transform:translateY(24px);opacity:0}}
+@keyframes pn-cloud{0%,100%{transform:translateX(-4px)}50%{transform:translateX(4px)}}
+@keyframes pn-nod{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-10deg) translateY(-4px)}40%,80%{transform:rotate(0)}}
+@keyframes pn-spark{0%,100%{transform:scale(0);opacity:0}40%{transform:scale(1) rotate(90deg);opacity:1}70%{opacity:0}}
+@keyframes pn-shake{0%,60%,100%{transform:translateX(0)}10%,30%,50%{transform:translateX(-8px) rotate(-4deg)}20%,40%{transform:translateX(8px) rotate(4deg)}}
+@keyframes pn-sweat{0%,40%{transform:translateY(0);opacity:0}50%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes pn-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-28deg)}75%{transform:rotate(18deg)}}
+@keyframes pn-blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes pn-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pn-flame{0%,100%{transform:scale(1,1)}50%{transform:scale(.9,1.12)}}
+@keyframes pn-stamp{0%{transform:scale(2.4) rotate(-14deg);opacity:0}25%{transform:scale(.92) rotate(-14deg);opacity:1}35%,85%{transform:scale(1) rotate(-14deg);opacity:1}100%{opacity:0}}
+.pn .b,.pn .d,.pn .n,.pn .s,.pn .bl,.pn .wv{transform-box:view-box}
+.pn .b{animation:pn-bounce 1.4s cubic-bezier(.4,0,.3,1) infinite;transform-origin:60px 104px}
+.pn .d{animation:pn-droop 2.6s ease-in-out infinite;transform-origin:60px 104px}
+.pn .n{animation:pn-nod 1.6s ease-in-out infinite;transform-origin:60px 104px}
+.pn .s{animation:pn-shake 1.6s ease-in-out infinite;transform-origin:60px 104px}
+.pn .f{animation:pn-float 2.4s ease-in-out infinite}
+.pn .bl{animation:pn-blink 3.4s infinite;transform-origin:60px 50px}
+.pn .wv{animation:pn-wave .9s ease-in-out infinite;transform-origin:98px 64px}
+.pn .cf,.pn .pp,.pn .sp,.pn .zs,.pn .fl{transform-box:fill-box;transform-origin:center}
+.pn .cf{animation:pn-conf 1.4s ease-out infinite}
+.pn .pp{animation:pn-pop .7s ease-in-out infinite}
+.pn .tr{animation:pn-tear 1s ease-in infinite}
+.pn .rn{animation:pn-rain .8s linear infinite}
+.pn .cl{animation:pn-cloud 2s ease-in-out infinite}
+.pn .sp{animation:pn-spark 1.2s infinite}
+.pn .sw{animation:pn-sweat 1.6s infinite}
+.pn .fl{animation:pn-flame .5s ease-in-out infinite;transform-origin:center bottom}
+.pn .zs{animation:pn-stamp 2.6s ease-out infinite}
 </style>
 </head>
 <body>
@@ -1440,7 +1485,7 @@ const I18N = {
     'home.today':'오늘의 카드','home.meta':v=>`${v.size}장 · 약 ${v.min}분`,'home.start':'시작',
     'home.review':v=>`복습할 카드 ${v.n}개`,'home.reviewSub':'아직 익히는 중인 카드','home.cats':'카테고리','home.known':v=>`${v.n}개 중 ${v.k}개 알아요`,
     'home.hi':'안녕하세요','home.h':v=>`오늘도 <mark class="hl">간판</mark><br>${v.n}장 읽어 볼까요?`,'home.goal':'오늘의 목표','home.goalN':v=>`${v.k} / ${v.n}장`,
-    'home.go':'학습 시작','home.continue':'이어서 학습하기','home.done':'목표 달성! 한 번 더','home.todaySigns':'오늘 배운 간판','home.preview':'이런 간판을 배워요',
+    'home.go':'시작','home.continue':'이어서 학습하기','home.done':'목표 달성! 한 번 더','home.todaySigns':'오늘 배운 간판','home.preview':'이런 간판을 배워요',
     'home.cnt':v=>`${v.n}장`,'home.reviewTile':'복습','home.savedTile':'저장한 카드',
     'splash.sub':'하루 3분, 한국 간판 읽기','home.quizT':'간판 퀴즈','home.search':'단어 검색 (한국어·영어)','home.noHit':'찾는 단어가 없어요.','home.brand':'간판스와이프','home.next':'다음 카드 · 읽을 수 있나요?','home.dueOf':v=>`복습 ${v.n}장`,'home.left':v=>`${v.n}장 남음`,'home.todayOf':v=>`오늘 / ${v.n}장`,'home.knownLbl':'아는 단어','home.dueLbl':'복습할 카드','home.quizShort':'10문제','home.aiT':'AI 간판 선생님','home.aiShort':'찍어서 물어보기','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'10문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
     'quiz.aria':'간판 퀴즈','quiz.leave':'퀴즈 그만하기','quiz.kMean':'뜻','quiz.kPron':'발음','quiz.kEnKo':'영어 → 한국어',
@@ -1449,11 +1494,11 @@ const I18N = {
     'quiz.ok':'정답이에요!','quiz.no':'아쉬워요','quiz.next':'다음 문제','quiz.finish':'결과 보기','quiz.ai':'AI 선생님',
         'quiz.leaveT':'퀴즈를 그만할까요?','quiz.leaveB':'틀린 단어는 이미 복습 카드에 넣었어요.','quiz.leaveOk':'그만하기',
     'quiz.resT':v=>v.k===v.n?'만점이에요!':v.k>=v.n*.8?'아주 잘했어요!':v.k>=v.n*.5?'잘하고 있어요!':'조금 더 연습해 봐요!',
-    'quiz.score':v=>`${v.n}문제 중 ${v.k}문제를 맞혔어요`,'quiz.wrongList':'다시 볼 단어','quiz.studyWrong':v=>`틀린 단어 ${v.n}개 학습하기`,'quiz.again':'퀴즈 한 번 더',
+    'quiz.score':v=>`${v.n}문제 중 ${v.k}문제를 맞혔어요`,'quiz.wrongList':'다시 볼 단어','quiz.studyWrong':v=>`틀린 ${v.n}개 다시`,'quiz.again':'한 번 더',
     'quiz.byType':'문제 종류별','quiz.right':'맞힘','quiz.missed':'틀림',
     'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
     'res.sorted':v=>`${v.time} 동안 카드 ${v.n}장을 넘겼어요`,'res.time':'걸린 시간','res.acc':'아는 비율','res.streak':'연속 학습',
-    'res.toPractice':'다시 볼 카드','res.practice':v=>`모르는 카드 ${v.n}장 다시 하기`,'res.again':'한 번 더 하기','res.home':'홈으로',
+    'res.toPractice':'다시 볼 카드','res.practice':v=>`모르는 ${v.n}장 다시`,'res.again':'한 번 더 하기','res.home':'홈으로',
     'res.knownAria':v=>`${v.p}% 알아요`,
     'streak.title':v=>`${v.n}일 연속 학습!`,'streak.first':'연속 학습을 시작했어요. 내일도 와서 이어 가세요.',
     'streak.more':'좋은 흐름이에요. 내일도 와서 이어 가세요.','streak.cont':'계속',
@@ -1682,7 +1727,7 @@ function answerHTML(c){
 function viewLangPick(){
   const opt = (v, big, small) => `<button class="lp-opt ${lang()===v?'on':''}" data-act="ob-lang" data-arg="${v}" lang="${v}"><b>${big}</b><small>${small}</small></button>`;
   return `<section class="ob lp" aria-label="언어 선택 · Choose your language">
-    <div class="lp-mark" lang="ko">간판</div>
+    ${pani('hi')}
     <div class="lp-text"><h1 class="h1" lang="ko">언어를 선택하세요</h1><p class="sub" lang="en">Choose your language</p></div>
     <div class="lp-opts">${opt('ko','한국어','Korean')}${opt('en','English','영어')}</div>
     <p class="lp-note"><span lang="ko">설정에서 언제든 바꿀 수 있어요</span> · <span lang="en">You can change it later in Settings</span></p>
@@ -1729,13 +1774,13 @@ function viewHome(){   // design direction C "true-black flat": the next sign ph
   const tile = (act, arg, icon, name, sub) => `<button class="ctile" data-act="${act}" data-arg="${arg}">${icon}<span>${name}</span><small>${sub}</small></button>`;
   const row = (act, arg, name, sub) => `<button class="hc-row" data-act="${act}" data-arg="${arg}"><span>${name}</span><small>${sub}</small>${ico('chev',18)}</button>`;
   return `<div class="page hc">
-    <div class="hc-top"><h1>${t('home.brand')}</h1><span>${st ? t('home.streak',{n:st}) : ''}</span></div>
+    <div class="hc-top"><h1>${pani('hi')}${t('home.brand')}</h1><span>${st ? '🔥 ' + st : ''}</span></div>
     <button class="hc-deck" data-act="start" data-arg="today" aria-label="${go}"><span class="hc-back"></span>
-      <span class="hc-front"><span class="photo">${scene(next,'wide')}</span><span class="hc-cap"><b>${t('home.next')}</b><small>${due ? t('home.dueOf',{n:due}) : catName(CATS.find(x => x.id === next.cat))}</small></span></span></button>
-    <button class="hc-start" data-act="start" data-arg="today">${go}${k < size ? ' · ' + t('home.left',{n:size-k}) : ''}</button>
+      <span class="hc-front"><span class="photo">${scene(next,'wide')}</span><span class="hc-cap"><b>${catName(CATS.find(x => x.id === next.cat))}</b><small>${due ? t('home.dueOf',{n:due}) : ''}</small></span></span></button>
+    <button class="hc-start" data-act="start" data-arg="today">${go}${k < size ? ' · ' + (size-k) : ''}</button>
     <div class="hc-stats"><div class="hl"><b>${k}</b><small>${t('home.todayOf',{n:size})}</small></div>
       <div><b>${known}</b><small>${t('home.knownLbl')}</small></div><div><b>${due}</b><small>${t('home.dueLbl')}</small></div></div>
-    <div class="hc-list">${row('quiz','home',t('home.quizT'),t('home.quizShort'))}${row('tab','scan',t('home.aiT'),t('home.aiShort'))}</div>
+    <div class="hc-list">${row('quiz','home',t('home.quizT'),'')}${row('tab','scan',t('home.aiT'),'')}</div>
     ${learned.length ? `<h2 class="hc-h">${t('home.todaySigns')}<small>${t('home.cnt',{n:learned.length})}</small></h2>
     <div class="rail3">${learned.slice(-3).reverse().map(c=>`<button class="rc" data-act="detail" data-arg="${c.id}"><div class="tb">${scene(c,'thumb')}</div><span lang="ko">${c.ko}</span></button>`).join('')}</div>` : ''}
     <h2 class="hc-h">${t('home.cats')}</h2>
@@ -1750,18 +1795,58 @@ function viewHome(){   // design direction C "true-black flat": the next sign ph
   </div>${tabbar('home')}`;
 }
 
-/* ---------- S3 Result ---------- */
-function donut(pct){   // Quizlet-style know/learn ring
-  const R=46, C=2*Math.PI*R, k=C*pct;
-  return `<svg width="120" height="120" viewBox="0 0 120 120" role="img" aria-label="${t('res.knownAria',{p:Math.round(pct*100)})}">
-    <circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--learn)" stroke-width="14"/>
-    ${pct>0?`<circle cx="60" cy="60" r="${R}" fill="none" stroke="var(--know)" stroke-width="14" stroke-dasharray="${k} ${C}" transform="rotate(-90 60 60)"/>`:''}
-    <text x="60" y="60" text-anchor="middle" dominant-baseline="central" font-size="26" font-weight="800" fill="var(--ink)" font-family="Pretendard">${Math.round(pct*100)}%</text></svg>`;
+/* ---------- 판이, the sign mascot: one face, many moods (samples in design/character-samples.html) ---------- */
+function pan(e, m, o={}){
+  const ink='#0e0d0c', L = (d, w=5) => `<path d="${d}" stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const eye = {
+    dot: `<circle cx="45" cy="50" r="6" fill="${ink}"/><circle cx="75" cy="50" r="6" fill="${ink}"/><circle cx="47" cy="48" r="2" fill="#fff"/><circle cx="77" cy="48" r="2" fill="#fff"/>`,
+    happy: L('M38 52q7-9 14 0M68 52q7-9 14 0'),
+    star: [45,75].map(x=>`<path transform="translate(${x} 50)" d="M0-10L3-3 10-3 4 2 6 9 0 5-6 9-4 2-10-3-3-3Z" fill="#FF5A5F" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`).join(''),
+    x: L('M39 44l12 12M51 44 39 56M69 44l12 12M81 44 69 56'),
+    cry: L('M38 46l13 5-13 5M82 46l-13 5 13 5'),
+    wide: `<circle cx="45" cy="50" r="8" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="75" cy="50" r="8" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="45" cy="51" r="3.5" fill="${ink}"/><circle cx="75" cy="51" r="3.5" fill="${ink}"/>`,
+  }[e];
+  const mouth = {
+    smile: L('M52 63q8 8 16 0'),
+    open: `<path d="M48 61h24q0 16-12 16t-12-16Z" fill="${ink}"/><path d="M53 72q7-5 14 0q-3 5-7 5t-7-5Z" fill="#FF6B6B"/>`,
+    wobble: L('M48 70q3-4 6 0t6 0 6 0 6 0', 4.5),
+    flat: L('M53 67h14'),
+  }[m];
+  const A = d => `<path d="${d}" stroke="#E8C32A" stroke-width="6" fill="none" stroke-linecap="round"/>`;   // arms in a darker sign yellow: ink arms vanish on the black screens
+  const arms = o.up ? A('M22 60 8 40') + A('M98 60 112 40') : A('M22 64 10 74') + (o.wave ? `<g class="wv">${A('M98 64 112 46')}</g>` : A('M98 64 110 74'));
+  const cheeks = o.pale ? '' : `<ellipse cx="33" cy="63" rx="6" ry="4" fill="#FF8A65" opacity=".7"/><ellipse cx="87" cy="63" rx="6" ry="4" fill="#FF8A65" opacity=".7"/>`;
+  return `<g class="${o.a||''}"><rect x="40" y="84" width="7" height="18" rx="2" fill="${ink}" stroke="#555" stroke-width="1.5"/><rect x="73" y="84" width="7" height="18" rx="2" fill="${ink}" stroke="#555" stroke-width="1.5"/>${arms}
+    <rect x="20" y="24" width="80" height="62" rx="18" fill="${o.pale ? '#E9DFA0' : '#FFE14D'}" stroke="${ink}" stroke-width="5"/><rect x="26" y="29" width="22" height="6" rx="3" fill="#fff" opacity=".55"/>
+    ${cheeks}<g class="${o.blink ? 'bl' : ''}">${eye}</g>${mouth}${o.fx||''}</g>`;
 }
+function pani(mood){   // mood: perfect | good | zero | low | right | wrong | hi | streak
+  const conf = () => Array.from({length:14}, (_, i) => { const a = i/14*Math.PI*2, r = 60 + (i%3)*14;
+    return `<rect class="cf" x="56" y="44" width="7" height="11" rx="2" fill="${['#FFE14D','#4ADE80','#FB923C','#60A5FA','#F472B6'][i%5]}" style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r+24).toFixed(0)}px;animation-delay:${(i%6)*.12}s"/>`; }).join('');
+  const tears = `<path class="tr" d="M40 58q-3 6 0 9t3-9Z" fill="#60A5FA"/><path class="tr" style="animation-delay:.5s" d="M80 58q-3 6 0 9t3-9Z" fill="#60A5FA"/>`;
+  const cloud = `<g class="cl"><ellipse cx="60" cy="2" rx="30" ry="11" fill="#6b7280"/><ellipse cx="46" cy="-4" rx="13" ry="10" fill="#6b7280"/><ellipse cx="70" cy="-6" rx="15" ry="12" fill="#6b7280"/>
+    ${[42,54,66,78].map((x,i)=>`<path class="rn" style="animation-delay:${i*.2}s" d="M${x} 14l-3 7" stroke="#93c5fd" stroke-width="3" stroke-linecap="round"/>`).join('')}</g>`;
+  const sparks = [[14,20],[104,16],[110,70]].map(([x,y],i)=>`<path class="sp" style="animation-delay:${i*.3}s" transform="translate(${x} ${y})" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#FFE14D"/>`).join('');
+  const sweat = `<path class="sw" d="M96 30q-4 7 0 10t4-10Z" fill="#60A5FA"/>`;
+  const flame = `<g class="fl"><path d="M60 -4q14 14 6 26-6 6-12 0-8-12 6-26Z" fill="#FB923C"/><path d="M60 8q6 7 2 13-2 3-4 0-3-6 2-13Z" fill="#FFE14D"/></g>`;
+  const big = (txt, fill, x, cls) => `<text class="${cls}" x="${x}" y="8" text-anchor="middle" font-size="26" font-weight="900" fill="${fill}" font-family="Pretendard,sans-serif">${txt}</text>`;
+  const svg = {
+    perfect: conf() + big('100', '#FFE14D', 60, 'pp') + pan('star', 'open', {up:true, a:'b'}),
+    good:   sparks + pan('happy', 'smile', {wave:true, a:'f'}),
+    zero:   cloud + big('0', '#93c5fd', 108, 'zs') + pan('cry', 'wobble', {a:'d', pale:true, fx:tears}),
+    low:    pan('x', 'flat', {a:'s', fx:sweat}),
+    right:  sparks + pan('happy', 'open', {a:'n'}),
+    wrong:  pan('x', 'flat', {a:'s', fx:sweat}),
+    hi:     pan('dot', 'smile', {wave:true, a:'f', blink:true}),
+    streak: flame + pan('wide', 'open', {up:true, a:'b'}),
+  }[mood];
+  return `<i class="pn" aria-hidden="true"><svg viewBox="0 0 120 120">${svg}</svg></i>`;
+}
+const scoreMood = (k, n) => k === n ? 'perfect' : k === 0 ? 'zero' : k >= n/2 ? 'good' : 'low';
+
+/* ---------- S3 Result ---------- */
 function showStreakCelebration(n){   // Duolingo-style, once per day
   layer.innerHTML = `<div class="scrim" role="dialog" aria-modal="true" aria-label="${t('home.streak',{n})}"><div class="dialog celebrate">
-    <div class="flame" aria-hidden="true">${n}</div><b>${t('streak.title',{n})}</b>
-    <p>${n===1?t('streak.first'):t('streak.more')}</p>
+    ${pani('streak')}<b>${t('streak.title',{n})}</b>
     <button class="btn primary" data-act="close-layer">${t('streak.cont')}</button></div></div>`;
 }
 function viewResult(){
@@ -1770,12 +1855,9 @@ function viewResult(){
   const secs = Math.round(r.ms/1000), time = `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;
   const missed = [...new Set(r.missed)];
   return `<div class="page result">
-    
-    <h1 class="h1">${head[1]}</h1>
-    <p class="sub">${t('res.sorted',{n:total,time})}</p>
-    <div class="res-card">${donut(pct)}
-      <div class="res-legend"><div class="rl k"><b>${r.know}</b><span>${t('study.know')}</span></div><div class="rl l"><b>${r.learn}</b><span>${t('study.learn')}</span></div></div></div>
-    <div class="tiles"><div class="tile"><b>${time}</b><span>${t('res.time')}</span></div><div class="tile"><b>${Math.round(pct*100)}%</b><span>${t('res.acc')}</span></div><div class="tile"><b>${streakNow()}</b><span>${t('res.streak')}</span></div></div>
+    <div class="pn-stage" role="img" aria-label="${head[1]}">${pani(scoreMood(r.know, total))}</div>
+    <h1 class="res-big">${r.know}<small> / ${total}</small></h1>
+    <div class="tiles" style="grid-template-columns:1fr 1fr"><div class="tile"><b>${time}</b><span>${t('res.time')}</span></div><div class="tile"><b>${streakNow()}</b><span>${t('res.streak')}</span></div></div>
     ${missed.length?`<h2 class="h2">${t('res.toPractice')}</h2><div class="thumbs">${missed.map(id=>{const c=byId[id];return `<button class="thumb" data-act="detail" data-arg="${id}"><div class="tb">${scene(c,'thumb')}</div><b lang="ko">${c.ko}</b></button>`}).join('')}</div>`:''}
   </div>
   <div class="footer-actions">
@@ -2338,7 +2420,7 @@ function viewQuiz(){
       const chosen = it.type === 'mean' ? byId[it.src[it.opts[it.picked]]] : byId[it.opts[it.picked]];
       if(chosen) why += '<br>' + t('quiz.chosenIs',{ko:chosen.ko, en:chosen.en});
     }
-    sheet = `<div class="qz-sheet ${ok?'ok':'no'}" role="status"><div class="st"><span>${ico(ok?'check':'x',20)}</span>${ok?t('quiz.ok'):t('quiz.no')}
+    sheet = `<div class="qz-sheet ${ok?'ok':'no'}" role="status"><div class="st">${pani(ok?'right':'wrong')}${ok?t('quiz.ok'):t('quiz.no')}
         <button class="tts sm" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',18)}</button></div><p>${why}</p>
       <div class="two">${ok ? '' : `<button class="btn ai-soft" data-act="q-ai" data-arg="${c.id}">${ico('sparkle',18)} ${t('quiz.ai')}</button>`}
       <button class="btn primary" data-act="q-next">${last ? t('quiz.finish') : t('quiz.next')}</button></div></div>`;
@@ -2377,23 +2459,14 @@ async function quizExit(){
 function viewQuizResult(){
   const items = QZ.items, n = items.length, k = items.filter(x => x.opts[x.picked] === x.ans).length;
   const wrong = [...new Set(items.filter(x => x.opts[x.picked] !== x.ans).map(x => x.card.id))];
-  const head = '';
-  const types = [['mean','📖',t('quiz.kMean')],['pron','🔊',t('quiz.kPron')],['enko','🔤',t('quiz.kEnKo')]].map(([ty, e, name]) => {
-    const xs = items.filter(x => x.type === ty), r = xs.filter(x => x.opts[x.picked] === x.ans).length;
-    if(!xs.length) return '';   // a short quiz may skip a question type
-    return `<div class="tile"><b>${r}/${xs.length}</b><span>${name}</span></div>`; }).join('');
   return `<div class="page result">
-    
-    <h1 class="h1">${t('quiz.resT',{k,n})}</h1>
-    <p class="sub">${t('quiz.score',{k,n})}</p>
-    <div class="res-card">${donut(k/n)}
-      <div class="res-legend"><div class="rl k"><b>${k}</b><span>${t('quiz.right')}</span></div><div class="rl l"><b>${n-k}</b><span>${t('quiz.missed')}</span></div></div></div>
-    <h2 class="h2">${t('quiz.byType')}</h2><div class="tiles" style="margin-top:0">${types}</div>
+    <div class="pn-stage" role="img" aria-label="${t('quiz.resT',{k,n})}">${pani(scoreMood(k, n))}</div>
+    <h1 class="res-big" aria-label="${t('quiz.score',{k,n})}">${k}<small> / ${n}</small></h1>
     ${wrong.length ? `<h2 class="h2">${t('quiz.wrongList')}</h2><div class="thumbs">${wrong.map(id => `<button class="thumb" data-act="detail" data-arg="${id}"><div class="tb">${scene(byId[id],'thumb')}</div><b lang="ko">${byId[id].ko}</b></button>`).join('')}</div>` : ''}
   </div>
   <div class="footer-actions">
     ${wrong.length ? `<button class="btn primary" data-act="q-wrong" data-arg="${wrong.join(',')}">${ico('refresh',20)} ${t('quiz.studyWrong',{n:wrong.length})}</button>` : ''}
-    <button class="btn ${wrong.length?'secondary':'primary'}" data-act="quiz" data-arg="${QZ.from}">${ico('quiz',18)} ${t('quiz.again')}</button>
+    ${wrong.length ? '' : `<button class="btn primary" data-act="quiz" data-arg="${QZ.from}">${ico('quiz',18)} ${t('quiz.again')}</button>`}
     <button class="btn secondary" data-act="tab" data-arg="home">${t('res.home')}</button>
   </div>`;
 }
