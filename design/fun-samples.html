@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>재미 요소 시안</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+:root{--bg:#0e0d0c;--card:#181716;--raised:#2a2928;--ink:#fff;--muted:#b4b4b4;--y:#FFE14D;--know:#22A04B;--learn:#E5572B;--heart:#FF4D6D}
+*{box-sizing:border-box;margin:0}
+body{background:#1b1a19;color:var(--ink);font-family:Pretendard,system-ui,sans-serif;padding:28px 16px 64px}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:26px;font-weight:800}.lead{color:var(--muted);margin-top:6px}
+h2{font-size:18px;font-weight:800;margin:40px 0 6px;color:var(--y)}
+h2+p{color:var(--muted);font-size:14px;margin-bottom:14px}
+.row{display:flex;flex-wrap:wrap;gap:18px}
+.ph{width:300px;height:560px;border-radius:30px;background:var(--bg);border:6px solid #000;position:relative;overflow:hidden;padding:18px 16px;display:flex;flex-direction:column;flex:none}
+.cap{font-size:13px;color:var(--muted);margin-top:8px;text-align:center;width:300px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.btn{height:46px;border-radius:14px;background:#fff;color:#111;font-weight:800;width:100%}
+.btn.sec{background:var(--card);color:#fff;border:1px solid var(--raised)}
+.pn{display:inline-block;width:120px;height:120px;flex:none}.pn svg{width:100%;height:100%;overflow:visible;display:block}
+/* quiz top */
+.top{display:flex;align-items:center;gap:10px;height:40px}
+.bar{flex:1;height:9px;border-radius:5px;background:#2a2928;position:relative}.bar>i{display:block;height:100%;border-radius:5px;background:#fff;transition:width .3s}
+.hearts{display:flex;gap:3px}.hearts svg{width:22px;height:22px}
+.hearts .off path{fill:#3a3938}
+.hearts .brk{animation:brk .6s ease-out}
+@keyframes brk{0%{transform:scale(1)}30%{transform:scale(1.5) rotate(-12deg)}60%{transform:scale(.7) rotate(10deg)}100%{transform:scale(1)}}
+.q{font-size:19px;font-weight:800;margin:16px 0 12px}
+.sign{height:120px;border-radius:16px;background:linear-gradient(135deg,#3b4a5a,#22303c);display:grid;place-items:center;font-size:44px;font-weight:900}
+.opt{display:block;width:100%;text-align:left;padding:13px 14px;border-radius:14px;background:var(--card);margin-top:8px;font-weight:700;border:2px solid transparent}
+.opt.ok{border-color:var(--know)}.opt.no{border-color:var(--learn)}
+.say{display:flex;align-items:center;gap:8px;margin-top:auto}
+.bub{background:#fff;color:#111;font-weight:800;font-size:14px;padding:9px 12px;border-radius:14px;position:relative;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
+.bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#fff;border-left:0}
+@keyframes pop{from{transform:scale(.6);opacity:0}}
+.say .pn{width:56px;height:56px}
+/* home xp */
+.brand{display:flex;align-items:center;gap:8px;font-size:19px;font-weight:800}.brand .pn{width:36px;height:36px}
+.lv{margin-left:auto;display:flex;align-items:center;gap:6px;font-weight:800;font-size:13px;color:var(--y)}
+.xp{height:8px;border-radius:4px;background:var(--raised);margin-top:10px;overflow:hidden}.xp i{display:block;height:100%;background:var(--y);border-radius:4px;transition:width .8s cubic-bezier(.2,.8,.2,1)}
+.xpn{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:5px}
+.photo{flex:1;border-radius:20px;background:linear-gradient(160deg,#4a5b4f,#1f2a24);margin:14px 0;display:grid;place-items:center;font-size:54px;font-weight:900}
+.gain{position:absolute;right:20px;top:54px;color:var(--y);font-weight:900;font-size:20px;animation:gain 1.2s ease-out forwards;pointer-events:none}
+@keyframes gain{0%{transform:translateY(10px);opacity:0}20%{opacity:1}100%{transform:translateY(-26px);opacity:0}}
+/* centered screens */
+.mid{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center}
+.mid .pn{width:150px;height:150px}
+.big{font-size:40px;font-weight:900}.big small{font-size:20px;color:var(--muted)}
+.t{font-size:22px;font-weight:900}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border-radius:99px;background:var(--raised);font-weight:800;font-size:14px;color:var(--y)}
+.lvup{font-size:34px;font-weight:900;color:var(--y);animation:pn-pop .8s ease-in-out infinite}
+/* lines list */
+.lines{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px}
+.line{background:var(--card);border-radius:16px;padding:10px 12px;display:flex;align-items:center;gap:8px}
+.line .pn{width:50px;height:50px}.line small{display:block;color:var(--muted);font-size:12px;margin-bottom:3px}.line .bub{animation:none;font-size:13px}
+/* badges */
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.bd{background:var(--card);border-radius:16px;padding:12px 6px;text-align:center;font-size:12px;font-weight:700}
+.bd i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;margin:0 auto 6px;background:var(--y);font-style:normal;font-size:26px;box-shadow:0 0 0 4px rgba(255,225,77,.25)}
+.bd.lock{color:#777}.bd.lock i{background:var(--raised);box-shadow:none;filter:grayscale(1);opacity:.5}
+.bd.new i{animation:pn-pop .8s ease-in-out infinite}
+.note{background:var(--card);border-radius:16px;padding:14px 16px;font-size:14px;color:var(--muted);line-height:1.7;margin-top:14px}
+.note b{color:#fff}
+/* 판이 animations (same as the app) */
+@keyframes pn-bounce{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(4px) scale(1.08,.9)}35%{transform:translateY(-30px) scale(.95,1.06) rotate(-6deg)}55%{transform:translateY(-30px) rotate(6deg)}80%{transform:translateY(0) scale(1.06,.94)}}
+@keyframes pn-conf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
+@keyframes pn-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
+@keyframes pn-droop{0%,15%{transform:translateY(0) scale(1)}45%,85%{transform:translateY(8px) scale(1.08,.88)}100%{transform:translateY(0) scale(1)}}
+@keyframes pn-tear{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(44px);opacity:0}}
+@keyframes pn-nod{0%,100%{transform:rotate(0)}20%,60%{transform:rotate(-10deg) translateY(-4px)}40%,80%{transform:rotate(0)}}
+@keyframes pn-spark{0%,100%{transform:scale(0);opacity:0}40%{transform:scale(1) rotate(90deg);opacity:1}70%{opacity:0}}
+@keyframes pn-shake{0%,60%,100%{transform:translateX(0)}10%,30%,50%{transform:translateX(-8px) rotate(-4deg)}20%,40%{transform:translateX(8px) rotate(4deg)}}
+@keyframes pn-sweat{0%,40%{transform:translateY(0);opacity:0}50%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+@keyframes pn-wave{0%,100%{transform:rotate(0)}25%{transform:rotate(-28deg)}75%{transform:rotate(18deg)}}
+@keyframes pn-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes pn-flame{0%,100%{transform:scale(1,1)}50%{transform:scale(.9,1.12)}}
+.pn .b,.pn .d,.pn .n,.pn .s,.pn .wv{transform-box:view-box}
+.pn .b{animation:pn-bounce 1.4s cubic-bezier(.4,0,.3,1) infinite;transform-origin:60px 104px}
+.pn .d{animation:pn-droop 2.6s ease-in-out infinite;transform-origin:60px 104px}
+.pn .n{animation:pn-nod 1.6s ease-in-out infinite;transform-origin:60px 104px}
+.pn .s{animation:pn-shake 1.6s ease-in-out infinite;transform-origin:60px 104px}
+.pn .f{animation:pn-float 2.4s ease-in-out infinite}
+.pn .wv{animation:pn-wave .9s ease-in-out infinite;transform-origin:98px 64px}
+.pn .cf,.pn .sp,.pn .fl{transform-box:fill-box;transform-origin:center}
+.pn .cf{animation:pn-conf 1.4s ease-out infinite}.pn .tr{animation:pn-tear 1s ease-in infinite}
+.pn .sp{animation:pn-spark 1.2s infinite}.pn .sw{animation:pn-sweat 1.6s infinite}
+.pn .fl{animation:pn-flame .5s ease-in-out infinite;transform-origin:center bottom}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head>
+<body><div class="wrap">
+<h1>재미 요소 시안 5가지</h1>
+<p class="lead">버튼을 눌러 보면 움직여요. 마음에 드는 번호만 앱에 넣을게요.</p>
+
+<h2>1. 하트 (목숨)</h2><p>퀴즈 5문제에 하트 3개. 틀리면 하나씩 깨지고, 다 없어지면 퀴즈가 끝나요.</p>
+<div class="row">
+  <div><div class="ph" id="p1"></div><div class="cap">보기를 눌러 보세요 (틀리면 하트가 깨져요)</div></div>
+  <div><div class="ph"><div class="mid"><span id="h0"></span><div class="t">하트가 없어요</div><div class="hearts" id="hEmpty"></div></div><button class="btn">다시 도전</button><button class="btn sec" style="margin-top:8px">홈</button></div><div class="cap">하트를 다 쓰면 나오는 화면</div></div>
+</div>
+
+<h2>2. XP와 레벨</h2><p>카드 1장 = 1 XP, 퀴즈 정답 1개 = 5 XP. XP가 차면 레벨이 올라요.</p>
+<div class="row">
+  <div><div class="ph" id="p2"></div><div class="cap">홈: 이름 옆에 레벨, 아래에 XP 막대</div></div>
+  <div><div class="ph"><div class="mid"><span id="lvPan"></span><div class="lvup">LEVEL UP!</div><div class="big">Lv. 4</div><div class="chip">간판 탐험가</div></div><button class="btn">계속</button></div><div class="cap">레벨이 오르면 나오는 화면</div></div>
+  <div><div class="ph"><div class="mid"><span id="rsPan"></span><div class="big">4<small> / 5</small></div><div class="chip">+20 XP</div></div><button class="btn">틀린 1개 다시</button><button class="btn sec" style="margin-top:8px">홈</button></div><div class="cap">퀴즈 결과: 점수 아래에 얻은 XP</div></div>
+</div>
+
+<h2>3. 판이의 한마디</h2><p>판이가 상황에 맞는 짧은 말을 해요. 말풍선 하나, 한 문장만 써요.</p>
+<div class="lines" id="lines"></div>
+
+<h2>4. 오늘의 목표 달성 축하</h2><p>하루 목표(20장)를 채우면 한 번, 전체 화면으로 나와요.</p>
+<div class="row">
+  <div><div class="ph"><div class="mid"><span id="goalPan"></span><div class="t">오늘 목표 달성!</div><div class="big">20<small> / 20</small></div><div class="chip">🔥 3일 연속</div></div><button class="btn">계속</button></div><div class="cap">목표를 채운 순간</div></div>
+</div>
+
+<h2>5. 배지</h2><p>조건을 채우면 배지를 얻어요. 진행도 탭에 모여요.</p>
+<div class="row">
+  <div><div class="ph"><div class="brand">배지 <span class="lv">3 / 9</span></div><div class="badges" id="badges"></div></div><div class="cap">진행도 탭: 얻은 배지는 노랑, 아직은 회색</div></div>
+  <div><div class="ph"><div class="mid"><div class="bd new" style="background:none"><i style="width:110px;height:110px;font-size:54px">💯</i></div><div class="t">새 배지!</div><div class="chip">첫 만점</div><span id="bdPan"></span></div><button class="btn">계속</button></div><div class="cap">배지를 얻은 순간</div></div>
+</div>
+
+<div class="note"><b>참고</b><br>· 1번 하트를 넣으면 5문제를 다 못 풀고 끝날 수 있어요. 틀린 단어는 지금처럼 복습 카드로 가요.<br>· 2번과 5번은 화면에 숫자와 글자가 늘어나요. "글자 줄이기"와 조금 부딪혀요.<br>· 3번은 기존 "정답이에요!" 같은 문구 자리를 말풍선으로 바꾸는 거라 글자가 늘지 않아요.</div>
+</div>
+
+<script>
+function pan(e, m, o={}){
+  const ink='#0e0d0c', L=(d,w=5)=>`<path d="${d}" stroke="${ink}" stroke-width="${w}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const A=d=>`<path d="${d}" stroke="#E8C32A" stroke-width="6" fill="none" stroke-linecap="round"/>`;
+  const eye={dot:`<circle cx="45" cy="50" r="6" fill="${ink}"/><circle cx="75" cy="50" r="6" fill="${ink}"/><circle cx="47" cy="48" r="2" fill="#fff"/><circle cx="77" cy="48" r="2" fill="#fff"/>`,
+    happy:L('M38 52q7-9 14 0M68 52q7-9 14 0'),
+    star:[45,75].map(x=>`<path transform="translate(${x} 50)" d="M0-10L3-3 10-3 4 2 6 9 0 5-6 9-4 2-10-3-3-3Z" fill="#FF5A5F" stroke="${ink}" stroke-width="2" stroke-linejoin="round"/>`).join(''),
+    x:L('M39 44l12 12M51 44 39 56M69 44l12 12M81 44 69 56'), cry:L('M38 46l13 5-13 5M82 46l-13 5 13 5'),
+    wide:`<circle cx="45" cy="50" r="8" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="75" cy="50" r="8" fill="#fff" stroke="${ink}" stroke-width="3"/><circle cx="45" cy="51" r="3.5" fill="${ink}"/><circle cx="75" cy="51" r="3.5" fill="${ink}"/>`}[e];
+  const mouth={smile:L('M52 63q8 8 16 0'),open:`<path d="M48 61h24q0 16-12 16t-12-16Z" fill="${ink}"/><path d="M53 72q7-5 14 0q-3 5-7 5t-7-5Z" fill="#FF6B6B"/>`,wobble:L('M48 70q3-4 6 0t6 0 6 0 6 0',4.5),flat:L('M53 67h14')}[m];
+  const arms=o.up?A('M22 60 8 40')+A('M98 60 112 40'):A('M22 64 10 74')+(o.wave?`<g class="wv">${A('M98 64 112 46')}</g>`:A('M98 64 110 74'));
+  const cheeks=o.pale?'':`<ellipse cx="33" cy="63" rx="6" ry="4" fill="#FF8A65" opacity=".7"/><ellipse cx="87" cy="63" rx="6" ry="4" fill="#FF8A65" opacity=".7"/>`;
+  return `<g class="${o.a||''}"><rect x="40" y="84" width="7" height="18" rx="2" fill="${ink}" stroke="#555" stroke-width="1.5"/><rect x="73" y="84" width="7" height="18" rx="2" fill="${ink}" stroke="#555" stroke-width="1.5"/>${arms}
+  <rect x="20" y="24" width="80" height="62" rx="18" fill="${o.pale?'#E9DFA0':'#FFE14D'}" stroke="${ink}" stroke-width="5"/><rect x="26" y="29" width="22" height="6" rx="3" fill="#fff" opacity=".55"/>${cheeks}${eye}${mouth}${o.fx||''}</g>`;
+}
+function pani(mood){
+  const conf=Array.from({length:14},(_,i)=>{const a=i/14*Math.PI*2,r=60+(i%3)*14;return `<rect class="cf" x="56" y="44" width="7" height="11" rx="2" fill="${['#FFE14D','#4ADE80','#FB923C','#60A5FA','#F472B6'][i%5]}" style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r+24).toFixed(0)}px;animation-delay:${(i%6)*.12}s"/>`}).join('');
+  const tears=`<path class="tr" d="M40 58q-3 6 0 9t3-9Z" fill="#60A5FA"/><path class="tr" style="animation-delay:.5s" d="M80 58q-3 6 0 9t3-9Z" fill="#60A5FA"/>`;
+  const sparks=[[14,20],[104,16],[110,70]].map(([x,y],i)=>`<path class="sp" style="animation-delay:${i*.3}s" transform="translate(${x} ${y})" d="M0-8 2-2 8 0 2 2 0 8-2 2-8 0-2-2Z" fill="#FFE14D"/>`).join('');
+  const sweat=`<path class="sw" d="M96 30q-4 7 0 10t4-10Z" fill="#60A5FA"/>`;
+  const flame=`<g class="fl"><path d="M60 -4q14 14 6 26-6 6-12 0-8-12 6-26Z" fill="#FB923C"/><path d="M60 8q6 7 2 13-2 3-4 0-3-6 2-13Z" fill="#FFE14D"/></g>`;
+  const s={perfect:conf+pan('star','open',{up:true,a:'b'}),good:sparks+pan('happy','smile',{wave:true,a:'f'}),zero:pan('cry','wobble',{a:'d',pale:true,fx:tears}),
+    right:sparks+pan('happy','open',{a:'n'}),wrong:pan('x','flat',{a:'s',fx:sweat}),hi:pan('dot','smile',{wave:true,a:'f'}),streak:flame+pan('wide','open',{up:true,a:'b'})}[mood];
+  return `<i class="pn"><svg viewBox="0 0 120 120">${s}</svg></i>`;
+}
+const $=s=>document.querySelector(s);
+const heart=cls=>`<svg class="${cls||''}" viewBox="0 0 24 24"><path fill="#FF4D6D" d="M12 21s-7.5-4.6-10-9.3C.3 8.300 2 4.500 5.800 4.500c2.200 0 3.600 1.200 4.200 2.300h4c.6-1.100 2-2.300 4.200-2.300 3.800 0 5.500 3.800 3.800 7.200C19.500 16.400 12 21 12 21Z"/></svg>`;
+
+/* 1. hearts: a tiny playable question */
+let H=3, done=false, said=['hi','읽어 볼까요?'];
+function quiz(){
+  $('#p1').innerHTML=`<div class="top"><span style="font-size:20px;color:#888">✕</span><div class="bar"><i style="width:40%"></i></div><div class="hearts">${[0,1,2].map(i=>heart(i<H?'':(i===H&&said[0]==='wrong'?'off brk':'off'))).join('')}</div></div>
+    <div class="q">이 간판은 무슨 뜻일까요?</div><div class="sign">약국</div>
+    ${[['Bakery',0],['Pharmacy',1],['Bank',0]].map(([w,ok])=>`<button class="opt ${done&&ok?'ok':''}" data-ok="${ok}">${w}</button>`).join('')}
+    <div class="say">${pani(said[0])}<span class="bub">${said[1]}</span></div>
+    <button class="btn" style="margin-top:10px" id="re">${H?'다시 해 보기':'하트 채우고 다시'}</button>`;
+  document.querySelectorAll('#p1 .opt').forEach(b=>b.onclick=()=>{ if(done||!H) return;
+    if(b.dataset.ok==='1'){ done=true; said=['right','정답! 하트를 지켰어요']; }
+    else { H--; said=['wrong', H?`앗! 하트 ${H}개 남았어요`:'하트가 다 떨어졌어요…']; if(!H) said[0]='zero'; }
+    quiz(); });
+  $('#re').onclick=()=>{ if(!H) H=3; done=false; said=['hi','읽어 볼까요?']; quiz(); };
+}
+quiz();
+$('#h0').innerHTML=pani('zero'); $('#hEmpty').innerHTML=heart('off')+heart('off')+heart('off');
+
+/* 2. XP */
+let xp=62;
+function home(g){
+  const lv=3+Math.floor(xp/100), cur=xp%100;
+  $('#p2').innerHTML=`<div class="brand">${pani('hi')}간판스와이프<span class="lv">Lv.${lv}</span></div><div class="xp"><i style="width:${cur}%"></i></div><div class="xpn"><span>${cur} / 100 XP</span><span>🔥 3</span></div>
+    ${g?`<span class="gain">+${g} XP</span>`:''}<div class="photo">출구</div><button class="btn" id="c1">카드 1장 넘기기 (+1 XP)</button><button class="btn sec" id="c2" style="margin-top:8px">퀴즈 정답 (+5 XP)</button>`;
+  $('#c1').onclick=()=>{xp+=1;home(1)}; $('#c2').onclick=()=>{xp+=5;home(5)};
+}
+home();
+$('#lvPan').innerHTML=pani('perfect'); $('#rsPan').innerHTML=pani('good');
+
+/* 3. lines */
+$('#lines').innerHTML=[['앱을 열 때','hi','오늘도 간판 읽어 볼까요?'],['오랜만에 왔을 때','zero','보고 싶었어요…'],['퀴즈 정답','right','딩동댕!'],['퀴즈 오답','wrong','괜찮아요, 다시 나와요'],
+  ['3연속 정답','streak','불타고 있어요!'],['마지막 문제','hi','마지막 한 문제!'],['만점','perfect','간판 박사님!'],['오늘 목표까지 3장','good','3장만 더요!'],['밤늦게 공부할 때','hi','밤 간판이 제일 예뻐요']]
+  .map(([w,m,s])=>`<div class="line">${pani(m)}<div><small>${w}</small><span class="bub">${s}</span></div></div>`).join('');
+
+/* 4, 5 */
+$('#goalPan').innerHTML=pani('perfect'); $('#bdPan').innerHTML='';
+$('#badges').innerHTML=[['👋','첫 카드',1],['🔥','3일 연속',1],['💯','첫 만점',1],['🍜','음식 완주',0],['🚇','교통 완주',0],['📸','간판 5장 찍기',0],['🗓️','7일 연속',0],['🎓','100단어',0],['👑','전부 완주',0]]
+  .map(([e,n,on])=>`<div class="bd ${on?'':'lock'}"><i>${e}</i>${n}</div>`).join('');
+</script>
+</body></html>

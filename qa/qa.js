@@ -129,7 +129,7 @@ async function tryStep(name, fn) { try { const r = await fn(); step(name, r !== 
   await sleep(900);
   await tryStep('세션 완료 → 결과 화면', async () => (await route()) === 'result');
   await shot('streak-celebration');
-  await tryStep('연속 학습 축하 → 계속', async () => { await click('.celebrate .btn'); return await ev(() => !document.querySelector('.celebrate')); });
+  await tryStep('연속 학습 축하 → 계속', async () => { for (let i = 0; i < 3 && await ev(() => !!document.querySelector('.celebrate')); i++) { await click('.celebrate .btn'); await sleep(150); } return await ev(() => !document.querySelector('.celebrate'));   // goal, level-up and streak dialogs queue up });
   await shot('result'); await ev(() => document.querySelector('.page.result')?.scrollTo(0, 9999)); await shot('result-bottom');
   await tryStep('결과: 다시 볼 카드 썸네일 → 상세', async () => { await click('.thumb[data-act=detail]'); await sleep(400); await shot('detail-sheet'); return await ev(() => !!document.querySelector('.bsheet')); });
   await tryStep('상세: 카드 저장 버튼', async () => { await click('[data-act=bm-detail]'); const t = await toastText(); return t; });

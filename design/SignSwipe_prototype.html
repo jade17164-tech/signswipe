@@ -152,9 +152,9 @@ img.ph-main{object-fit:contain!important}
 .hud-tally{top:calc(var(--st) + 54px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:0 12px;pointer-events:none}
 /* the tallies are also the know / still-learning buttons (the big round ones were removed) */
 .tally{display:inline-flex;align-items:center;gap:5px;height:44px;min-width:64px;justify-content:center;padding:0 14px;color:#fff;font-weight:800;font-size:17px;font-variant-numeric:tabular-nums;box-shadow:0 2px 8px rgba(0,0,0,.3);transition:transform .15s,filter .15s}
-.tally.know{background:var(--know);border-radius:0 22px 22px 0;margin-left:-12px}.tally.learn{background:var(--learn);border-radius:22px 0 0 22px;margin-right:-12px}
+.tally.learn{background:var(--learn);border-radius:0 22px 22px 0;margin-left:-12px}.tally.know{background:var(--know);border-radius:22px 0 0 22px;margin-right:-12px}   /* ✕ left, ✓ right (the user's pick); the swipe still goes left = know */
 .tally:active{transform:scale(.94)}.tally.hot{transform:scale(1.15);filter:brightness(1.15)}.tally.bump{animation:bump .35s}
-.tally-name{pointer-events:none!important;flex:1;min-width:0;text-align:center;font-weight:700;font-size:14px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.tally-name{pointer-events:none!important;flex:1;min-width:0;display:flex;align-items:center;justify-content:center;gap:6px;text-align:center;font-weight:700;font-size:14px;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 3px rgba(0,0,0,.6)}
 @keyframes bump{40%{transform:scale(1.22)}}
 /* Bottom row: undo + save (know / still learning live in the tally above) */
 .hud-bot{bottom:calc(var(--sb) + 16px);display:flex;align-items:center;justify-content:center;gap:18px;padding:0 16px}
@@ -517,8 +517,22 @@ mark.hl{background:linear-gradient(transparent 58%,#FFE14D 58%);color:inherit;pa
 .quiz{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(var(--mint-top) 0,var(--bg) 300px,var(--mint-end) 100%)}
 .qz-top{display:flex;align-items:center;gap:12px;height:44px;margin-top:calc(var(--st) + 4px);padding:0 16px 0 8px;flex:none}
 .qz-top .icon-btn{color:var(--ink2)}
-.qz-bar{flex:1;height:10px;border-radius:5px;background:#D9EBDF;overflow:hidden}
-.qz-bar i{display:block;height:100%;border-radius:5px;background:var(--brand);transition:width .3s}
+.qz-bar{flex:1;height:10px;border-radius:5px;background:#D9EBDF;position:relative}
+/* speech bubble, hearts, XP */
+.bub{position:relative;display:inline-block;background:#fff;color:#111;font:800 14px/1.25 var(--font);font-style:normal;letter-spacing:0;padding:8px 11px;border-radius:13px;animation:pop .3s cubic-bezier(.2,1.6,.4,1)}
+.bub::before{content:"";position:absolute;left:-6px;top:50%;margin-top:-6px;border:6px solid transparent;border-right-color:#fff;border-left:0}
+.bub.up::before{left:50%;top:-6px;margin:0 0 0 -6px;border:6px solid transparent;border-bottom-color:#fff;border-top:0}
+.bub.gap{margin-left:12px}
+.res-say{text-align:center;margin:0 0 10px}
+.xp-chip{display:table;margin:0 auto 8px;padding:6px 12px;border-radius:99px;background:var(--line);color:#FFE14D;font-weight:800;font-size:14px}
+.hc-top .hc-lv{font-weight:800;color:#FFE14D;white-space:nowrap}
+.hc-xp{height:6px;border-radius:3px;background:var(--raised);margin:4px 0 12px;overflow:hidden}.hc-xp i{display:block;height:100%;border-radius:3px;background:#FFE14D}
+.qz-hearts{display:flex;gap:2px;flex:none}.qz-hearts svg{width:22px;height:22px}.qz-hearts .off path{fill:#3a3938}.qz-hearts .brk{animation:hbrk .6s ease-out}
+@keyframes hbrk{30%{transform:scale(1.5) rotate(-12deg)}60%{transform:scale(.7) rotate(10deg)}}
+.celebrate .cheer-n{font-size:28px;font-weight:900;color:#FFE14D;margin:-12px 0 18px}
+#pPan{display:inline-flex;align-items:center;gap:2px}#pPan .pn{width:38px;height:38px}#pPan b{color:#FFE14D;font-size:16px;font-weight:900}
+.qz-run{position:absolute;top:50%;width:34px;height:34px;margin:-21px 0 0 -17px}.qz-run .pn{width:34px;height:34px}   /* 판이 walks along the bar */
+.qz-bar>i{display:block;height:100%;border-radius:5px;background:var(--brand);transition:width .3s}
 .qz-num{font-weight:800;font-size:15px;color:var(--ink2);font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
 .qz-body{flex:1;overflow-y:auto;padding:12px 20px calc(var(--sb) + 24px);scrollbar-width:none}
 .qz-body::-webkit-scrollbar{display:none}
@@ -598,7 +612,7 @@ mark.hl{background:none;color:var(--tone);padding:0}
 .celebrate .flame{font-size:64px;font-weight:800;color:var(--tone);animation:none}
 .tts:not(.ai){color:#000}
 .qz-opt.ok{border-color:var(--know);box-shadow:none}.qz-badge.ok,.qz-sheet.ok .st span{background:var(--know)}.qz-sheet.ok .st{color:var(--know)}
-/* ===== Launch splash "sign scan": a random card photo is scanned like the AI tutor reads it, then the yellow box locks onto 간판.
+/* ===== Launch splash "sign scan": a random card photo is scanned like the AI tutor reads it, then 판이 pops in where the scan found the sign.
    Everything waits for .go, which the script adds once it has picked the photo ===== */
 .splash{position:absolute;inset:0;z-index:54;background:#0e0d0c;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden;transition:opacity .4s}
 .splash.out{opacity:0;pointer-events:none}
@@ -606,23 +620,21 @@ mark.hl{background:none;color:var(--tone);padding:0}
 .sp-bg{position:absolute;inset:-20px;background:center/cover;filter:blur(3px) brightness(.35)}
 .splash::before{content:"";position:absolute;inset:0;z-index:1;background:radial-gradient(closest-side,rgba(14,13,12,.8) 40%,rgba(14,13,12,0))}   /* keeps the name readable on bright photos */
 .sp-scan{position:absolute;left:0;right:0;top:-90px;height:90px;background:linear-gradient(rgba(255,225,77,0),rgba(255,225,77,.35));border-bottom:3px solid #FFE14D;z-index:1;opacity:0}
-.sp-mark{padding:12px 24px;margin-bottom:10px;font-size:60px;font-weight:900;line-height:1;letter-spacing:-.02em}
-.sp-mark::after{content:"";position:absolute;inset:0;border:5px solid #FFE14D;border-radius:14px;background:rgba(255,225,77,.16);box-shadow:0 0 30px 6px rgba(255,225,77,.45)}
+.sp-mark .pn{width:150px;height:150px;display:block;filter:drop-shadow(0 0 22px rgba(255,225,77,.45))}
 .splash b{font-size:24px;font-weight:800}
 .splash small{font-size:15px;font-weight:600;color:#FFE14D}
 .sp-bar{position:absolute!important;left:50%;bottom:calc(var(--sb) + 40px);width:120px;height:4px;margin-left:-60px;border-radius:2px;background:rgba(255,255,255,.15);overflow:hidden}
 .sp-bar i{display:block;height:100%;width:0;background:#FFE14D}
 .splash.go .sp-bg{animation:spdrift 3s ease-out both}
 .splash.go .sp-scan{animation:spscan 1.1s .1s ease-in-out both}
-.splash.go .sp-mark{animation:sprise .4s .9s both}
-.splash.go .sp-mark::after{animation:splock .5s 1.1s cubic-bezier(.2,1.6,.4,1) both}
+.splash.go .sp-mark{animation:splock .5s 1s cubic-bezier(.2,1.6,.4,1) both}
 .splash.go b{animation:sprise .5s 1.3s both}
 .splash.go small{animation:sprise .5s 1.45s both}
 .splash.go .sp-bar{opacity:1}
 .splash.go .sp-bar i{animation:spfill var(--left,2.4s) linear both}
 @keyframes spdrift{from{transform:scale(1.2)}to{transform:scale(1.08)}}
 @keyframes spscan{from{top:-90px;opacity:1}to{top:100%;opacity:1}}
-@keyframes splock{from{opacity:0;transform:scale(1.6)}}
+@keyframes splock{from{opacity:0;transform:scale(1.6)}to{opacity:1}}
 @keyframes sprise{from{opacity:0;transform:translateY(10px)}to{opacity:1}}
 @keyframes spfill{to{width:100%}}
 /* ===== 판이: the sign mascot (design/character-samples.html) ===== */
@@ -690,7 +702,7 @@ mark.hl{background:none;color:var(--tone);padding:0}
       <div id="app"></div>
       <div id="layer"></div>
       <div class="sr" id="live" aria-live="polite"></div>
-      <div class="splash" id="splash" aria-hidden="true"><i class="sp-bg"></i><i class="sp-scan"></i><div class="sp-mark" lang="ko">간판</div><b id="spName"></b><small id="spSub"></small><div class="sp-bar"><i></i></div></div>
+      <div class="splash" id="splash" aria-hidden="true"><i class="sp-bg"></i><i class="sp-scan"></i><div class="sp-mark"></div><b id="spName"></b><small id="spSub"></small><div class="sp-bar"><i></i></div></div>
     </div>
   </div>
   <aside id="notes">
@@ -1369,7 +1381,7 @@ const HAND = `<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"
    4. Persistent store (localStorage, PRD §7.3, NFR-10)
    ========================================================= */
 const KEY='signswipe.v1';
-const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:true, sfx:true, sessionSize:20, lang:'ko', ttsVoice:'typecast'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[]});
+const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:true, sfx:true, sessionSize:20, lang:'ko', ttsVoice:'typecast'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[], xp:0});
 let store = load();
 function load(){
   try{
@@ -1403,13 +1415,13 @@ const I18N = {
     'home.hi':'Hello!','home.h':v=>`Ready to read<br>${v.n} <mark class="hl">signs</mark> today?`,'home.goal':'Today’s goal','home.goalN':v=>`${v.k} / ${v.n} cards`,
     'home.go':'Start learning','home.continue':'Keep going','home.done':'Goal done! One more round','home.todaySigns':'Signs you learned today','home.preview':'Signs you’ll learn',
     'home.cnt':v=>plural(v.n,'card'),'home.reviewTile':'Review','home.savedTile':'Saved',
-    'splash.sub':'Read Korean signs, 3 minutes a day','home.quizT':'Sign quiz','home.search':'Search a word (Korean or English)','home.noHit':'No word matches that yet.','home.brand':'SignSwipe','home.next':'Next card · Can you read it?','home.dueOf':v=>`${v.n} to review`,'home.left':v=>`${v.n} left`,'home.todayOf':v=>`Today / ${v.n}`,'home.knownLbl':'Known words','home.dueLbl':'To review','home.quizShort':'10 questions','home.aiT':'AI sign tutor','home.aiShort':'Snap and ask','home.quizS':v=>v.n?`Check the ${plural(v.n,'card')} you learned today`:'10 questions to check what you really know','res.quiz':'Check with a quiz',
+    'splash.sub':'Read Korean signs, 3 minutes a day','home.quizT':'Sign quiz','home.search':'Search a word (Korean or English)','home.noHit':'No word matches that yet.','home.brand':'SignSwipe','home.next':'Next card · Can you read it?','home.dueOf':v=>`${v.n} to review`,'home.left':v=>`${v.n} left`,'home.todayOf':v=>`Today / ${v.n}`,'home.knownLbl':'Known words','home.dueLbl':'To review','home.quizShort':'5 questions','home.aiT':'AI sign tutor','home.aiShort':'Snap and ask','home.quizS':v=>v.n?`Check the ${plural(v.n,'card')} you learned today`:'5 questions to check what you really know','res.quiz':'Check with a quiz',
     'quiz.aria':'Sign quiz','quiz.leave':'Leave quiz','quiz.kMean':'Meaning','quiz.kPron':'Pronunciation','quiz.kEnKo':'English → Korean',
     'quiz.qMean':'What does this sign mean?','quiz.qPron':'Listen, then pick<br>how it really sounds','quiz.qEnKo':v=>`How is <mark class="hl">${v.en}</mark><br>written on Korean signs?`,
     'quiz.chosenIs':v=>`The one you picked, <b lang="ko">${v.ko}</b>, means ${v.en}.`,
-    'quiz.ok':'Correct!','quiz.no':'Not quite','quiz.next':'Next','quiz.finish':'See results','quiz.ai':'AI tutor',
+    'quiz.ok':'Correct!','quiz.combo':v=>v.n > 2 ? 'You are on fire!' : `${v.n} in a row!`,'quiz.no':'It is OK, it will come back','quiz.noHearts':'Out of hearts…','quiz.last':'Last one!','quiz.retry':'Try again','quiz.heartsA':v=>`${v.n} hearts left`,'say.hi':'Ready to read some signs?','say.near':v=>`Just ${v.n} more!`,'say.done':'Goal done today!','say.miss':'I missed you!','say.night':'Night signs are the prettiest','cheer.goal':'Daily goal reached!','quiz.next':'Next','quiz.finish':'See results','quiz.ai':'AI tutor',
         'quiz.leaveT':'Leave the quiz?','quiz.leaveB':'Words you missed are already in your review cards.','quiz.leaveOk':'Leave',
-    'quiz.resT':v=>v.k===v.n?'Perfect score!':v.k>=v.n*.8?'Great job!':v.k>=v.n*.5?'Nice work!':'Keep practicing!',
+    'quiz.resT':v=>v.k===v.n?'Sign master!':v.k>=v.n*.8?'Great job!':v.k>=v.n*.5?'Nice work!':'Keep practicing!',
     'quiz.score':v=>`You got ${v.k} of ${v.n} right`,'quiz.wrongList':'Words to review','quiz.studyWrong':v=>`Study ${plural(v.n,'missed word')}`,'quiz.again':'Another quiz',
     'quiz.byType':'By question type','quiz.right':'Correct','quiz.missed':'Missed',
     'res.perfect':'Perfect round!','res.great':'Great job!','res.nice':'Nice progress!','res.every':'Every card counts!',
@@ -1487,13 +1499,13 @@ const I18N = {
     'home.hi':'안녕하세요','home.h':v=>`오늘도 <mark class="hl">간판</mark><br>${v.n}장 읽어 볼까요?`,'home.goal':'오늘의 목표','home.goalN':v=>`${v.k} / ${v.n}장`,
     'home.go':'시작','home.continue':'이어서 학습하기','home.done':'목표 달성! 한 번 더','home.todaySigns':'오늘 배운 간판','home.preview':'이런 간판을 배워요',
     'home.cnt':v=>`${v.n}장`,'home.reviewTile':'복습','home.savedTile':'저장한 카드',
-    'splash.sub':'하루 3분, 한국 간판 읽기','home.quizT':'간판 퀴즈','home.search':'단어 검색 (한국어·영어)','home.noHit':'찾는 단어가 없어요.','home.brand':'간판스와이프','home.next':'다음 카드 · 읽을 수 있나요?','home.dueOf':v=>`복습 ${v.n}장`,'home.left':v=>`${v.n}장 남음`,'home.todayOf':v=>`오늘 / ${v.n}장`,'home.knownLbl':'아는 단어','home.dueLbl':'복습할 카드','home.quizShort':'10문제','home.aiT':'AI 간판 선생님','home.aiShort':'찍어서 물어보기','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'10문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
+    'splash.sub':'하루 3분, 한국 간판 읽기','home.quizT':'간판 퀴즈','home.search':'단어 검색 (한국어·영어)','home.noHit':'찾는 단어가 없어요.','home.brand':'간판스와이프','home.next':'다음 카드 · 읽을 수 있나요?','home.dueOf':v=>`복습 ${v.n}장`,'home.left':v=>`${v.n}장 남음`,'home.todayOf':v=>`오늘 / ${v.n}장`,'home.knownLbl':'아는 단어','home.dueLbl':'복습할 카드','home.quizShort':'5문제','home.aiT':'AI 간판 선생님','home.aiShort':'찍어서 물어보기','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'5문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
     'quiz.aria':'간판 퀴즈','quiz.leave':'퀴즈 그만하기','quiz.kMean':'뜻','quiz.kPron':'발음','quiz.kEnKo':'영어 → 한국어',
     'quiz.qMean':'이 간판은 무슨 뜻일까요?','quiz.qPron':'잘 들어 보고, 실제로<br>어떻게 소리 나는지 고르세요','quiz.qEnKo':v=>`<mark class="hl">${v.en}</mark>,<br>한국어 간판에는 어떻게 쓰여 있을까요?`,
     'quiz.chosenIs':v=>`고른 <b lang="ko">${v.ko}</b>의 뜻: ${v.en}`,
-    'quiz.ok':'정답이에요!','quiz.no':'아쉬워요','quiz.next':'다음 문제','quiz.finish':'결과 보기','quiz.ai':'AI 선생님',
+    'quiz.ok':'딩동댕!','quiz.combo':v=>v.n > 2 ? '불타고 있어요!' : `${v.n}연속 정답!`,'quiz.no':'괜찮아요, 다시 나와요','quiz.noHearts':'하트가 다 떨어졌어요…','quiz.last':'마지막 한 문제!','quiz.retry':'다시 도전','quiz.heartsA':v=>`하트 ${v.n}개 남음`,'say.hi':'오늘도 간판 읽어 볼까요?','say.near':v=>`${v.n}장만 더요!`,'say.done':'오늘 목표 달성!','say.miss':'보고 싶었어요!','say.night':'밤 간판이 제일 예뻐요','cheer.goal':'오늘 목표 달성!','quiz.next':'다음 문제','quiz.finish':'결과 보기','quiz.ai':'AI 선생님',
         'quiz.leaveT':'퀴즈를 그만할까요?','quiz.leaveB':'틀린 단어는 이미 복습 카드에 넣었어요.','quiz.leaveOk':'그만하기',
-    'quiz.resT':v=>v.k===v.n?'만점이에요!':v.k>=v.n*.8?'아주 잘했어요!':v.k>=v.n*.5?'잘하고 있어요!':'조금 더 연습해 봐요!',
+    'quiz.resT':v=>v.k===v.n?'간판 박사님!':v.k>=v.n*.8?'아주 잘했어요!':v.k>=v.n*.5?'잘하고 있어요!':'조금 더 연습해 봐요!',
     'quiz.score':v=>`${v.n}문제 중 ${v.k}문제를 맞혔어요`,'quiz.wrongList':'다시 볼 단어','quiz.studyWrong':v=>`틀린 ${v.n}개 다시`,'quiz.again':'한 번 더',
     'quiz.byType':'문제 종류별','quiz.right':'맞힘','quiz.missed':'틀림',
     'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
@@ -1611,6 +1623,8 @@ function bumpStreak(){
   if(s.last===t) return;
   s.count = s.last===addDays(t,-1) ? s.count+1 : 1; s.last=t;
 }
+const levelOf = xp => 1 + Math.floor(xp / 100);   // 100 XP a level: a card is 1 XP, a right quiz answer 5
+const learnedToday = () => CARDS.filter(c => P(c.id) && P(c.id).last === today()).length;
 function streakNow(){ const s=store.streak; return (s.last===today()||s.last===addDays(today(),-1)) ? s.count : 0; }
 
 /* =========================================================
@@ -1640,7 +1654,7 @@ function tabbar(on){
 }
 function toast(msg){ const el=document.createElement('div'); el.className='toast'; el.textContent=msg; $('#screen').appendChild(el); setTimeout(()=>el.remove(),2000); $('#live').textContent=msg; }
 function closeLayer(){
-  layer.innerHTML='';
+  layer.innerHTML=''; cheers = [];
   if(TU){ if(TU.img) URL.revokeObjectURL(TU.img); TU=null; }
   $('#statusbar').classList.toggle('light', route==='study' || route==='home');
 }
@@ -1765,6 +1779,14 @@ function viewOnboarding(){
 }
 
 /* ---------- S1 Home ---------- */
+function homeSay(k, size){   // what the mascot says on the home screen
+  const last = store.streak.last, h = new Date().getHours();
+  if(k >= size) return t('say.done');
+  if(k && size - k <= 3) return t('say.near',{n:size-k});
+  if(last && last < addDays(today(), -2)) return t('say.miss');
+  if(h >= 22 || h < 5) return t('say.night');
+  return t('say.hi');
+}
 function viewHome(){   // design direction C "true-black flat": the next sign photo leads, one sign-yellow hue on today's figure
   const due = dueCards().length, st = streakNow(), size = sessionSize();
   const learned = CARDS.filter(c => P(c.id) && P(c.id).last === today());
@@ -1774,7 +1796,8 @@ function viewHome(){   // design direction C "true-black flat": the next sign ph
   const tile = (act, arg, icon, name, sub) => `<button class="ctile" data-act="${act}" data-arg="${arg}">${icon}<span>${name}</span><small>${sub}</small></button>`;
   const row = (act, arg, name, sub) => `<button class="hc-row" data-act="${act}" data-arg="${arg}"><span>${name}</span><small>${sub}</small>${ico('chev',18)}</button>`;
   return `<div class="page hc">
-    <div class="hc-top"><h1>${pani('hi')}${t('home.brand')}</h1><span>${st ? '🔥 ' + st : ''}</span></div>
+    <div class="hc-top"><h1 aria-label="${t('home.brand')}">${pani(k >= size ? 'good' : 'hi')}${bub(homeSay(k, size))}</h1><span class="hc-lv">Lv.${levelOf(store.xp)}${st ? ' · 🔥 ' + st : ''}</span></div>
+    <div class="hc-xp" role="progressbar" aria-label="XP" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${store.xp % 100}"><i style="width:${store.xp % 100}%"></i></div>
     <button class="hc-deck" data-act="start" data-arg="today" aria-label="${go}"><span class="hc-back"></span>
       <span class="hc-front"><span class="photo">${scene(next,'wide')}</span><span class="hc-cap"><b>${catName(CATS.find(x => x.id === next.cat))}</b><small>${due ? t('home.dueOf',{n:due}) : ''}</small></span></span></button>
     <button class="hc-start" data-act="start" data-arg="today">${go}${k < size ? ' · ' + (size-k) : ''}</button>
@@ -1819,7 +1842,7 @@ function pan(e, m, o={}){
     <rect x="20" y="24" width="80" height="62" rx="18" fill="${o.pale ? '#E9DFA0' : '#FFE14D'}" stroke="${ink}" stroke-width="5"/><rect x="26" y="29" width="22" height="6" rx="3" fill="#fff" opacity=".55"/>
     ${cheeks}<g class="${o.blink ? 'bl' : ''}">${eye}</g>${mouth}${o.fx||''}</g>`;
 }
-function pani(mood){   // mood: perfect | good | zero | low | right | wrong | hi | streak
+function pani(mood){   // mood: perfect | good | zero | low | sad | right | wrong | hi | streak
   const conf = () => Array.from({length:14}, (_, i) => { const a = i/14*Math.PI*2, r = 60 + (i%3)*14;
     return `<rect class="cf" x="56" y="44" width="7" height="11" rx="2" fill="${['#FFE14D','#4ADE80','#FB923C','#60A5FA','#F472B6'][i%5]}" style="--x:${(Math.cos(a)*r).toFixed(0)}px;--y:${(Math.sin(a)*r+24).toFixed(0)}px;animation-delay:${(i%6)*.12}s"/>`; }).join('');
   const tears = `<path class="tr" d="M40 58q-3 6 0 9t3-9Z" fill="#60A5FA"/><path class="tr" style="animation-delay:.5s" d="M80 58q-3 6 0 9t3-9Z" fill="#60A5FA"/>`;
@@ -1831,9 +1854,11 @@ function pani(mood){   // mood: perfect | good | zero | low | right | wrong | hi
   const big = (txt, fill, x, cls) => `<text class="${cls}" x="${x}" y="8" text-anchor="middle" font-size="26" font-weight="900" fill="${fill}" font-family="Pretendard,sans-serif">${txt}</text>`;
   const svg = {
     perfect: conf() + big('100', '#FFE14D', 60, 'pp') + pan('star', 'open', {up:true, a:'b'}),
+    party:  conf() + pan('star', 'open', {up:true, a:'b'}),   // perfect without the 100: goal and level-up dialogs
     good:   sparks + pan('happy', 'smile', {wave:true, a:'f'}),
     zero:   cloud + big('0', '#93c5fd', 108, 'zs') + pan('cry', 'wobble', {a:'d', pale:true, fx:tears}),
     low:    pan('x', 'flat', {a:'s', fx:sweat}),
+    sad:    pan('cry', 'wobble', {a:'d', pale:true, fx:tears}),
     right:  sparks + pan('happy', 'open', {a:'n'}),
     wrong:  pan('x', 'flat', {a:'s', fx:sweat}),
     hi:     pan('dot', 'smile', {wave:true, a:'f', blink:true}),
@@ -1841,22 +1866,29 @@ function pani(mood){   // mood: perfect | good | zero | low | right | wrong | hi
   }[mood];
   return `<i class="pn" aria-hidden="true"><svg viewBox="0 0 120 120">${svg}</svg></i>`;
 }
+const bub = (txt, cls='') => `<em class="bub ${cls}">${txt}</em>`;   // the mascot's speech bubble: one short line
 const scoreMood = (k, n) => k === n ? 'perfect' : k === 0 ? 'zero' : k >= n/2 ? 'good' : 'low';
 
 /* ---------- S3 Result ---------- */
-function showStreakCelebration(n){   // Duolingo-style, once per day
-  layer.innerHTML = `<div class="scrim" role="dialog" aria-modal="true" aria-label="${t('home.streak',{n})}"><div class="dialog celebrate">
-    ${pani('streak')}<b>${t('streak.title',{n})}</b>
-    <button class="btn primary" data-act="close-layer">${t('streak.cont')}</button></div></div>`;
+let cheers = [];   // celebration dialogs wait in line: daily goal, level up, streak
+function cheer(list){ cheers = list; nextCheer(); }
+function nextCheer(){
+  const c = cheers.shift(); if(!c) return closeLayer();
+  layer.innerHTML = `<div class="scrim" role="dialog" aria-modal="true" aria-label="${c.title}"><div class="dialog celebrate">
+    ${pani(c.mood)}<b>${c.title}</b>${c.sub ? `<p class="cheer-n">${c.sub}</p>` : ''}
+    <button class="btn primary" data-act="cheer-next">${t('streak.cont')}</button></div></div>`;
 }
+const levelCheer = () => ({mood:'party', title:'LEVEL UP!', sub:'Lv. ' + levelOf(store.xp)});
 function viewResult(){
   const r = lastResult, total = r.know + r.learn, pct = total ? r.know/total : 0;
   const head = r.learn===0 ? ['',t('res.perfect')] : pct>=.8 ? ['',t('res.great')] : pct>=.5 ? ['',t('res.nice')] : ['',t('res.every')];
   const secs = Math.round(r.ms/1000), time = `${Math.floor(secs/60)}:${String(secs%60).padStart(2,'0')}`;
   const missed = [...new Set(r.missed)];
   return `<div class="page result">
-    <div class="pn-stage" role="img" aria-label="${head[1]}">${pani(scoreMood(r.know, total))}</div>
+    <div class="pn-stage" aria-hidden="true">${pani(scoreMood(r.know, total))}</div>
+    <p class="res-say">${bub(head[1], 'up')}</p>
     <h1 class="res-big">${r.know}<small> / ${total}</small></h1>
+    ${r.xp > 0 ? `<div class="xp-chip">+${r.xp} XP</div>` : ''}
     <div class="tiles" style="grid-template-columns:1fr 1fr"><div class="tile"><b>${time}</b><span>${t('res.time')}</span></div><div class="tile"><b>${streakNow()}</b><span>${t('res.streak')}</span></div></div>
     ${missed.length?`<h2 class="h2">${t('res.toPractice')}</h2><div class="thumbs">${missed.map(id=>{const c=byId[id];return `<button class="thumb" data-act="detail" data-arg="${id}"><div class="tb">${scene(c,'thumb')}</div><b lang="ko">${c.ko}</b></button>`}).join('')}</div>`:''}
   </div>
@@ -2309,9 +2341,9 @@ function tutorBody(cur){
    7-2. Sign quiz (FR-51 ~ FR-58)
    Swiping is self-graded; the quiz checks the Korean itself: what a sign means,
    how it really sounds, and how an English word is written on Korean signs.
-   10 questions: 4 meaning, 3 pronunciation, 3 English → Korean. Missed words go back to the review deck.
+   5 questions: 2 meaning, 2 pronunciation, 1 English → Korean. Missed words go back to the review deck.
    ========================================================= */
-const QUIZ_N = {mean:4, pron:3, enko:3};
+const QUIZ_N = {mean:2, pron:2, enko:1};   // 5 questions: 10 felt too long to start
 let QZ = null;   // {from, items:[{type, card, opts:[…], ans, picked}], idx}
 
 function quizPool(from){
@@ -2381,20 +2413,23 @@ function buildQuiz(from){
   return out;
 }
 function startQuiz(from){
-  QZ = {from, items:buildQuiz(from), idx:0};
+  QZ = {from, items:buildQuiz(from), idx:0, hearts:3, xp:0, lv0:levelOf(store.xp)};   // 3 hearts: the quiz ends when they are gone
   route = 'quiz'; closeLayer(); render(); quizSay();
 }
 function quizSay(){   // pronunciation questions play the word as soon as they appear (the tap on Start/Next allows audio)
   const it = QZ && QZ.items[QZ.idx];
   if(it && it.type === 'pron' && it.picked == null) speak(it.card.ko, $('.qz-say'));
 }
+const HEART = cls => `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FF4D6D" d="M12 21s-7.5-4.6-10-9.3C.3 8.3 2 4.5 5.8 4.5c2.2 0 3.6 1.2 4.2 2.3h4c.6-1.1 2-2.3 4.2-2.3 3.8 0 5.5 3.8 3.8 7.2C19.5 16.4 12 21 12 21Z"/></svg>`;
 function viewQuiz(){
   const it = QZ.items[QZ.idx], n = QZ.items.length, done = it.picked != null, c = it.card;
   const ok = done && it.opts[it.picked] === it.ans;
+  let combo = 0;   // right answers in a row, ending at this question
+  if(ok) for(let j = QZ.idx; j >= 0 && QZ.items[j].opts[QZ.items[j].picked] === QZ.items[j].ans; j--) combo++;
   const badge = o => !done ? '' : o === it.ans ? `<span class="qz-badge ok">${ico('check',18)}</span>` : o === it.opts[it.picked] ? `<span class="qz-badge no">${ico('x',18)}</span>` : '';
   const cls = o => !done ? '' : o === it.ans ? ' ok' : o === it.opts[it.picked] ? ' no' : ' dim';
   const kind = {mean:['📖', t('quiz.kMean')], pron:['🔊', t('quiz.kPron')], enko:['🔤', t('quiz.kEnKo')]}[it.type];
-  let body = `<span class="qz-kind">${kind[1]}</span>`;
+  let body = `<span class="qz-kind">${kind[1]}</span>${QZ.idx === n - 1 && !done ? bub(t('quiz.last'), 'gap') : ''}`;
   if(it.type === 'mean'){
     body += `<h1 class="qz-q">${t('quiz.qMean')}</h1>
       <div class="qz-card qz-sign"><div class="tb">${scene(c,'wide')}</div><b lang="ko">${c.ko}</b></div>
@@ -2410,7 +2445,7 @@ function viewQuiz(){
   }
   let sheet = '';
   if(done){
-    const last = QZ.idx === n - 1, pr = pronounce(c.ko);
+    const last = QZ.idx === n - 1 || !QZ.hearts, pr = pronounce(c.ko);
     const head = `<b lang="ko">${c.ko}</b> [${pr.pron}] · ${c.en}`;
     let why = head;
     if(it.type === 'pron'){
@@ -2420,33 +2455,38 @@ function viewQuiz(){
       const chosen = it.type === 'mean' ? byId[it.src[it.opts[it.picked]]] : byId[it.opts[it.picked]];
       if(chosen) why += '<br>' + t('quiz.chosenIs',{ko:chosen.ko, en:chosen.en});
     }
-    sheet = `<div class="qz-sheet ${ok?'ok':'no'}" role="status"><div class="st">${pani(ok?'right':'wrong')}${ok?t('quiz.ok'):t('quiz.no')}
+    sheet = `<div class="qz-sheet ${ok?'ok':'no'}" role="status"><div class="st">${pani(combo > 1 ? 'streak' : ok ? 'right' : 'wrong')}${bub(!QZ.hearts ? t('quiz.noHearts') : combo > 1 ? t('quiz.combo',{n:combo}) : ok ? t('quiz.ok') : t('quiz.no'))}
         <button class="tts sm" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',18)}</button></div><p>${why}</p>
       <div class="two">${ok ? '' : `<button class="btn ai-soft" data-act="q-ai" data-arg="${c.id}">${ico('sparkle',18)} ${t('quiz.ai')}</button>`}
       <button class="btn primary" data-act="q-next">${last ? t('quiz.finish') : t('quiz.next')}</button></div></div>`;
   }
   return `<section class="quiz" aria-label="${t('quiz.aria')}">
     <div class="qz-top"><button class="icon-btn" data-act="q-exit" aria-label="${t('quiz.leave')}">${ico('x',26)}</button>
-      <div class="qz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${QZ.idx + (done?1:0)}"><i style="width:${(QZ.idx + (done?1:0))/n*100}%"></i></div><span class="qz-num">${QZ.idx+1}/${n}</span></div>
+      <div class="qz-bar" role="progressbar" aria-valuemin="0" aria-valuemax="${n}" aria-valuenow="${QZ.idx + (done?1:0)}"><i style="width:${(QZ.idx + (done?1:0))/n*100}%"></i><span class="qz-run" style="left:${(QZ.idx + (done?1:0))/n*100}%">${pani(!done ? 'hi' : combo > 1 ? 'streak' : ok ? 'right' : 'wrong')}</span></div><span class="qz-hearts" role="img" aria-label="${t('quiz.heartsA',{n:QZ.hearts})}">${[0,1,2].map(i => HEART(i < QZ.hearts ? '' : i === QZ.hearts && done && !ok ? 'off brk' : 'off')).join('')}</span></div>
     <div class="qz-body">${body}</div>${sheet}</section>`;
 }
 function quizPick(i){
   const it = QZ.items[QZ.idx]; if(it.picked != null) return;
   it.picked = i;
-  if(it.opts[i] !== it.ans){   // a miss sends the word back to the review deck
+  if(it.opts[i] === it.ans){ store.xp += 5; QZ.xp += 5; save(); }
+  else {   // a miss costs a heart and sends the word back to the review deck
+    QZ.hearts--;
     const id = it.card.id, p = P(id) ? {...P(id)} : {box:0, seen:0, know:0};
     p.box = 1; p.seen++; p.due = today();   // back to review, but a quiz miss is not "studied today" (no p.last)
     store.progress[id] = p; save();
   }
-  render();
+  render(); sfx(it.opts[i] === it.ans ? 'know' : 'learn');
   // read the Korean that was tapped: the picked word on English → Korean, otherwise the question word
   speak(it.type === 'enko' ? byId[it.opts[i]].ko : it.card.ko, $('.qz-sheet .tts'));
   $('#live').textContent = it.opts[i] === it.ans ? t('quiz.ok') : t('quiz.no');
   const nx = $('.qz-sheet .btn.primary'); if(nx) nx.focus({preventScroll:true});
 }
 function quizNext(){
-  if(QZ.idx < QZ.items.length - 1){ QZ.idx++; render(); const b = $('.qz-body'); if(b) b.scrollTop = 0; quizSay(); return; }
+  if(QZ.hearts && QZ.idx < QZ.items.length - 1){ QZ.idx++; render(); const b = $('.qz-body'); if(b) b.scrollTop = 0; quizSay(); return; }
   route = 'quizResult'; render();
+  // 'See results' and 'Home' sit on the same spot: a double click would leave the result at once, so the buttons wait a moment
+  const f = $('.footer-actions'); f.style.pointerEvents = 'none'; setTimeout(() => f.style.pointerEvents = '', 700);
+  if(levelOf(store.xp) > QZ.lv0) setTimeout(() => { if(route === 'quizResult') cheer([levelCheer()]); }, 450);
 }
 async function quizExit(){
   const answered = QZ && QZ.items.some(x => x.picked != null);
@@ -2458,15 +2498,18 @@ async function quizExit(){
 }
 function viewQuizResult(){
   const items = QZ.items, n = items.length, k = items.filter(x => x.opts[x.picked] === x.ans).length;
-  const wrong = [...new Set(items.filter(x => x.opts[x.picked] !== x.ans).map(x => x.card.id))];
+  const out = !QZ.hearts;   // ran out of hearts: questions never reached are not listed as missed
+  const wrong = [...new Set(items.filter(x => x.picked != null && x.opts[x.picked] !== x.ans).map(x => x.card.id))];
   return `<div class="page result">
-    <div class="pn-stage" role="img" aria-label="${t('quiz.resT',{k,n})}">${pani(scoreMood(k, n))}</div>
+    <div class="pn-stage" aria-hidden="true">${pani(out ? 'sad' : scoreMood(k, n))}</div>
+    <p class="res-say">${bub(out ? t('quiz.noHearts') : t('quiz.resT',{k,n}), 'up')}</p>
     <h1 class="res-big" aria-label="${t('quiz.score',{k,n})}">${k}<small> / ${n}</small></h1>
+    ${QZ.xp ? `<div class="xp-chip">+${QZ.xp} XP</div>` : ''}
     ${wrong.length ? `<h2 class="h2">${t('quiz.wrongList')}</h2><div class="thumbs">${wrong.map(id => `<button class="thumb" data-act="detail" data-arg="${id}"><div class="tb">${scene(byId[id],'thumb')}</div><b lang="ko">${byId[id].ko}</b></button>`).join('')}</div>` : ''}
   </div>
   <div class="footer-actions">
-    ${wrong.length ? `<button class="btn primary" data-act="q-wrong" data-arg="${wrong.join(',')}">${ico('refresh',20)} ${t('quiz.studyWrong',{n:wrong.length})}</button>` : ''}
-    ${wrong.length ? '' : `<button class="btn primary" data-act="quiz" data-arg="${QZ.from}">${ico('quiz',18)} ${t('quiz.again')}</button>`}
+    ${wrong.length && !out ? `<button class="btn primary" data-act="q-wrong" data-arg="${wrong.join(',')}">${ico('refresh',20)} ${t('quiz.studyWrong',{n:wrong.length})}</button>`
+      : `<button class="btn primary" data-act="quiz" data-arg="${QZ.from}">${ico('quiz',18)} ${out ? t('quiz.retry') : t('quiz.again')}</button>`}
     <button class="btn secondary" data-act="tab" data-arg="home">${t('res.home')}</button>
   </div>`;
 }
@@ -2513,7 +2556,7 @@ $('#screen').addEventListener('change', e => {
 function startSession(mode, arg, title){
   const q = buildQueue(mode, arg);
   if(!q.length){ toast(mode==='review'?t('toast.noReview'):t('toast.noCards')); return; }
-  S = {mode, arg, title, queue:q, idx:0, know:0, learn:0, missed:[], history:[], t0:Date.now(), busy:false, streakLast:store.streak.last};
+  S = {mode, arg, title, queue:q, idx:0, know:0, learn:0, missed:[], history:[], t0:Date.now(), busy:false, streakLast:store.streak.last, xp0:store.xp, k0:learnedToday()};
   route='study'; closeLayer(); render();
 }
 
@@ -2528,9 +2571,9 @@ function renderStudy(){
       <div class="counter" id="counter"></div>
     </div>
     <div class="hud hud-tally">
-      <button class="tally know" id="pKnow" data-act="judge" data-arg="know">${ico('check',18)}<b></b></button>
-      <span class="tally-name">${cat ? catName(cat) : ({today:t('home.today'), review:t('home.reviewTile'), saved:t('home.savedTile')}[S.mode] || '')}</span>
-      <button class="tally learn" id="pLearn" data-act="judge" data-arg="learn"><b></b>${ico('x',18)}</button>
+      <button class="tally learn" id="pLearn" data-act="judge" data-arg="learn">${ico('x',18)}<b></b></button>
+      <span class="tally-name"><span id="pPan"></span>${cat ? catName(cat) : ({today:t('home.today'), review:t('home.reviewTile'), saved:t('home.savedTile')}[S.mode] || '')}</span>
+      <button class="tally know" id="pKnow" data-act="judge" data-arg="know"><b></b>${ico('check',18)}</button>
     </div>
     <div class="hud hud-hint" id="hint"></div>
     <div class="hud hud-bot">
@@ -2569,6 +2612,9 @@ function updateHud(){
   $('#pKnow b').textContent = S.know; $('#pLearn b').textContent = S.learn;
   $('#pKnow').setAttribute('aria-label', `${t('study.know')} (${S.know})`); $('#pLearn').setAttribute('aria-label', `${t('study.learn')} (${S.learn})`);
   $('#bUndo').disabled = !S.history.length;
+  let combo = 0; for(let i = S.history.length - 1; i >= 0 && S.history[i].dir === 'know'; i--) combo++;   // knows in a row
+  const mood = !S.judged ? 'hi' : S.judged === 'learn' ? 'wrong' : combo > 1 ? 'streak' : 'right', pp = $('#pPan');
+  if(pp.dataset.m !== mood + combo){ pp.dataset.m = mood + combo; pp.innerHTML = pani(mood) + (mood === 'streak' ? `<b>×${combo}</b>` : ''); }   // only on a change, so the animation is not restarted
   $('#pKnow').classList.remove('hot'); $('#pLearn').classList.remove('hot');
   const bm = cur && store.bookmarks.includes(cur);
   $('#bSave').classList.toggle('on', !!bm); $('#bSave').setAttribute('aria-pressed', !!bm);
@@ -2727,7 +2773,7 @@ function record(id, dir){
   if(dir==='know'){ p.box = Math.min(Math.max(p.box,1)+1, 5); p.know++; S.know++; }
   else { p.box = 1; S.learn++; S.missed.push(id); }
   p.seen++; p.last = today(); p.due = addDays(today(), INTERVAL[p.box]);
-  store.progress[id] = p; bumpStreak(); save();
+  store.progress[id] = p; store.xp++; bumpStreak(); save();
   S.history.push({id, dir, prev, prevStreak});
 }
 
@@ -2743,7 +2789,7 @@ function undo(){
   if(!S.history.length || S.busy) return;
   const h = S.history.pop();
   if(h.prev) store.progress[h.id]=h.prev; else delete store.progress[h.id];
-  store.streak = h.prevStreak; save();
+  store.streak = h.prevStreak; store.xp = Math.max(0, store.xp - 1); save();
   if(h.dir==='know') S.know--; else { S.learn--; S.missed.pop(); }
   const same = !!S.judged;   // judged but not moved on yet: just close the answer on this card
   if(!same) S.idx--;
@@ -2766,10 +2812,14 @@ function toggleBookmarkCurrent(){
 }
 
 function finish(){
-  lastResult = {know:S.know, learn:S.learn, missed:S.missed, ms:Date.now()-S.t0, ids:[...S.queue], again:S.mode==='cat' ? 'cat:'+S.arg : ['review','saved'].includes(S.mode) ? S.mode : 'today'};   // "one more round" repeats the same kind of session
+  lastResult = {know:S.know, learn:S.learn, missed:S.missed, xp:store.xp-S.xp0, ms:Date.now()-S.t0, ids:[...S.queue], again:S.mode==='cat' ? 'cat:'+S.arg : ['review','saved'].includes(S.mode) ? S.mode : 'today'};   // "one more round" repeats the same kind of session
   const firstToday = S.streakLast!==today() && store.streak.last===today();
+  const size = sessionSize(), list = [];
+  if(S.k0 < size && learnedToday() >= size) list.push({mood:'party', title:t('cheer.goal'), sub:`${size} / ${size}`});
+  if(levelOf(store.xp) > levelOf(S.xp0)) list.push(levelCheer());
+  if(firstToday) list.push({mood:'streak', title:t('streak.title',{n:store.streak.count})});
   route='result'; render();
-  if(firstToday) setTimeout(()=>showStreakCelebration(store.streak.count), 450);
+  if(list.length) setTimeout(() => { if(route === 'result') cheer(list); }, 450);
 }
 
 async function exitStudy(){
@@ -2798,6 +2848,7 @@ $('#screen').addEventListener('click', async e=>{
     case 'retry': startSession('retry', [...new Set(lastResult.missed)]); break;
     case 'detail': openDetail(arg); break;
     case 'close-layer': closeLayer(); break;
+    case 'cheer-next': nextCheer(); break;
     case 'bm-detail': {
       const i=store.bookmarks.indexOf(arg);
       if(i>=0){ store.bookmarks.splice(i,1); toast(t('toast.removed')); } else { store.bookmarks.unshift(arg); toast(t('toast.saved')); }
@@ -2965,7 +3016,7 @@ render();
   const sp = $('#splash'), left = Math.max(2400, 3000 - performance.now());   // 3 s from page start, but the scan always plays fully when the app is slow to start
   const pool = CARDS.filter(c => !c.id.startsWith('my-')), c = pool[Math.floor(Math.random() * pool.length)];
   $('.sp-bg', sp).style.backgroundImage = `url("${photoSources(c)[0]}")`;
-  $('#spName').textContent = t('home.brand'); $('#spSub').textContent = t('splash.sub');
+  $('.sp-mark', sp).innerHTML = pani('hi'); $('#spName').textContent = t('home.brand'); $('#spSub').textContent = t('splash.sub');
   sp.style.setProperty('--left', left + 'ms'); sp.classList.add('go');
   setTimeout(() => { sp.classList.add('out'); setTimeout(() => sp.remove(), 450); }, left);
 })();
