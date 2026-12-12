@@ -68,7 +68,3 @@ bash app-android/build.sh
 - 단어 음성은 Typecast AI 목소리로 미리 녹음했어요(`tools/make-voices.js`).
 - AI 간판 선생님은 사진 속 한국어를 AI가 읽어 단어와 위치를 돌려줘요.
 - 앱 코드는 Claude Code와 함께 바이브 코딩으로 만들었어요.
-
-## API 키
-
-API 키는 저장소에 올리지 않았습니다. `tools/make-voices.js`는 키를 환경 변수 `TYPECAST_API_KEY` 또는 `.env.local`(깃에 올라가지 않음)에서 읽어요.
