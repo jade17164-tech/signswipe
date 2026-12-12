@@ -20,13 +20,20 @@
 
 ## 실행 방법
 
-설치할 것 없이 HTML 파일 하나로 돌아갑니다. 사진·음성 파일을 불러오려면 로컬 서버로 여세요.
+설치할 것이 없습니다. 가장 쉬운 방법은 아래 둘 중 하나예요.
+
+1. **링크로 열기**: https://claude.ai/artifact/XfCW2GPUNrewxh6NCFBYVi (로그인 없이 열려요)
+2. **파일로 열기**: 저장소를 내려받은 뒤 `design/SignSwipe_prototype.html`을 크롬에서 더블클릭해 열어요.
+
+로컬 서버로 열고 싶다면(파이썬 필요):
 
 ```bash
 python -m http.server 8765 --directory design --protocol HTTP/1.1
 ```
 
 브라우저에서 http://localhost:8765/SignSwipe_prototype.html 을 엽니다.
+
+> AI 간판 선생님이 **직접 찍은 사진**을 읽는 기능은 위 링크(1번)와 안드로이드 앱에서 동작해요. 파일로 열면 사진 속 단어를 직접 입력하는 칸이 나오고, 나머지 기능은 모두 똑같이 쓸 수 있어요.
 
 ### 안드로이드 앱(APK)
 
