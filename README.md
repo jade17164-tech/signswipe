@@ -5,7 +5,6 @@
 
 - 아이폰·PC에서 바로 써 보기: https://claude.ai/artifact/XfCW2GPUNrewxh6NCFBYVi
 - 기획 문서(PRD + SRS): [PRD_SRS.md](PRD_SRS.md)
-- 발표 대본: [docs/발표대본.md](docs/발표대본.md)
 
 ## 주요 기능
 
