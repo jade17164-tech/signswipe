@@ -13,3 +13,6 @@ app-android/build/
 app-android/.gradle/
 app-android/local.properties
 qa/demo-emulator.*
+
+# Presentation script stays on this computer only
+docs/발표대본.md
