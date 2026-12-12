@@ -1,3 +1,5 @@
+<p align="center"><img src="design/icon-pani.svg" width="140" alt="간판스와이프 앱 아이콘: 노란 간판 캐릭터 판이"></p>
+
 # 간판스와이프 (SignSwipe)
 
 한국 여행에서 실제로 보는 간판·메뉴판·안내문의 한국어 단어를 **카드를 밀어서** 익히는 학습 앱입니다.
