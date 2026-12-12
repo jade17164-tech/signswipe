@@ -246,14 +246,6 @@ img.ph-main{object-fit:contain!important}
 .ob-back{display:grid;place-items:center;width:44px;height:44px;margin-left:-10px;color:var(--ink)}
 .ob-skip{font-weight:600;color:var(--ink2);padding:0 8px;height:44px}
 .ob-vis{flex:1;display:flex;align-items:center;justify-content:center;position:relative}
-.lp{justify-content:center;align-items:center;gap:28px;text-align:center}
-.lp-text .sub{margin-top:6px}
-.lp-opts{display:flex;flex-direction:column;gap:12px;width:100%;max-width:340px;margin-top:8px}
-.lp-opt{display:flex;flex-direction:column;align-items:center;gap:2px;padding:18px;border-radius:18px;background:var(--surface);border:2px solid var(--line);color:var(--ink)}
-.lp-opt b{font-size:24px;font-weight:800}.lp-opt small{font-size:14px;color:var(--ink3)}
-.lp-opt.on{border-color:#FFE14D}
-.lp-opt:active{transform:scale(.98)}
-.lp-note{font-size:13px;color:var(--ink3)}
 .ob-vis>.mini,.ob-card{height:min(460px,94%);width:auto;aspect-ratio:11/16;max-width:100%}   /* tutorial photo fills the free space, like the real study card */
 .mini{position:relative;width:220px;height:320px;border-radius:28px;overflow:hidden;box-shadow:0 24px 50px rgba(17,24,39,.25);background:#222}
 .mini svg{position:absolute;inset:0;width:100%;height:100%}
@@ -648,7 +640,6 @@ mark.hl{background:none;color:var(--tone);padding:0}
 .qz-sheet .st .pn{width:44px;height:44px;margin:-6px 0}
 .celebrate .pn{width:120px;height:120px;margin:-6px auto 6px;display:block}
 .celebrate b{display:block;margin-bottom:20px}
-.lp .pn{width:130px;height:130px}
 @keyframes pn-bounce{0%,100%{transform:translateY(0) scale(1,1)}10%{transform:translateY(4px) scale(1.08,.9)}35%{transform:translateY(-30px) scale(.95,1.06) rotate(-6deg)}55%{transform:translateY(-30px) rotate(6deg)}80%{transform:translateY(0) scale(1.06,.94)}}
 @keyframes pn-conf{0%{transform:translate(0,0) rotate(0);opacity:0}10%{opacity:1}100%{transform:translate(var(--x),var(--y)) rotate(540deg);opacity:0}}
 @keyframes pn-pop{0%,100%{transform:scale(1)}50%{transform:scale(1.2)}}
@@ -708,8 +699,6 @@ mark.hl{background:none;color:var(--tone);padding:0}
   <aside id="notes">
     <h2>SignSwipe</h2>
     <div>인터랙션 프로토타입 · PRD_SRS v1.13 · Tinder식 학습 화면</div>
-    <h3>화면 언어</h3>
-    <button class="nbtn" data-lang="ko" aria-pressed="true">한국어</button><button class="nbtn" data-lang="en" aria-pressed="false">English</button>
     <h3>학습 화면 조작</h3>
     <ul>
       <li><span>알아요</span><span><kbd>←</kbd> 왼쪽 스와이프</span></li>
@@ -1381,7 +1370,7 @@ const HAND = `<svg viewBox="0 0 76 76" width="76" height="76" aria-hidden="true"
    4. Persistent store (localStorage, PRD §7.3, NFR-10)
    ========================================================= */
 const KEY='signswipe.v1';
-const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:true, sfx:true, sessionSize:20, lang:'ko', ttsVoice:'typecast'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[], xp:0});
+const DEFAULTS = () => ({version:1, progress:{}, bookmarks:[], settings:{showRoman:true, autoPlay:true, sfx:true, sessionSize:20, ttsVoice:'typecast'}, streak:{count:0,last:null}, onboardingDone:false, hintSeen:false, scans:[], xp:0});
 let store = load();
 function load(){
   try{
@@ -1437,8 +1426,7 @@ const I18N = {
     'prog.stages':'Learning stages','prog.new':'New','prog.byCat':'By category',
     'set.title':'Settings','set.study':'Study','set.size':'Cards per session','set.sizeSub':'Shorter sessions are easier to fit in',
     'set.roman':'Show romanization','set.romanSub':'e.g. yakguk under 약국','set.auto':'Auto-play pronunciation','set.autoSub':'Play audio when the answer opens','set.sfx':'Swipe sounds','set.sfxSub':'A short sound for know, still learning and save','set.voice':'Voice','set.voiceSub':'Recorded AI voice for card words','set.voiceDevice':'Device','set.voiceAi':'AI voice','set.voiceName':'Hyoeun',
-    'set.lang':'Language','set.langSub':'App text language',
-    'set.sound':'Sound','set.test':'Test Korean voice','set.using':v=>`Using “${v.name}”`,'set.plays':'Plays 안녕하세요 (hello)',
+        'set.sound':'Sound','set.test':'Test Korean voice','set.using':v=>`Using “${v.name}”`,'set.plays':'Plays 안녕하세요 (hello)',
     'set.help':'Help','set.replay':'Replay tutorial','set.data':'Data','set.reset':'Reset all progress','set.resetSub':'Clears history, saved cards and streak',
     'set.about':'About','set.ver':'SignSwipe 0.1','set.aboutSub':'Some example photos were made with AI.',
     'detail.remove':'Remove from saved','detail.save':'Save card','detail.aria':v=>`${v.ko} details`,'common.close':'Close','common.cancel':'Cancel',
@@ -1483,95 +1471,11 @@ const I18N = {
     'ruleD.h-drop':'A final ㅎ before a vowel is silent.',
     'ruleD.palatal':'ㄷ/ㅌ followed by 이 is said 지/치.',
   },
-  ko:{
-    'tab.home':'홈','tab.saved':'저장','tab.progress':'진행도','tab.settings':'설정',
-    'ob.read':'읽을 수 있나요?','ob.t1':'한국어를 읽어 보세요','ob.d1':'카드마다 한국에서 실제로 보게 되는 한국어 단어가 나와요. 간판, 메뉴판, 상품 라벨, 안내문까지요. 정답을 보기 전에 소리 내어 읽어 보세요.',
-    'ob.t2':'밀면 정답이 나와요','ob.d2':'넘기면 읽는 법, 뜻, 발음이 나와요. 맞게 읽었는지 확인하고, 한 번 더 밀거나 탭하면 다음 카드로 가요.',
-    'hint.back':'<span class="k">← 알아요</span>&nbsp;·&nbsp;<span class="l">아직 몰라요 →</span>',
-    'ob.t5':'AI 간판 선생님에게 묻기','ob.d5':'간판을 찍거나 앨범에서 고르면 AI가 읽고 뜻과 실제 발음을 알려 줘요. 앱에 없는 간판은 내 카드로 추가해서 같이 외울 수 있어요.','ob.aiAdd':'+ 내 카드에 추가','ob.aiAdded':'추가했어요','ob.aiDeck':'내가 찍은 간판',
-    'ob.t4':'두 손가락으로 확대·축소','ob.d4':'벌리면 확대, 오므리면 축소돼요. 확대한 사진은 끌어서 움직이고, 다음 카드로 가려면 축소하거나 ✓ / ✗ 버튼을 눌러요.','ob.pinch':'두 손가락으로 확대',
-    'ob.t3':'스와이프로 분류하기','ob.d3':'알면 왼쪽, 아직 모르면 오른쪽으로 넘기세요. 모르는 카드는 나중에 다시 나와요.',
-    'ob.still':'아직 몰라요','ob.know':'알아요','ob.save':'저장','ob.skip':'건너뛰기','ob.back':'이전','ob.next':'다음','ob.start':'학습 시작',
-    'ob.aria':v=>`튜토리얼 ${v.i} / ${v.n}단계`,
-    'home.streak':v=>`${v.n}일 연속 학습`,'home.title':'한국 곳곳의 한국어 단어,<br>읽어 볼까요?','home.sub':'간판, 메뉴판, 라벨, 안내문까지 하루 3분이면 돼요.',
-    'home.today':'오늘의 카드','home.meta':v=>`${v.size}장 · 약 ${v.min}분`,'home.start':'시작',
-    'home.review':v=>`복습할 카드 ${v.n}개`,'home.reviewSub':'아직 익히는 중인 카드','home.cats':'카테고리','home.known':v=>`${v.n}개 중 ${v.k}개 알아요`,
-    'home.hi':'안녕하세요','home.h':v=>`오늘도 <mark class="hl">간판</mark><br>${v.n}장 읽어 볼까요?`,'home.goal':'오늘의 목표','home.goalN':v=>`${v.k} / ${v.n}장`,
-    'home.go':'시작','home.continue':'이어서 학습하기','home.done':'목표 달성! 한 번 더','home.todaySigns':'오늘 배운 간판','home.preview':'이런 간판을 배워요',
-    'home.cnt':v=>`${v.n}장`,'home.reviewTile':'복습','home.savedTile':'저장한 카드',
-    'splash.sub':'하루 3분, 한국 간판 읽기','home.quizT':'간판 퀴즈','home.search':'단어 검색 (한국어·영어)','home.noHit':'찾는 단어가 없어요.','home.brand':'간판스와이프','home.next':'다음 카드 · 읽을 수 있나요?','home.dueOf':v=>`복습 ${v.n}장`,'home.left':v=>`${v.n}장 남음`,'home.todayOf':v=>`오늘 / ${v.n}장`,'home.knownLbl':'아는 단어','home.dueLbl':'복습할 카드','home.quizShort':'5문제','home.aiT':'AI 간판 선생님','home.aiShort':'찍어서 물어보기','home.quizS':v=>v.n?`오늘 배운 ${v.n}장, 진짜 아는지 확인해요`:'5문제로 실력을 확인해요','res.quiz':'퀴즈로 확인하기',
-    'quiz.aria':'간판 퀴즈','quiz.leave':'퀴즈 그만하기','quiz.kMean':'뜻','quiz.kPron':'발음','quiz.kEnKo':'영어 → 한국어',
-    'quiz.qMean':'이 간판은 무슨 뜻일까요?','quiz.qPron':'잘 들어 보고, 실제로<br>어떻게 소리 나는지 고르세요','quiz.qEnKo':v=>`<mark class="hl">${v.en}</mark>,<br>한국어 간판에는 어떻게 쓰여 있을까요?`,
-    'quiz.chosenIs':v=>`고른 <b lang="ko">${v.ko}</b>의 뜻: ${v.en}`,
-    'quiz.ok':'딩동댕!','quiz.combo':v=>v.n > 2 ? '불타고 있어요!' : `${v.n}연속 정답!`,'quiz.no':'괜찮아요, 다시 나와요','quiz.noHearts':'하트가 다 떨어졌어요…','quiz.last':'마지막 한 문제!','quiz.retry':'다시 도전','quiz.heartsA':v=>`하트 ${v.n}개 남음`,'say.hi':'오늘도 간판 읽어 볼까요?','say.near':v=>`${v.n}장만 더요!`,'say.done':'오늘 목표 달성!','say.miss':'보고 싶었어요!','say.night':'밤 간판이 제일 예뻐요','cheer.goal':'오늘 목표 달성!','quiz.next':'다음 문제','quiz.finish':'결과 보기','quiz.ai':'AI 선생님',
-        'quiz.leaveT':'퀴즈를 그만할까요?','quiz.leaveB':'틀린 단어는 이미 복습 카드에 넣었어요.','quiz.leaveOk':'그만하기',
-    'quiz.resT':v=>v.k===v.n?'간판 박사님!':v.k>=v.n*.8?'아주 잘했어요!':v.k>=v.n*.5?'잘하고 있어요!':'조금 더 연습해 봐요!',
-    'quiz.score':v=>`${v.n}문제 중 ${v.k}문제를 맞혔어요`,'quiz.wrongList':'다시 볼 단어','quiz.studyWrong':v=>`틀린 ${v.n}개 다시`,'quiz.again':'한 번 더',
-    'quiz.byType':'문제 종류별','quiz.right':'맞힘','quiz.missed':'틀림',
-    'res.perfect':'모두 맞혔어요!','res.great':'아주 잘했어요!','res.nice':'잘하고 있어요!','res.every':'한 장 한 장이 다 실력이에요!',
-    'res.sorted':v=>`${v.time} 동안 카드 ${v.n}장을 넘겼어요`,'res.time':'걸린 시간','res.acc':'아는 비율','res.streak':'연속 학습',
-    'res.toPractice':'다시 볼 카드','res.practice':v=>`모르는 ${v.n}장 다시`,'res.again':'한 번 더 하기','res.home':'홈으로',
-    'res.knownAria':v=>`${v.p}% 알아요`,
-    'streak.title':v=>`${v.n}일 연속 학습!`,'streak.first':'연속 학습을 시작했어요. 내일도 와서 이어 가세요.',
-    'streak.more':'좋은 흐름이에요. 내일도 와서 이어 가세요.','streak.cont':'계속',
-    'saved.title':'저장','saved.emptyT':'저장한 카드가 없어요','saved.emptyD':'학습 중에 카드를 위로 밀거나<br>책갈피 버튼을 누르면 여기에 모여요.',
-    'saved.startStudy':'학습 시작','saved.study':'학습',
-    'prog.title':'진행도','prog.known':v=>`카드 ${v.n}개 중 ${v.k}개를 알아요`,'prog.left':v=>`계속해 봐요. ${v.n}개 남았어요.`,
-    'prog.empty':'첫 학습을 마치면 여기에 진행도가 나와요.','prog.studied':'학습함','prog.mastered':'완전히 익힘','prog.streak':'연속 학습일',
-    'prog.stages':'학습 단계','prog.new':'새 카드','prog.byCat':'카테고리별',
-    'set.title':'설정','set.study':'학습','set.size':'한 번에 볼 카드 수','set.sizeSub':'짧게 할수록 틈틈이 하기 좋아요',
-    'set.roman':'로마자 표기 보기','set.romanSub':'예: 약국 아래 yakguk','set.auto':'발음 자동 재생','set.autoSub':'정답을 열면 발음을 들려줘요','set.sfx':'스와이프 효과음','set.sfxSub':'알아요 · 아직 몰라요 · 저장할 때 짧은 소리가 나요','set.voice':'목소리','set.voiceSub':'카드 단어를 AI가 녹음한 목소리로 들려줘요','set.voiceDevice':'기기','set.voiceAi':'AI 목소리','set.voiceName':'효은',
-    'set.lang':'언어','set.langSub':'앱 화면에 쓰는 언어',
-    'set.sound':'소리','set.test':'한국어 음성 테스트','set.using':v=>`“${v.name}” 사용 중`,'set.plays':'“안녕하세요”를 들려줘요',
-    'set.help':'도움말','set.replay':'튜토리얼 다시 보기','set.data':'데이터','set.reset':'학습 기록 초기화','set.resetSub':'학습 기록, 저장한 카드, 연속 학습일을 지워요',
-    'set.about':'정보','set.ver':'간판스와이프 0.1','set.aboutSub':'예시 사진 가운데 일부는 AI로 만든 이미지예요.',
-    'detail.remove':'저장 해제','detail.save':'카드 저장','detail.aria':v=>`${v.ko} 자세히 보기`,'common.close':'닫기','common.cancel':'취소',
-    'study.aria':'학습 세션','study.leave':'학습 그만하기','study.zoomOut':'사진 전체 보기','study.zoomIn':'글자 확대해서 보기','study.progress':'학습 진행률','study.undo':'방금 카드 되돌리기',
-    'study.learn':'아직 몰라요','study.save':'이 카드 저장','study.know':'알아요','study.photo':'한국어가 쓰인 사진',
-    'stamp.know':'알아요','stamp.learn':'아직<br>몰라요','stamp.save':'저장',
-    'hint.next':'밀거나 탭하면 다음 카드',
-    'tts.aria':v=>`${v.ko} 발음 듣기`,
-    'toast.noReview':'지금은 복습할 카드가 없어요','toast.noCards':'아직 카드가 없어요','toast.undid':'방금 카드를 되돌렸어요',
-    'toast.removed':'저장을 해제했어요','toast.saved':'저장했어요','toast.already':'이미 저장한 카드예요','toast.reset':'학습 기록을 초기화했어요',
-    'toast.noAudio':'이 브라우저는 소리 재생을 지원하지 않아요','toast.noVoice':'한국어 음성이 없어 기본 음성으로 들려줘요',
-    'live.know':'알아요로 표시했어요','live.learn':'아직 몰라요로 표시했어요',
-    'dlg.leaveT':'학습을 그만할까요?','dlg.leaveB':'지금까지 넘긴 카드는 저장돼요. 언제든 새로 시작할 수 있어요.','dlg.leave':'그만하기',
-    'dlg.resetT':'학습 기록을 모두 지울까요?','dlg.resetB':'학습 기록, 저장한 카드, 연속 학습일이 모두 지워지고 되돌릴 수 없어요.','dlg.reset':'초기화',
-    'tab.scan':'찍기','home.scanT':'간판 찍고 AI 선생님에게 묻기','home.scanS':'뜻, 실제 발음, 비슷한 단어까지 알려 줘요',
-    'scan.title':'AI 간판 선생님','scan.sub':'길에서 본 간판을 찍어 보세요. AI 선생님이 뜻과 실제 발음, 같은 글자가 들어간 단어까지 알려 줘요.',
-    'scan.shoot':'간판 사진 찍기','scan.album':'앨범에서 사진 고르기','scan.samples':'거리 사진으로 해 보기','scan.samplesSub':'한국 거리 간판 예시 사진이에요',
-    'scan.recent':'최근에 물어본 단어','scan.recentNone':'물어본 단어가 여기에 모여요.',
-    'tu.reading':'AI 선생님이 간판을 읽는 중','tu.found':v=>`이 사진에서 <b>‘${v.ko}’</b>${josa(v.ko,'을','를')} 찾았어요. 뜻: <b>${v.en}</b>. `,
-    'tu.about':v=>`<b>‘${v.ko}’</b>의 뜻: <b>${v.en}</b>. `,
-    'tu.sayLike':v=>`글자 그대로가 아니라 <b>[${v.p}]</b>처럼 소리 나요.`,'tu.asWritten':'쓰인 그대로 읽으면 돼요.',
-    'tu.unknown':v=>`<b>‘${v.ko}’</b>${josa(v.ko,'은','는')} 아직 카드에 없는 단어예요. 실제 발음과, 같은 글자가 들어간 카드를 알려 줄게요.`,
-    'tu.pron':'실제 발음','tu.same':'소리가 바뀌는 곳이 없어요. 쓰인 그대로 읽으면 돼요.',
-    'tu.parts':'글자 풀이','tu.family':'단어 가족','tu.famTip':v=>`간판에서 ‘${v.p}’${josa(v.p,'을','를')} 보면 이 뜻을 떠올려 보세요: “${v.g}”`,
-    'tu.confuse':'헷갈리기 쉬운 단어','tu.cfNote':v=>`같은 ‘${v.p}’지만 뜻이 달라요: 여기선 <b>${v.a}</b>, 저기선 <b>${v.b}</b>.`,
-    'tu.opp':'반대말','tu.notInDeck':'카드에 없음','tu.use':'이렇게 써요',
-    'tu.save':'내 카드에 저장','tu.saved':'저장됨','tu.study':v=>`가족 단어 ${v.n}개 학습`,'tu.unknownEn':'아직 카드에 없는 단어',
-    'tu.guess':'글자 풀이','tu.offNote':'아직 120장 카드에는 없는 단어예요.','tu.sameChar':'같은 글자가 들어간 카드','tu.sameCharTip':'같은 글자라도 단어마다 뜻이 다를 수 있어요. 힌트로만 봐 주세요.',
-    'tu.askT':'어떤 단어가 궁금하세요?','tu.askD':'사진 속 한국어를 입력해 주세요.','tu.fix':'잘못 읽었나요?','tu.otherWords':'사진 속 다른 단어','scan.mine':'내가 찍은 간판','scan.mineSub':'AI 선생님이 읽은 사진이 이 휴대폰에 모여요.','my.add':'내 카드에 추가','my.added':v=>`‘${v.cat}’에 추가했어요`,'my.moved':v=>`‘${v.cat}’(으)로 옮겼어요`,'my.pick':'어느 카테고리에 넣을까요?','my.moveT':'다른 카테고리로 옮기기','my.isCard':'카드','my.full':'저장 공간이 꽉 차서 사진을 보관하지 못했어요.',
-    'tu.ask':'설명','tu.askPh':'예: 약국','tu.needKo':'한글 단어를 입력해 주세요','tu.aria':'AI 선생님 설명','tu.open':v=>`${v.ko}, AI 선생님에게 묻기`,
-    'tu.back':'뒤로',
-    'rule.tense':'된소리되기','rule.liaison':'연음','rule.nasal':'비음화','rule.nasal-r':'ㄹ → ㄴ','rule.liquid':'유음화','rule.aspirate':'거센소리되기',
-    'rule.ui':'ㅢ → ㅣ','rule.final':'받침 소리','rule.h-drop':'ㅎ 탈락','rule.palatal':'구개음화',
-    'ruleD.tense':'ㄱ·ㄷ·ㅂ 받침 뒤의 ㄱ·ㄷ·ㅂ·ㅅ·ㅈ은 세게(ㄲ·ㄸ·ㅃ·ㅆ·ㅉ) 소리 나요.',
-    'ruleD.liaison':'받침 뒤에 ㅇ으로 시작하는 글자가 오면 받침이 그 자리로 넘어가 읽혀요.',
-    'ruleD.nasal':'ㄱ·ㄷ·ㅂ 받침이 ㄴ·ㅁ 앞에서 ㅇ·ㄴ·ㅁ으로 바뀌어요.',
-    'ruleD.nasal-r':'ㄴ·ㄹ이 아닌 받침 뒤의 ㄹ은 ㄴ으로 소리 나요. 이때 ㄱ·ㅂ 받침은 ㅇ·ㅁ으로 바뀌어요.',
-    'ruleD.liquid':'ㄴ과 ㄹ이 만나면 둘 다 ㄹ로 소리 나요.',
-    'ruleD.aspirate':'ㅎ이 ㄱ·ㄷ·ㅂ·ㅈ과 만나면 거센소리(ㅋ·ㅌ·ㅍ·ㅊ)가 돼요.',
-    'ruleD.ui':'자음 뒤의 ㅢ는 ㅣ로 읽어요.',
-    'ruleD.final':'받침은 7가지 소리로만 나요. ㅅ·ㅈ·ㅊ·ㅌ·ㅎ 받침은 ㄷ처럼 짧게 끊어요.',
-    'ruleD.h-drop':'모음 앞의 ㅎ 받침은 소리 나지 않아요.',
-    'ruleD.palatal':'ㄷ·ㅌ 받침 뒤에 이가 오면 지·치로 소리 나요.',
-  },
 };
-const lang = () => I18N[store.settings.lang] ? store.settings.lang : 'ko';
-function t(key, v={}){ const s = I18N[lang()][key] ?? I18N.en[key] ?? key; return typeof s==='function' ? s(v) : s; }
-const catName = cat => lang()==='ko' ? cat.ko : cat.name;
-const descOf = c => lang()==='ko' ? (DESC_KO[c.id] || c.desc) : c.desc;
+const lang = () => 'en';   // English only: the app is for visitors to Korea, the Korean words are what they learn
+function t(key, v={}){ const s = I18N.en[key] ?? key; return typeof s==='function' ? s(v) : s; }
+const catName = cat => cat.name;
+const descOf = c => c.desc;
 
 /* =========================================================
    5. Learning logic (PRD §6)
@@ -1729,7 +1633,7 @@ function photoCredit(c){   // shown only while the Commons photo is the one on s
 }
 function answerHTML(c){
   const r = store.settings.showRoman, kind = KIND[c.kind||'sign'] || KIND.sign;
-  return `<div class="ans-kind">${lang()==='ko'?kind[0]:kind[1].toUpperCase()}</div><div class="ans-head"><div><div class="ans-ko" lang="ko"${units(c.ko)>4.2?` style="font-size:${Math.floor(190/units(c.ko))}px;line-height:52px"`:''}>${c.ko}</div>${r?`<div class="ans-rom">${c.rom}</div>`:''}</div>
+  return `<div class="ans-kind">${kind[1].toUpperCase()}</div><div class="ans-head"><div><div class="ans-ko" lang="ko"${units(c.ko)>4.2?` style="font-size:${Math.floor(190/units(c.ko))}px;line-height:52px"`:''}>${c.ko}</div>${r?`<div class="ans-rom">${c.rom}</div>`:''}</div>
       <div class="btns"><button class="tts ai" data-act="tutor" data-arg="${c.id}" aria-label="${t('tu.open',{ko:c.ko})}">${ico('sparkle',24)}</button><button class="tts" data-act="tts" data-arg="${c.ko}" aria-label="${t('tts.aria',{ko:c.ko})}">${ico('volume',24)}</button></div></div>
     <div class="ans-en">${c.en}</div><p class="ans-desc">${descOf(c)}</p>
     <div class="parts">${c.parts.map(p=>`<div class="part"><b lang="ko">${p[0]}</b>${r?`<span>${p[1]}</span>`:''}<i>${p[2]}</i></div>`).join('')}</div>
@@ -1737,18 +1641,7 @@ function answerHTML(c){
 }
 
 /* ---------- S0 Onboarding ---------- */
-/* First launch only: pick the app language before the tutorial (written in both languages, since none is chosen yet) */
-function viewLangPick(){
-  const opt = (v, big, small) => `<button class="lp-opt ${lang()===v?'on':''}" data-act="ob-lang" data-arg="${v}" lang="${v}"><b>${big}</b><small>${small}</small></button>`;
-  return `<section class="ob lp" aria-label="언어 선택 · Choose your language">
-    ${pani('hi')}
-    <div class="lp-text"><h1 class="h1" lang="ko">언어를 선택하세요</h1><p class="sub" lang="en">Choose your language</p></div>
-    <div class="lp-opts">${opt('ko','한국어','Korean')}${opt('en','English','영어')}</div>
-    <p class="lp-note"><span lang="ko">설정에서 언제든 바꿀 수 있어요</span> · <span lang="en">You can change it later in Settings</span></p>
-  </section>`;
-}
 function viewOnboarding(){
-  if(!store.onboardingDone && !store.langPicked) return viewLangPick();
   const pharm = byId['health-001'];
   const steps = [
     {vis:`<div class="mini">${scene(pharm,'full')}<div class="mini-pill">${t('ob.read')}</div></div>`,
@@ -1946,8 +1839,6 @@ function viewSettings(){
       ${sw('sfx',t('set.sfx'),t('set.sfxSub'))}
       <div class="row"><span class="mid"><b>${t('set.voice')}</b><small>${t('set.voiceSub')}</small></span>
         <div class="seg" role="radiogroup" aria-label="${t('set.voice')}">${[['typecast',t('set.voiceAi')],['device',t('set.voiceDevice')]].map(([v,l])=>`<button role="radio" aria-checked="${st.ttsVoice===v}" class="${st.ttsVoice===v?'on':''}" data-act="voice" data-arg="${v}">${l}</button>`).join('')}</div></div>
-      <div class="row"><span class="mid"><b>${t('set.lang')}</b><small>${t('set.langSub')}</small></span>
-        <div class="seg" role="radiogroup" aria-label="${t('set.lang')}">${[['ko','한국어'],['en','English']].map(([v,l])=>`<button role="radio" aria-checked="${lang()===v}" class="${lang()===v?'on':''}" data-act="lang" data-arg="${v}">${l}</button>`).join('')}</div></div>
     </div>
     <div class="group-title">${t('set.sound')}</div>
     <div class="rows"><button class="row" data-act="tts" data-arg="${st.ttsVoice==='typecast'?'약국':'안녕하세요'}"><span class="emo">${ico('volume',22)}</span><span class="mid"><b>${t('set.test')}</b><small>${st.ttsVoice==='typecast'?t('set.using',{name:t('set.voiceName')}):koVoice?t('set.using',{name:koVoice.name}):t('set.plays')}</small></span>${ico('chev',20)}</button></div>
@@ -1983,12 +1874,6 @@ const HB = 0xAC00, L_ = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍ�
 const isSyl = ch => { const n = ch.charCodeAt(0); return n >= HB && n < HB + 11172; };
 const dec = ch => { const n = ch.charCodeAt(0) - HB; return {l:L_[Math.floor(n/588)], v:Math.floor(n/28)%21, t:T_[n%28]}; };
 const com = s => String.fromCharCode(HB + (L_.indexOf(s.l)*21 + s.v)*28 + Math.max(0, T_.indexOf(s.t)));
-/* 을/를-style particle that matches the last syllable (digits read in Sino-Korean) */
-function josa(w, withFinal, noFinal){
-  const ch = [...String(w).replace(/[^가-힣0-9]/g,'')].pop() || '';
-  const fin = /[0-9]/.test(ch) ? '0136789'.includes(ch) : isSyl(ch) && dec(ch).t !== ' ';
-  return fin ? withFinal : noFinal;
-}
 const T_REP = {'ㄲ':'ㄱ','ㅋ':'ㄱ','ㄳ':'ㄱ','ㄺ':'ㄱ','ㅅ':'ㄷ','ㅆ':'ㄷ','ㅈ':'ㄷ','ㅊ':'ㄷ','ㅌ':'ㄷ','ㅎ':'ㄷ','ㅍ':'ㅂ','ㅄ':'ㅂ','ㄿ':'ㅂ','ㄵ':'ㄴ','ㄶ':'ㄴ','ㄼ':'ㄹ','ㄽ':'ㄹ','ㄾ':'ㄹ','ㅀ':'ㄹ','ㄻ':'ㅁ'};
 const SPLIT = {'ㄳ':['ㄱ','ㅆ'],'ㄵ':['ㄴ','ㅈ'],'ㄶ':['ㄴ',''],'ㄺ':['ㄹ','ㄱ'],'ㄻ':['ㄹ','ㅁ'],'ㄼ':['ㄹ','ㅂ'],'ㄽ':['ㄹ','ㅆ'],'ㄾ':['ㄹ','ㅌ'],'ㄿ':['ㄹ','ㅍ'],'ㅀ':['ㄹ',''],'ㅄ':['ㅂ','ㅆ']};
 const TENSE = {'ㄱ':'ㄲ','ㄷ':'ㄸ','ㅂ':'ㅃ','ㅅ':'ㅆ','ㅈ':'ㅉ'}, ASP = {'ㄱ':'ㅋ','ㄷ':'ㅌ','ㅂ':'ㅍ','ㅈ':'ㅊ'}, NASAL = {'ㄱ':'ㅇ','ㄷ':'ㄴ','ㅂ':'ㅁ'};
@@ -2299,9 +2184,9 @@ function tutorBody(cur){
   if(cur.items && cur.items.length > 1) h += `<div class="tu-words tu-in"><b>${t('tu.otherWords')}</b><div>${cur.items.map((it, i) => `<button class="cat-chip ${it.word === w ? 'on' : ''}" data-act="tu-item" data-arg="${i}" lang="ko">${escH(it.word)}</button>`).join('')}</div></div>`;
   // 1. the word
   const kind = c ? (KIND[c.kind||'sign'] || KIND.sign) : null;
-  h += `<section class="tu-card tu-in" style="animation-delay:${(++n)*90}ms">${c ? `<div class="ans-kind">${lang()==='ko' ? kind[0] : kind[1].toUpperCase()}</div>` : ''}
+  h += `<section class="tu-card tu-in" style="animation-delay:${(++n)*90}ms">${c ? `<div class="ans-kind">${kind[1].toUpperCase()}</div>` : ''}
     <div class="ans-head"><div><div class="ans-ko" lang="ko">${escH(w)}</div>${c && r ? `<div class="ans-rom">${c.rom}</div>` : ''}</div>${tts(w, 24)}</div>
-    <div class="ans-en">${c ? c.en : ow ? ow.en : t('tu.unknownEn')}</div>${c ? `<p class="ans-desc">${descOf(c)}</p>` : ow && ow.desc ? `<p class="ans-desc">${escH(lang()==='ko' ? ow.desc.ko || ow.desc.en : ow.desc.en || ow.desc.ko)}</p>` : ''}</section>`;
+    <div class="ans-en">${c ? c.en : ow ? ow.en : t('tu.unknownEn')}</div>${c ? `<p class="ans-desc">${descOf(c)}</p>` : ow && ow.desc ? `<p class="ans-desc">${escH(ow.desc.en || ow.desc.ko)}</p>` : ''}</section>`;
   // 2. real pronunciation and the rules behind it
   h += sec('🔊', t('tu.pron'), `<div class="pron"><b lang="ko">[${escH(pron)}]</b><span>${escH(romanizeSound(pron))}</span></div>`
     + (rules.length ? rules.map(x => `<div class="rule"><div class="rule-h"><span>${t('rule.'+x.id)}</span><span lang="ko">${escH(x.from)} → [${escH(x.to)}]</span></div><p>${t('ruleD.'+x.id)}</p></div>`).join('')
@@ -2862,7 +2747,6 @@ $('#screen').addEventListener('click', async e=>{
     case 'toggle': store.settings[arg]=!store.settings[arg]; save(); render(); break;
     case 'size': store.settings.sessionSize=+arg; save(); render(); break;
     case 'voice': store.settings.ttsVoice=arg; save(); render(); speak('약국'); break;
-    case 'lang': setLang(arg); break;
     case 'replay': obStep=0; go('onboarding'); break;
     case 'reset': {
       const ok = await confirmDialog({title:t('dlg.resetT'), body:t('dlg.resetB'), ok:t('dlg.reset'), danger:true});
@@ -2892,7 +2776,6 @@ $('#screen').addEventListener('click', async e=>{
     case 'q-exit': quizExit(); break;
     case 'q-ai': openTutor({cardId:arg, from:'quiz', instant:true}); break;
     case 'q-wrong': startSession('retry', arg.split(',')); break;
-    case 'ob-lang': store.langPicked = true; setLang(arg); break;   // setLang saves and re-renders into tutorial step 1
     case 'ob-next': obStep++; render(); break;
     case 'ob-back': obStep = Math.max(0, obStep-1); render(); break;
     case 'ob-done': store.onboardingDone=true; save(); obStep=0; go('home'); break;
@@ -2987,13 +2870,6 @@ function openShot(id){
 
 $('#nReset').onclick = ()=>{ try{localStorage.removeItem(KEY);}catch(e){} store=DEFAULTS(); obStep=0; go('onboarding'); };
 $('#nOnb').onclick = ()=>{ store.hintSeen = false; save(); obStep=0; go('onboarding'); };   // replay every first-time hint
-document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>setLang(b.dataset.lang));
-function setLang(v){
-  store.settings.lang=v; save(); document.documentElement.lang=v;
-  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed', b.dataset.lang===v));
-  if(route==='study' && S) mountCards(); else render();
-}
-setLang(lang());
 
 /* =========================================================
    10. Layout: phone frame on desktop, full screen on phones

@@ -1,8 +1,8 @@
 // QA walk-through of SignSwipe_prototype.html on an emulated iPhone 13, per language.
-// usage: node qa.js <outDir> <lang>
+// usage: node qa.js <outDir>   (the app is English only)
 const puppeteer = require('puppeteer-core');
 const fs = require('fs'), path = require('path');
-const OUT = process.argv[2], LANG = process.argv[3] || 'ko';
+const OUT = process.argv[2], LANG = 'en';   // the app is English only
 const URL = 'http://127.0.0.1:8765/SignSwipe_prototype.html';
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const log = { lang: LANG, steps: [], screens: [], console: [] };
@@ -70,7 +70,7 @@ async function tryStep(name, fn) { try { const r = await fn(); step(name, r !== 
   page.on('pageerror', e => log.console.push('pageerror: ' + e.message));
   page.on('dialog', d => { log.console.push('native dialog: ' + d.message()); d.dismiss(); });
   await page.goto(URL);
-  await ev(l => { localStorage.clear(); localStorage.setItem('signswipe.v1', JSON.stringify({ version: 1, progress: {}, bookmarks: [], settings: { lang: l, sessionSize: 10 }, langPicked: true })); }, LANG);
+  await ev(l => { localStorage.clear(); localStorage.setItem('signswipe.v1', JSON.stringify({ version: 1, progress: {}, bookmarks: [], settings: { sessionSize: 10 } })); }, LANG);
   await page.goto(URL, { waitUntil: 'networkidle0' });
   await page.waitForFunction(() => !document.querySelector('#splash'), { timeout: 10000 });   // launch splash covers the screen for ~3 s
 
@@ -210,8 +210,6 @@ async function tryStep(name, fn) { try { const r = await fn(); step(name, r !== 
   await tryStep('튜토리얼 다시 보기', async () => { await click('[data-act=replay]'); const r = await route(); await ev(() => go('settings')); return r === 'onboarding'; });
   await tryStep('초기화 → 취소', async () => { await click('[data-act=reset]'); await sleep(300); await shot('settings-reset-dialog'); const b = await page.$$('.dialog button'); await b[0].click(); await sleep(300); return (await ev(() => Object.keys(store.progress).length)) > 0; });
   await tryStep('초기화 → 확인', async () => { await click('[data-act=reset]'); await sleep(300); const b = await page.$$('.dialog button'); await b[1].click(); await sleep(300); const t = await toastText(); return (await ev(() => Object.keys(store.progress).length)) === 0 ? t : false; });
-  const other = LANG === 'ko' ? 'en' : 'ko';
-  await tryStep('언어 전환 버튼', async () => { await click(`[data-act=lang][data-arg=${other}]`); const l = await ev(() => store.settings.lang); await shot('settings-lang-switched'); await click(`[data-act=lang][data-arg=${LANG}]`); return l === other; });
   await tryStep('탭바: 홈', async () => { await click('nav [data-arg=home], .tabbar [data-arg=home]'); return (await route()) === 'home'; });
   await shot('home-after-reset');
 
