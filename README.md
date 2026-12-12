@@ -36,13 +36,21 @@ python -m http.server 8765 --directory design --protocol HTTP/1.1
 
 ### 안드로이드 앱(APK)
 
-`app-android/`는 같은 웹 앱을 감싼 안드로이드 앱입니다. 앱 안에서는 ML Kit로 간판 글자를 오프라인으로 읽어요.
+같은 웹 앱을 감싼 안드로이드 앱입니다. 앱 안에서는 ML Kit로 간판 글자를 오프라인으로 읽어요.
+
+**설치 (안드로이드 7.0 이상)**
+
+1. 폰 크롬에서 **[SignSwipe.apk 내려받기](https://github.com/jade17164-tech/signswipe/releases/download/v0.2/SignSwipe.apk)** (또는 [Releases 페이지](https://github.com/jade17164-tech/signswipe/releases/latest))
+2. 받은 파일을 열고, "출처를 알 수 없는 앱" 경고가 나오면 **설정 → 이 출처 허용**
+3. "Play 프로텍트" 경고가 나오면 **세부정보 더보기 → 무시하고 설치** (앱스토어 앱이 아니라서 나오는 경고예요)
+
+**직접 빌드하기** (JDK 17 이상, Android SDK 필요)
 
 ```bash
 bash app-android/build.sh
 ```
 
-JDK 17 이상과 Android SDK가 필요하고, 결과물은 프로젝트 맨 위의 `SignSwipe.apk`입니다.
+결과물은 프로젝트 맨 위의 `SignSwipe.apk`입니다. 소스는 `app-android/`에 있어요.
 
 ## 폴더 구성
 
